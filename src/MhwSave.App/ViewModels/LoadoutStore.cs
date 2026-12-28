@@ -81,6 +81,8 @@ public sealed class SavedDeco
     public string Text { get; set; } = "";
     /// <summary>珠子本名（不带孔位/加成），用来取图标与详情；旧存档没有这个字段时从 Text 里取。</summary>
     public string IconName { get; set; } = "";
+    /// <summary>实际插入的孔位等级（低等级珠子可以插进高等级孔，不能只按珠子自身等级还原）；旧存档为 0。</summary>
+    public int SlotLevel { get; set; }
 }
 
 /// <summary>方案里的一个技能徽章（快照）。</summary>

@@ -16,6 +16,15 @@ $names = @{}
 foreach ($m in ([xml](Get-Content (Join-Path $HunterPieDir 'Languages\zh-cn.xml') -Raw -Encoding utf8)).Strings.Monsters.Monster) {
     $names[$m.ID] = $m.Name
 }
+# HunterPie 的 zh-cn 语言包部分怪物名沿用了繁体/旧译名；
+# 统一以项目内百科（官方简体中文）的怪物名为准，避免 HUD 与百科叫法不一致。
+$officialNames = @{}
+$monsterJson = Join-Path $dataDir 'monsters.json'
+if (Test-Path $monsterJson) {
+    foreach ($mm in (Get-Content $monsterJson -Raw -Encoding utf8 | ConvertFrom-Json)) {
+        if ($null -ne $mm.id -and $mm.name) { $officialNames[[int]$mm.id] = [string]$mm.name }
+    }
+}
 $elems = @{
     ELEMENT_FIRE = 'fire'; ELEMENT_WATER = 'water'; ELEMENT_THUNDER = 'thunder';
     ELEMENT_ICE = 'ice'; ELEMENT_DRAGON = 'dragon'
@@ -26,6 +35,8 @@ foreach ($m in $xml.Monsters.Monster) {
     if ($em.StartsWith('ems')) { continue }
     $name = $names[$em]
     if (-not $name) { $name = $em }
+    $gameId = [int]$m.GameID
+    if ($officialNames.ContainsKey($gameId)) { $name = $officialNames[$gameId] }
     $weak = [ordered]@{ fire = 0; water = 0; thunder = 0; ice = 0; dragon = 0 }
     foreach ($w in @($m.Weaknesses.Weakness)) {
         if ($null -eq $w) { continue }
@@ -34,7 +45,7 @@ foreach ($m in $xml.Monsters.Monster) {
     }
     $list.Add([ordered]@{
         em = $em
-        gameId = [int]$m.GameID
+        gameId = $gameId
         name = $name
         capture = [double]::Parse($m.Capture, [Globalization.CultureInfo]::InvariantCulture)
         weaknesses = $weak

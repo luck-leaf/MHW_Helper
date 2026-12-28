@@ -43,7 +43,7 @@
     {
       "em": "em101_00",
       "gameId": 7,
-      "name": "大凶豺龙",
+      "name": "大贼龙",
       "capture": 30.0,
       "weaknesses": {
         "fire": 3,
@@ -368,7 +368,7 @@
     {
       "em": "em112_00",
       "gameId": 33,
-      "name": "大凶颚龙",
+      "name": "大痹贼龙",
       "capture": 30.0,
       "weaknesses": {
         "fire": 0,
