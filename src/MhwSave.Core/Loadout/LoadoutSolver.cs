@@ -183,8 +183,9 @@ public static class LoadoutSolver
             caps[i] = Math.Max(goals[i].Level, Math.Clamp(max, 1, Mask));
         }
 
-        // 上限解锁（极意）：目标等级超过「没极意时的基础上限」时，
-        // 必须有对应套装技能才真的堆得到；这里先把基础值与解锁来源准备好，结算时判定。
+        // 上限解锁（极意）：每个技能都先记下「没极意时的基础上限」和它的解锁来源；
+        // 结算时不管目标有没有超过基础上限，都要按实际凑出的套装件数决定生效上限。
+        // 比如精灵加护目标 Lv3，基础就是 3；没凑出金火龙真髓时装备多给的 1 级不能显示成 Lv4。
         var baseMax = new int[n];
         var capUnlocks = new List<CapUnlockDto>[n];
         for (int i = 0; i < n; i++)
@@ -194,7 +195,7 @@ public static class LoadoutSolver
             if (isSetBonus[i]) continue;
             if (!db.SkillCaps.TryGetValue(goals[i].Skill, out var sc)) continue;
             baseMax[i] = Math.Min(caps[i], Math.Max(1, sc.BaseMax));
-            if (goals[i].Level > baseMax[i]) capUnlocks[i] = sc.Unlocks;
+            capUnlocks[i] = sc.Unlocks;
         }
 
         if (log != null)
@@ -300,6 +301,9 @@ public static class LoadoutSolver
         var capReqMap = new Dictionary<string, int>(StringComparer.Ordinal);
         for (int i = 0; i < n; i++)
         {
+            // 只有目标本身超过基础上限时，才需要强制凑极意套装；
+            // 目标在基础上限以内的技能（如加护 Lv3）不受影响。
+            if (goals[i].Level <= baseMax[i] || baseMax[i] >= caps[i]) continue;
             if (capUnlocks[i].Count == 0) continue;
             var best = capUnlocks[i].OrderBy(u => u.Pieces).ThenBy(u => u.Level).First();
             if (!db.SetBonusByName.TryGetValue(best.Bonus, out var bslug) || string.IsNullOrEmpty(bslug.Slug))
@@ -1286,9 +1290,14 @@ public static class LoadoutSolver
         if (gctx.CapReqs.Count > 0)
         {
             for (int g = 0; g < n; g++)
+            {
+                // 只有目标超过基础上限的技能，才需要把它的极意套装拉进优先候选；
+                // 目标在基础上限以内时，解锁套装只是普通可选件，不该占优先名额。
+                if (goals[g].Level <= gctx.BaseMax[g]) continue;
                 foreach (var u in gctx.CapUnlocks[g])
                     if (db.SetBonusByName.TryGetValue(u.Bonus, out var cu))
                         goalBonusSlugs.Add(cu.Slug);
+            }
             foreach (var u in gctx.UnlockAll)
                 if (db.SetBonusByName.TryGetValue(u.Bonus, out var au))
                     goalBonusSlugs.Add(au.Slug);
@@ -1851,10 +1860,15 @@ public static class LoadoutSolver
         // 五件自带的技能（不含护石）与白带词条
         long gearPack = 0;
         int gearWaste = 0;
+        // 未封顶的原始装备等级：用于统计「多件叠加后超过实际上限」的浪费。
+        // 例如雪崩头+阿斯特拉腕各给 2 级加护，合起来 4 级，但没解锁时上限只有 3 级。
+        var rawGear = new int[n];
         for (int i = 0; i < picked.Length; i++)
         {
             gearPack = AddCapped(gearPack, picked[i].G, gctx.Caps, n);
             gearWaste += picked[i].Waste;
+            for (int g = 0; g < n; g++)
+                rawGear[g] += Lv(picked[i].G, g);
         }
 
         // 各等级孔的数量：整套最费钱的部分（填珠回溯 + 挑护石 + 建方案）只跟
@@ -1949,16 +1963,16 @@ public static class LoadoutSolver
         var skills = new List<SkillAchievement>(n);
         int gearLevelSum = 0, decoLevelSum = 0;
 
-        // 上限解锁（极意）判定：目标等级超过「没极意时的上限」，方案里就必须有对应套装技能，
-        // 否则按基础值结算 —— 游戏里上限没解锁，多堆的等级不生效，不该假装达成。
+        // 上限解锁（极意）判定：目标等级超过「没极意时的上限」，方案里就必须有对应套装技能；
+        // 目标没超过基础上限时也不能直接用技能表满级，仍要按基础值封顶。
+        // 例：精灵加护基础上限 3，目标 Lv3，装备堆到 4 级，没解锁时只按 3 级结算。
         var capEff = new int[n];
         Array.Copy(gctx.Caps, capEff, n);
         var capNotes = new List<string>();
         int capLocked = 0;
         for (int g = 0; g < n; g++)
         {
-            if (isSet[g] || gctx.CapUnlocks[g].Count == 0) continue;
-            if (goals[g].Level <= gctx.BaseMax[g]) continue;
+            if (isSet[g] || gctx.BaseMax[g] >= gctx.Caps[g]) continue;
 
             // 判定看「穿了几件」，不是套装技能的档位等级：
             // 游戏里套装技能的「LvN」其实就是「穿 N 件」（碎龙的真髓 Lv3 = 3 件），
@@ -1969,14 +1983,18 @@ public static class LoadoutSolver
                 .FirstOrDefault(u => bonusHits.Any(h => h.Name == u.Bonus && h.Pieces >= u.Pieces));
 
             int gain = gctx.Caps[g] - gctx.BaseMax[g];
+            bool needsUnlock = goals[g].Level > gctx.BaseMax[g];
             if (hit == null)
             {
                 capEff[g] = gctx.BaseMax[g];
-                capLocked++;
-                capNotes.Add($"{goals[g].Skill}：目标 Lv{goals[g].Level} 需要极意（上限 +{gain}），"
-                           + $"本方案没有 {CapText(gctx.CapUnlocks[g])}，只能按 Lv{gctx.BaseMax[g]} 结算");
+                if (needsUnlock)
+                {
+                    capLocked++;
+                    capNotes.Add($"{goals[g].Skill}：目标 Lv{goals[g].Level} 需要极意（上限 +{gain}），"
+                               + $"本方案没有 {CapText(gctx.CapUnlocks[g])}，只能按 Lv{gctx.BaseMax[g]} 结算");
+                }
             }
-            else
+            else if (needsUnlock)
             {
                 // 用户会问「为什么要穿这几件」：数一下其中自带技能与目标无关的件数，
                 // 有就明说是为凑件数，没有就只陈述解锁来源 —— 别硬套「无关」这顶帽子。
@@ -1989,6 +2007,16 @@ public static class LoadoutSolver
                     : "";
                 capNotes.Add($"{goals[g].Skill}：上限 +{gain} 靠 {hit.Bonus} 凑够 {hit.Pieces} 件解锁{tail}");
             }
+        }
+
+        // 原始等级相对目标的溢出：除了最终显示等级超过目标，也包括「装备叠到 4 级但被基础上限截回 3 级」
+        // 这种看不见的浪费。珠子补缺本身不会超目标，但双词条珠可能顺手把另一项顶过线，一并算进来。
+        int overflow = 0;
+        for (int g = 0; g < n; g++)
+        {
+            if (isSet[g] || goals[g].Tier == GoalTier.Bonus) continue;
+            int rawLv = rawGear[g] + Lv(charmPack, g) + finalPack[g];
+            overflow += Math.Max(0, rawLv - goals[g].Level);
         }
 
         for (int g = 0; g < n; g++)
@@ -2072,6 +2100,7 @@ public static class LoadoutSolver
             DecoLevelSum = decoLevelSum,
             GearWaste = gearWaste,
             DecoWaste = decoWaste,
+            Overflow = overflow,
             // goals 已按档位 + 优先级排序，索引即处理顺序
             PriorityLevels = skills.Select(s => s.Level).ToArray(),
             PriorityTargets = skills.Select(s => s.Target).ToArray(),
