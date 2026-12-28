@@ -1,0 +1,22 @@
+# .NET / Visual Studio 构建产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.nupkg
+
+# 发布与分发产物
+dist/
+发布包/
+
+# 本地缓存与运行日志
+_cache/
+logs/
+*.log
+
+# 本机运行配置（每台机器不同）
+loadouts.json
+settings.json
+hud_overlay.json

@@ -1,0 +1,2240 @@
+{
+  "source": "mhw-db.com/armor/sets 的 bonus 字段，与 poedb 套装/技能中文名按 slug 对齐",
+  "bonuses": [
+    {
+      "slug": "Anjanath Power",
+      "name": "蛮颚龙之力",
+      "maxLevel": 3,
+      "desc": "Lv3 振奋 体力降低至40％以下时， 一定时间内耐力的消耗量会减少。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Temporarily reduces stamina depletion when health is at 40% or lower."
+        }
+      ]
+    },
+    {
+      "slug": "Legiana Blessing",
+      "name": "风漂龙之恩宠",
+      "maxLevel": 3,
+      "desc": "Lv3 幸运 完成任务获得的报酬 数量容易变多。 （从任务中途 开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Good chance of increased quest rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Odogaron Power",
+      "name": "惨爪龙之力",
+      "maxLevel": 3,
+      "desc": "Lv3 拔刀术【力】 追加、强化了武器拔刀攻击引起昏厥的能力， 攻击力也会小幅提升。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Adds a stun effect to draw attacks and slightly increases attack power."
+        }
+      ]
+    },
+    {
+      "slug": "Rathalos Power",
+      "name": "火龙之力",
+      "maxLevel": 3,
+      "desc": "Lv3 会心攻击【属性】 因攻击而出现会心时， 所造成的属性伤害 （火、水、雷、冰、龙）会提高。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Diablos Power",
+      "name": "角龙之力",
+      "maxLevel": 3,
+      "desc": "Lv3 钝器能手 锐利度愈差攻击力愈高。远距离 武器的近身攻击威力与使敌人昏厥 的容易度有大幅提升。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises attack as your weapon loses sharpness. Also boosts ranged weapon melee attacks and odds of stunning."
+        }
+      ]
+    },
+    {
+      "slug": "Kirin Blessing",
+      "name": "幻兽之恩惠",
+      "maxLevel": 4,
+      "desc": "Lv4 捕获名人 高机率增加捕获取得的报酬数量。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 4,
+          "level": 1,
+          "effect": "High chance of increased capture rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Odogaron Mastery",
+      "name": "惨爪龙之奥秘",
+      "maxLevel": 4,
+      "desc": "Lv2 拔刀术【力】 追加、强化了武器拔刀攻击引起昏厥的能力， 攻击力也会小幅提升。 / Lv4 刚刃研磨 研磨武器后， 一定时间内锐利度不会降低。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Adds a stun effect to draw attacks and slightly increases attack power."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Weapon sharpness does not decrease for a set time after sharpening."
+        }
+      ]
+    },
+    {
+      "slug": "Pink Rathian Mastery",
+      "name": "樱火龙之奥秘",
+      "maxLevel": 3,
+      "desc": "Lv3 毒伤害强化 提高对怪物施毒的 效果时间。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Extends the duration of your poison's effect on monsters."
+        }
+      ]
+    },
+    {
+      "slug": "Anjanath Will",
+      "name": "蛮颚龙之斗志",
+      "maxLevel": 4,
+      "desc": "Lv2 振奋 体力降低至40％以下时， 一定时间内耐力的消耗量会减少。 / Lv4 突破耐力上限 增加耐力的上限值。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Temporarily reduces stamina depletion when health is at 40% or lower."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Increases stamina cap."
+        }
+      ]
+    },
+    {
+      "slug": "Legiana Favor",
+      "name": "风漂龙之恩宠",
+      "maxLevel": 4,
+      "desc": "Lv2 幸运 完成任务获得的报酬 数量容易变多。 （从任务中途 开始使用不会有效果） / Lv4 解放弓的蓄力阶段 弓的蓄力阶段增加1个阶段。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Good chance of increased quest rewards. (No effect when joining mid-quest.)"
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Increases max bow charge level by one."
+        }
+      ]
+    },
+    {
+      "slug": "Vaal Hazak Vitality",
+      "name": "尸套龙之命脉",
+      "maxLevel": 3,
+      "desc": "Lv3 超回复力 体力在达到槽的最大值前 会持续自动回复。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Allows recovery to exceed the red portion of the health gauge."
+        }
+      ]
+    },
+    {
+      "slug": "Rathalos Mastery",
+      "name": "火龙之奥秘",
+      "maxLevel": 4,
+      "desc": "Lv4 心眼／弹道强化 攻击不会被弹开。 ／缩短弹药、箭矢达到 最大威力时的距离。 / Lv2 会心攻击【属性】 因攻击而出现会心时， 所造成的属性伤害 （火、水、雷、冰、龙）会提高。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Prevents attacks from being deflected. Also shortens the distance before ammo and arrows reach maximum power."
+        }
+      ]
+    },
+    {
+      "slug": "Diablos Mastery",
+      "name": "角龙之奥秘",
+      "maxLevel": 4,
+      "desc": "Lv2 钝器能手 锐利度愈差攻击力愈高。远距离 武器的近身攻击威力与使敌人昏厥 的容易度有大幅提升。 / Lv4 无属性强化 强化装备中的无属性武器。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Raises attack as your weapon loses sharpness. Also boosts ranged weapon melee attacks and odds of stunning."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Powers up non-elemental weapons you have equipped."
+        }
+      ]
+    },
+    {
+      "slug": "Kirin Favor",
+      "name": "幻兽之恩宠",
+      "maxLevel": 3,
+      "desc": "Lv3 捕获名人 高机率增加捕获取得的报酬数量。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "High chance of increased capture rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Nergigante Hunger",
+      "name": "灭尽龙之饥饿",
+      "maxLevel": 3,
+      "desc": "Lv3 加速再生 若持续攻击命中怪物， 便能恢复体力。恢复量会 依武器种类不同而有所变动。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Regenerates your health as you continually attack a monster. Recovery varies by weapon."
+        }
+      ]
+    },
+    {
+      "slug": "Uragaan Protection",
+      "name": "爆锤龙之守护",
+      "maxLevel": 3,
+      "desc": "Lv3 防御强化 可以防御 一般无法防御的攻击。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Allows you to guard against ordinarily unblockable attacks."
+        }
+      ]
+    },
+    {
+      "slug": "Bazelgeuse Protection",
+      "name": "爆鳞龙之守护",
+      "maxLevel": 3,
+      "desc": "Lv3 毅力 当体力在一定程度以上时，即使 承受了超过这部分体力的伤害， 也能撑住而不精疲力尽。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Above a certain health threshold, you withstand an attack that would normally cart you (once only)."
+        }
+      ]
+    },
+    {
+      "slug": "Xeno'jiiva Divinity",
+      "name": "冥灯龙之神秘",
+      "maxLevel": 3,
+      "desc": "Lv3 利刃／弹丸节约 降低一半锐利度的消耗。 ／有机会不消耗弩枪的 枪体及其弹药。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Halves sharpness loss. For bows and bowguns, shots have a chance not to expend coatings or ammo."
+        }
+      ]
+    },
+    {
+      "slug": "Teostra Technique",
+      "name": "炎王龙之武技",
+      "maxLevel": 3,
+      "desc": "Lv3 达人艺 发生会心攻击时，不会消耗锐利度。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Prevents your weapon from losing sharpness during critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Kushala Daora Flight",
+      "name": "钢龙之飞翔",
+      "maxLevel": 3,
+      "desc": "Lv3 风压完全无效 使全部的风压无效。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Negates all wind pressure."
+        }
+      ]
+    },
+    {
+      "slug": "Guild Guidance",
+      "name": "公会之指引",
+      "maxLevel": 4,
+      "desc": "Lv4 强运 高机率增加任务完成获得的报酬数量。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 4,
+          "level": 1,
+          "effect": "High chance of increased quest rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Zorah Magdaros Mastery",
+      "name": "熔山龙之奥秘",
+      "maxLevel": 3,
+      "desc": "Lv3 会心攻击【特殊】 因攻击而出现会心时， 所造成的状态异常值 （麻痹、毒、睡眠、爆破）会提高。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases abnormal status effect damage (paralysis, poison, sleep, blast) when landing critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Commission Guidance",
+      "name": "调查团之指引",
+      "maxLevel": 4,
+      "desc": "Lv4 剥取名人 剥取次数增加1次。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 4,
+          "level": 1,
+          "effect": "Lets you carve one additional time. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Soul of the Dragoon",
+      "name": "龙骑士之证",
+      "maxLevel": 4,
+      "desc": "Lv2 飞燕【属性】 跳跃攻击的属性伤害提升。 / Lv4 达人艺 发生会心攻击时，不会消耗锐利度。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Elemental damage increased for jumping attacks."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Prevents your weapon from losing sharpness during critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Lunastra Favor",
+      "name": "炎妃龙之恩宠",
+      "maxLevel": 4,
+      "desc": "Lv2 突破耐力上限 增加耐力的上限值。 / Lv4 心眼／弹道强化 攻击不会被弹开。 ／缩短弹药、箭矢达到 最大威力时的距离。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Increases stamina cap."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Prevents attacks from being deflected. Also shortens the distance before ammo and arrows reach maximum power."
+        }
+      ]
+    },
+    {
+      "slug": "Witcher's Knowledge",
+      "name": "猎魔人的心得",
+      "maxLevel": 4,
+      "desc": "Lv2 伊格尼强度 猎魔人受过严苛的试炼， 只有掌握极致奥义者，才能使用 强力的火焰魔法「伊格尼法印」。 / Lv4 超回复力 体力在达到槽的最大值前 会持续自动回复。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Only those who complete the rigorous witcher training are allowed to use the powerful magic of the Igni Sign."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Allows recovery to exceed the red portion of the health gauge."
+        }
+      ]
+    },
+    {
+      "slug": "Anjanath Dominance",
+      "name": "蛮颚龙的霸气",
+      "maxLevel": 2,
+      "desc": "Lv2 突破耐力上限 增加耐力的上限值。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Increases stamina cap."
+        }
+      ]
+    },
+    {
+      "slug": "Rathian Essence",
+      "name": "雌火龙的真髓",
+      "maxLevel": 2,
+      "desc": "Lv2 毒伤害强化 提高对怪物施毒的 效果时间。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Extends the duration of your poison's effect on monsters."
+        }
+      ]
+    },
+    {
+      "slug": "Barioth Hidden Art",
+      "name": "冰牙龙的秘技",
+      "maxLevel": 2,
+      "desc": "Lv2 拔刀术【力】 追加、强化了武器拔刀攻击引起昏厥的能力， 攻击力也会小幅提升。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Adds a stun effect to draw attacks and slightly increases attack power."
+        }
+      ]
+    },
+    {
+      "slug": "Rathalos Essence",
+      "name": "火龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 心眼／弹道强化 攻击不会被弹开。 ／缩短弹药、箭矢达到 最大威力时的距离。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Prevents attacks from being deflected. Also shortens the distance before ammo and arrows reach maximum power."
+        }
+      ]
+    },
+    {
+      "slug": "Diablos Ambition",
+      "name": "角龙的霸气",
+      "maxLevel": 3,
+      "desc": "Lv3 击晕术·极意 解放ＫＯ术技能的等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Slugger skill to 5."
+        }
+      ]
+    },
+    {
+      "slug": "Legiana Ambition",
+      "name": "风漂龙的霸气",
+      "maxLevel": 3,
+      "desc": "Lv3 解放弓的蓄力阶段 弓的蓄力阶段增加1个阶段。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases max bow charge level by one."
+        }
+      ]
+    },
+    {
+      "slug": "Odogaron Essence",
+      "name": "惨爪龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 刚刃研磨 研磨武器后， 一定时间内锐利度不会降低。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Weapon sharpness does not decrease for a set time after sharpening."
+        }
+      ]
+    },
+    {
+      "slug": "Uragaan Ambition",
+      "name": "爆锤龙的霸气",
+      "maxLevel": 2,
+      "desc": "Lv2 防御强化 可以防御 一般无法防御的攻击。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Allows you to guard against ordinarily unblockable attacks."
+        }
+      ]
+    },
+    {
+      "slug": "Nargacuga Essence",
+      "name": "迅龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 真·利刃／弹丸节约 锐利度的消耗大幅降低。 提升不需消耗弩枪弹药 及弓的瓶即可发射的机率。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Greatly reduces sharpness loss. Bows and bowguns have a chance not to expend coatings or ammo."
+        }
+      ]
+    },
+    {
+      "slug": "Glavenus Essence",
+      "name": "斩龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 浑身·极意 解放精神抖擞技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises  the maximum level of the Maximum Might skill."
+        }
+      ]
+    },
+    {
+      "slug": "Brachydios Essence",
+      "name": "碎龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 挑战者·极意 解放挑战者技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Agitator skill."
+        }
+      ]
+    },
+    {
+      "slug": "Tigrex Essence",
+      "name": "轰龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 满足感·极意 解放满足感技能的等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Free Meal skill."
+        }
+      ]
+    },
+    {
+      "slug": "Instructor's Guidance",
+      "name": "教官的引导",
+      "maxLevel": 2,
+      "desc": "Lv2 捕获名人 高机率增加捕获取得的报酬数量。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "High chance of increased capture rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Ancient Divinity",
+      "name": "太古的神秘",
+      "maxLevel": 2,
+      "desc": "Lv2 会心攻击【特殊】 因攻击而出现会心时， 所造成的状态异常值 （麻痹、毒、睡眠、爆破）会提高。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Increases abnormal status effect damage (paralysis, poison, sleep, blast) when landing critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Velkhana Divinity",
+      "name": "冰呪龙的神秘",
+      "maxLevel": 4,
+      "desc": "Lv4 寒气炼成 纳刀状态下，会慢慢累积寒气， 强化攻击力。当近身攻击击中时或 发射箭·弹药时，寒气会逐渐丧失。 / Lv2 会心攻击【属性】 因攻击而出现会心时， 所造成的属性伤害 （火、水、雷、冰、龙）会提高。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "An aura of frost builds when your weapon is sheathed, raising attack. Wanes each melee hit or shot fired."
+        }
+      ]
+    },
+    {
+      "slug": "Bazelgeuse Ambition",
+      "name": "爆鳞龙的霸气",
+      "maxLevel": 2,
+      "desc": "Lv2 毅力 当体力在一定程度以上时，即使 承受了超过这部分体力的伤害， 也能撑住而不精疲力尽。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Above a certain health threshold, you withstand an attack that would normally cart you (once only)."
+        }
+      ]
+    },
+    {
+      "slug": "Vaal Soulvein",
+      "name": "尸套龙的灵脉",
+      "maxLevel": 2,
+      "desc": "Lv2 超回复力 体力在达到槽的最大值前 会持续自动回复。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Allows recovery to exceed the red portion of the health gauge."
+        }
+      ]
+    },
+    {
+      "slug": "Kirin Divinity",
+      "name": "幻兽的神秘",
+      "maxLevel": 3,
+      "desc": "Lv3 强运 高机率增加任务完成获得的报酬数量。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "High chance of increased quest rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Namielle Divinity",
+      "name": "溟波龙的神秘",
+      "maxLevel": 4,
+      "desc": "Lv2 属性加速 若持续攻击命中怪物，会发动一定 时间的属性解放/装填扩充等级2。 属性攻击力也会少量提升。 / Lv4 真·属性加速 若持续攻击命中怪物，会发动一定 时间的属性解放/装填扩充等级3。 属性攻击力也会提升。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Continually attacking a monster activates Free Element/Ammo Up Lv2 and increases elemental damage."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Continually attacking a monster activates Free Element/Ammo Up Lv3 and increases elemental damage."
+        }
+      ]
+    },
+    {
+      "slug": "Guild Pride",
+      "name": "公会的见识",
+      "maxLevel": 4,
+      "desc": "Lv2 幸运 完成任务获得的报酬 数量容易变多。 （从任务中途 开始使用不会有效果） / Lv4 剥取名人 剥取次数增加1次。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Good chance of increased quest rewards. (No effect when joining mid-quest.)"
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Lets you carve one additional time. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Commission Alchemy",
+      "name": "调查团的炼金术",
+      "maxLevel": 3,
+      "desc": "Lv3 炸弹客·极意 解放炸弹客技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Bombardier skill."
+        }
+      ]
+    },
+    {
+      "slug": "Nergigante Ambition",
+      "name": "灭尽龙的霸气",
+      "maxLevel": 2,
+      "desc": "Lv2 加速再生 若持续攻击命中怪物， 便能恢复体力。恢复量会 依武器种类不同而有所变动。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Regenerates your health as you continually attack a monster. Recovery varies by weapon."
+        }
+      ]
+    },
+    {
+      "slug": "Shara Ishvalda Divinity",
+      "name": "天地煌啼龙的神秘",
+      "maxLevel": 5,
+      "desc": "Lv4 大地缝缠 装备衣装时，可获得耐震等级3、 风压耐性等级3、耳塞等级3、 胆怯无效之效果。 / Lv5 真·大地缝缠 装备衣装时，可获得耐震等级3、 耳塞等级5、风压完全无效、 胆怯无效之效果。 /",
+      "ranks": [
+        {
+          "pieces": 4,
+          "level": 1,
+          "effect": "While wearing a mantle, gain Windproof Lv3, Earplugs Lv3, Tremor Res Lv3, and Flinch Free."
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "While wearing a mantle, gain Tremor Resistance Lv3, Earplugs Lv5, max Windproof, and Flinch Free."
+        }
+      ]
+    },
+    {
+      "slug": "Deviljho Essence",
+      "name": "恐暴龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 夺取耐力·极意 解放夺取耐力技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Stamina Thief skill."
+        }
+      ]
+    },
+    {
+      "slug": "Gold Rathian Essence",
+      "name": "金火龙的真髓",
+      "maxLevel": 4,
+      "desc": "Lv2 精灵加护·极意 解放精灵加护技能的 等级上限。 / Lv4 真·会心击【特殊】 大幅提升会心攻击产生时造成的 状态异常值（麻痹、毒、睡眠、 爆破）。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Raises the maximum level of the Divine Blessing skill."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Greatly increases status effect damage (paralysis, poison, sleep, blast) when landing critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Silver Rathalos Essence",
+      "name": "银火龙的真髓",
+      "maxLevel": 4,
+      "desc": "Lv2 投射器装填·极意 解放投射器装填数提升技能 等级上限。 / Lv4 真·会心击【属性】 大幅提升会心攻击产生时造成的 属性伤害（火、水、雷、冰、龙）。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Raises the maximum level of the Slinger Capacity skill."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Greatly increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits."
+        }
+      ]
+    },
+    {
+      "slug": "Zinogre Essence",
+      "name": "雷狼龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 力量解放·极意 解放力量解放技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Latent Power skill."
+        }
+      ]
+    },
+    {
+      "slug": "Zorah Magdaros Essence",
+      "name": "熔山龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 炮术·极意 解放炮术技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Artillery skill."
+        }
+      ]
+    },
+    {
+      "slug": "Rajang's Rage",
+      "name": "金狮子的怒气",
+      "maxLevel": 4,
+      "desc": "Lv2 心眼／弹道强化 攻击不会被弹开。 ／缩短弹药、箭矢达到 最大威力时的距离。 / Lv4 刚刃研磨 研磨武器后， 一定时间内锐利度不会降低。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Prevents attacks from being deflected. Also shortens the distance before ammo and arrows reach maximum power."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Weapon sharpness does not decrease for a set time after sharpening."
+        }
+      ]
+    },
+    {
+      "slug": "Rajang Will",
+      "name": "金狮子之斗志",
+      "maxLevel": 4,
+      "desc": "Lv2 浑身·极意 解放精神抖擞技能的 等级上限。 / Lv4 火场怪力·极意 解放火场怪力技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Raises  the maximum level of the Maximum Might skill."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Raises the maximum level of the Heroics skill."
+        }
+      ]
+    },
+    {
+      "slug": "Brachydios Will",
+      "name": "碎龙之斗志",
+      "maxLevel": 4,
+      "desc": "Lv4 炮术·极意 解放炮术技能的等级上限。 / Lv2 挑战者·极意 解放挑战者技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Raises the maximum level of the Agitator skill."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Raises the maximum level of the Artillery skill."
+        }
+      ]
+    },
+    {
+      "slug": "Safi'jiiva Seal",
+      "name": "冥赤龙的封印",
+      "maxLevel": 5,
+      "desc": "Lv3 龙脉觉醒 拔刀状态下，属性、状态异常值、 会心率上升。攻击时仍会受到伤害， 但持续攻击就能发挥自动回复效果。 / Lv5 真·龙脉觉醒 进一步提升拔刀状态中的攻击性能。 攻击时虽然仍会受到伤害，但只要 持续攻击，就能发挥自动回复效果。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Elem., abnormal status, & affinity up with weapon drawn. Take damage when attacking, but can be recovered by continually attacking."
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Enhances attacks even more with weapon drawn. Take damage when attacking, but can be recovered by continually attacking."
+        }
+      ]
+    },
+    {
+      "slug": "Alatreon Divinity",
+      "name": "煌黑龙的神秘",
+      "maxLevel": 3,
+      "desc": "Lv2 耐性变换【属性】 防御的属性耐性值越高， 装备的武器属性值也越会增高。 / Lv3 全属性耐性强化 全属性耐性值1.2倍 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Equipped weapon's elemental power increases as your armor's elemental resistance increases."
+        },
+        {
+          "pieces": 3,
+          "level": 2,
+          "effect": "Increases all elemental resistances +20%."
+        }
+      ]
+    },
+    {
+      "slug": "Lunastra Essence",
+      "name": "炎妃龙的真髓",
+      "maxLevel": 3,
+      "desc": "Lv3 整备·极意 解放整备技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Raises the maximum level of the Tool Specialist skill."
+        }
+      ]
+    },
+    {
+      "slug": "Kulve Taroth Essence",
+      "name": "绚辉龙的真髓",
+      "maxLevel": 4,
+      "desc": "Lv2 毅力 当体力在一定程度以上时，即使 承受了超过这部分体力的伤害， 也能撑住而不精疲力尽。 / Lv4 满足感·极意 解放满足感技能的等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Above a certain health threshold, you withstand an attack that would normally cart you (once only)."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Raises the maximum level of the Free Meal skill."
+        }
+      ]
+    },
+    {
+      "slug": "Full Bloom Blessing",
+      "name": "盛放之祝福",
+      "maxLevel": 5,
+      "desc": "Lv3 盛放的献礼 【盛放之宴】特别报酬的发生机率提升。 （从任务中途开始使用不会有效果） / Lv5 盛放之恩惠 【盛放之宴】特别报酬的发生机率大幅提升。 （从任务中途开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases odds of getting special Full Bloom rewards."
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Greatly increases odds of getting special Full Bloom rewards."
+        }
+      ]
+    },
+    {
+      "slug": "Sizzling Blessing",
+      "name": "热情的祝福",
+      "maxLevel": 5,
+      "desc": "Lv3 热情的献礼 【热情之宴】特别报酬的发生机率提升。 （从任务中途开始使用不会有效果） / Lv5 热情的恩惠 【热情之宴】特别报酬的发生机率大幅提升。 （从任务中途开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)"
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Greatly increases odds of getting special Sizzling Spice rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Fun Fright Blessing",
+      "name": "惊魂夜的祝福",
+      "maxLevel": 5,
+      "desc": "Lv3 惊魂夜的献礼 【惊魂夜】特别报酬的发生几率提升。 （从任务中途开始使用不会有效果） / Lv5 惊魂夜的恩惠 【惊魂夜】特别报酬的发生几率大幅提升。 （从任务中途开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases odds of getting special Fun Fright rewards. (No effect when joining mid quest.)"
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Greatly increases odds of getting special Fun Fright rewards. (No effect when joining mid quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Joyful Blessing",
+      "name": "万福的祝福",
+      "maxLevel": 5,
+      "desc": "Lv3 万福的献礼 【万福之宴】特别报酬的发生机率提升。 （从任务中途开始使用 不会有效果） / Lv5 万福的恩惠 【万福之宴】特别报酬的发生机率大幅提升。 （从任务中途开始使用 不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases odds of getting special Holiday Joy rewards. (No effect when joining mid-quest.)"
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Greatly increases odds of getting special Holiday Joy rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Appreciation Blessing",
+      "name": "大感谢的祝福",
+      "maxLevel": 5,
+      "desc": "Lv3 大感谢的赠礼 【大感谢之宴】特别报酬的发生机率提升。 （从任务中途开始使用不会有效果） / Lv5 大感谢的恩惠 【大感谢之宴】特别报酬的发生机率大幅提升。 （从任务中途开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 3,
+          "level": 1,
+          "effect": "Increases odds of getting special Grand Appreciation rewards. (No effect when joining mid-quest.)"
+        },
+        {
+          "pieces": 5,
+          "level": 2,
+          "effect": "Greatly increases odds of getting special Grand Appreciation rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    },
+    {
+      "slug": "Frostfang Absolute Art",
+      "name": "冰牙龙的绝技",
+      "maxLevel": 3,
+      "desc": "Lv1 拔刀术【力】 追加、强化了武器拔刀攻击引起昏厥的能力， 攻击力也会小幅提升。 / Lv3 击晕术·极意 解放ＫＯ术技能的等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 1,
+          "level": 1,
+          "effect": "Adds a stun effect to draw attacks and slightly increases attack power."
+        },
+        {
+          "pieces": 3,
+          "level": 2,
+          "effect": "Raises the maximum level of the Slugger skill to 5."
+        }
+      ]
+    },
+    {
+      "slug": "Fatalis Legend",
+      "name": "黑龙的传说",
+      "maxLevel": 4,
+      "desc": "Lv2 继承 解放因极意所限制的 所有技能等级上限。 / Lv4 超越 除了技能【真·利刃／弹丸节约】之外， 任务开始时或力尽倒下后，体力· 耐力＋100 （不与其他效果重复） /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Removes the skill level cap for the skill secrets."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Grants True Razor Sharp/Sharp Shot. Health/Stamina +100 at the start of a Quest or after fainting. (Effect doesn't stack.)"
+        }
+      ]
+    },
+    {
+      "slug": "Survivor",
+      "name": "生还者",
+      "maxLevel": 4,
+      "desc": "Lv2 丧尸·瘴气耐性 不会受瘴气侵蚀的影响， 也不会变成丧尸状态。 / Lv4 挑战者·极意 解放挑战者技能的 等级上限。 /",
+      "ranks": [
+        {
+          "pieces": 2,
+          "level": 1,
+          "effect": "Prevents zombie and effluvial buildup."
+        },
+        {
+          "pieces": 4,
+          "level": 2,
+          "effect": "Raises the maximum level of the Agitator skill."
+        }
+      ]
+    },
+    {
+      "slug": "Gala Suit Blessing",
+      "name": "星辰的祝福",
+      "maxLevel": 1,
+      "desc": "Lv1 强运 完成任务获得的报酬数量变多的几率很高。（从任务中途开始使用不会有效果） /",
+      "ranks": [
+        {
+          "pieces": 5,
+          "level": 1,
+          "effect": "High chance of increased quest rewards. (No effect when joining mid-quest.)"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "setId": 3,
+      "name": "蛮颚龙",
+      "slug": "Anja",
+      "rarity": 3,
+      "bonus": "Anjanath Power"
+    },
+    {
+      "setId": 26,
+      "name": "风漂龙",
+      "slug": "Legiana",
+      "rarity": 4,
+      "bonus": "Legiana Blessing"
+    },
+    {
+      "setId": 28,
+      "name": "惨爪龙",
+      "slug": "Odogaron",
+      "rarity": 4,
+      "bonus": "Odogaron Power"
+    },
+    {
+      "setId": 32,
+      "name": "火龙",
+      "slug": "Rathalos",
+      "rarity": 4,
+      "bonus": "Rathalos Power"
+    },
+    {
+      "setId": 33,
+      "name": "角龙",
+      "slug": "Diablos",
+      "rarity": 4,
+      "bonus": "Diablos Power"
+    },
+    {
+      "setId": 34,
+      "name": "麒麟",
+      "slug": "Kirin",
+      "rarity": 4,
+      "bonus": "Kirin Blessing"
+    },
+    {
+      "setId": 81,
+      "name": "惨爪龙阿尔法",
+      "slug": "Odogaron α",
+      "rarity": 6,
+      "bonus": "Odogaron Mastery"
+    },
+    {
+      "setId": 82,
+      "name": "惨爪龙贝塔",
+      "slug": "Odogaron β",
+      "rarity": 6,
+      "bonus": "Odogaron Mastery"
+    },
+    {
+      "setId": 87,
+      "name": "火龙心阿尔法",
+      "slug": "Rath Heart α",
+      "rarity": 6,
+      "bonus": "Pink Rathian Mastery"
+    },
+    {
+      "setId": 88,
+      "name": "火龙心贝塔",
+      "slug": "Rath Heart β",
+      "rarity": 6,
+      "bonus": "Pink Rathian Mastery"
+    },
+    {
+      "setId": 93,
+      "name": "蛮颚龙阿尔法",
+      "slug": "Anja α",
+      "rarity": 5,
+      "bonus": "Anjanath Will"
+    },
+    {
+      "setId": 94,
+      "name": "蛮颚龙贝塔",
+      "slug": "Anja β",
+      "rarity": 5,
+      "bonus": "Anjanath Will"
+    },
+    {
+      "setId": 95,
+      "name": "风漂龙阿尔法",
+      "slug": "Legiana α",
+      "rarity": 6,
+      "bonus": "Legiana Favor"
+    },
+    {
+      "setId": 96,
+      "name": "风漂龙贝塔",
+      "slug": "Legiana β",
+      "rarity": 6,
+      "bonus": "Legiana Favor"
+    },
+    {
+      "setId": 99,
+      "name": "乌尔德阿尔法",
+      "slug": "Vaal Hazak α",
+      "rarity": 8,
+      "bonus": "Vaal Hazak Vitality"
+    },
+    {
+      "setId": 100,
+      "name": "乌尔德贝塔",
+      "slug": "Vaal Hazak β",
+      "rarity": 8,
+      "bonus": "Vaal Hazak Vitality"
+    },
+    {
+      "setId": 101,
+      "name": "火龙阿尔法",
+      "slug": "Rathalos α",
+      "rarity": 6,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 102,
+      "name": "火龙贝塔",
+      "slug": "Rathalos β",
+      "rarity": 6,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 103,
+      "name": "角龙阿尔法",
+      "slug": "Diablos α",
+      "rarity": 6,
+      "bonus": "Diablos Mastery"
+    },
+    {
+      "setId": 104,
+      "name": "角龙贝塔",
+      "slug": "Diablos β",
+      "rarity": 6,
+      "bonus": "Diablos Mastery"
+    },
+    {
+      "setId": 105,
+      "name": "麒麟阿尔法",
+      "slug": "Kirin α",
+      "rarity": 8,
+      "bonus": "Kirin Favor"
+    },
+    {
+      "setId": 106,
+      "name": "麒麟贝塔",
+      "slug": "Kirin β",
+      "rarity": 8,
+      "bonus": "Kirin Favor"
+    },
+    {
+      "setId": 107,
+      "name": "战纹阿尔法",
+      "slug": "Nergigante α",
+      "rarity": 8,
+      "bonus": "Nergigante Hunger"
+    },
+    {
+      "setId": 108,
+      "name": "战纹贝塔",
+      "slug": "Nergigante β",
+      "rarity": 8,
+      "bonus": "Nergigante Hunger"
+    },
+    {
+      "setId": 109,
+      "name": "爆锤龙阿尔法",
+      "slug": "Uragaan α",
+      "rarity": 7,
+      "bonus": "Uragaan Protection"
+    },
+    {
+      "setId": 110,
+      "name": "爆锤龙贝塔",
+      "slug": "Uragaan β",
+      "rarity": 7,
+      "bonus": "Uragaan Protection"
+    },
+    {
+      "setId": 111,
+      "name": "火龙魂阿尔法",
+      "slug": "Rath Soul α",
+      "rarity": 7,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 112,
+      "name": "火龙魂贝塔",
+      "slug": "Rath Soul β",
+      "rarity": 7,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 113,
+      "name": "暴君角龙阿尔法",
+      "slug": "Diablos Nero α",
+      "rarity": 7,
+      "bonus": "Diablos Mastery"
+    },
+    {
+      "setId": 114,
+      "name": "暴君角龙贝塔",
+      "slug": "Diablos Nero β",
+      "rarity": 7,
+      "bonus": "Diablos Mastery"
+    },
+    {
+      "setId": 115,
+      "name": "爆鳞龙阿尔法",
+      "slug": "Bazel α",
+      "rarity": 7,
+      "bonus": "Bazelgeuse Protection"
+    },
+    {
+      "setId": 116,
+      "name": "爆鳞龙贝塔",
+      "slug": "Bazel β",
+      "rarity": 7,
+      "bonus": "Bazelgeuse Protection"
+    },
+    {
+      "setId": 125,
+      "name": "冥灯幽火阿尔法",
+      "slug": "Xeno'jiiva α",
+      "rarity": 8,
+      "bonus": "Xeno'jiiva Divinity"
+    },
+    {
+      "setId": 126,
+      "name": "冥灯幽火贝塔",
+      "slug": "Xeno'jiiva β",
+      "rarity": 8,
+      "bonus": "Xeno'jiiva Divinity"
+    },
+    {
+      "setId": 127,
+      "name": "帝王阿尔法",
+      "slug": "Teostra α",
+      "rarity": 8,
+      "bonus": "Teostra Technique"
+    },
+    {
+      "setId": 128,
+      "name": "帝王贝塔",
+      "slug": "Teostra β",
+      "rarity": 8,
+      "bonus": "Teostra Technique"
+    },
+    {
+      "setId": 129,
+      "name": "钢龙阿尔法",
+      "slug": "Kushala α",
+      "rarity": 8,
+      "bonus": "Kushala Daora Flight"
+    },
+    {
+      "setId": 130,
+      "name": "钢龙贝塔",
+      "slug": "Kushala β",
+      "rarity": 8,
+      "bonus": "Kushala Daora Flight"
+    },
+    {
+      "setId": 135,
+      "name": "公会十字阿尔法",
+      "slug": "Guild Cross α",
+      "rarity": 8,
+      "bonus": "Guild Guidance"
+    },
+    {
+      "setId": 136,
+      "name": "公会十字贝塔",
+      "slug": "Guild Cross β",
+      "rarity": 8,
+      "bonus": "Guild Guidance"
+    },
+    {
+      "setId": 139,
+      "name": "铸岛熔岩阿尔法",
+      "slug": "Zorah α",
+      "rarity": 6,
+      "bonus": "Zorah Magdaros Mastery"
+    },
+    {
+      "setId": 140,
+      "name": "铸岛熔岩贝塔",
+      "slug": "Zorah β",
+      "rarity": 6,
+      "bonus": "Zorah Magdaros Mastery"
+    },
+    {
+      "setId": 141,
+      "name": "追踪者阿尔法",
+      "slug": "Commission α",
+      "rarity": 8,
+      "bonus": "Commission Guidance"
+    },
+    {
+      "setId": 142,
+      "name": "追踪者贝塔",
+      "slug": "Commission β",
+      "rarity": 8,
+      "bonus": "Commission Guidance"
+    },
+    {
+      "setId": 196,
+      "name": "腾龙阿尔法",
+      "slug": "Drachen α",
+      "rarity": 8,
+      "bonus": "Soul of the Dragoon"
+    },
+    {
+      "setId": 208,
+      "name": "乌尔德伽马",
+      "slug": "Vaal Hazak γ",
+      "rarity": 8,
+      "bonus": "Vaal Hazak Vitality"
+    },
+    {
+      "setId": 209,
+      "name": "麒麟伽马",
+      "slug": "Kirin γ",
+      "rarity": 8,
+      "bonus": "Kirin Favor"
+    },
+    {
+      "setId": 210,
+      "name": "帝王伽马",
+      "slug": "Teostra γ",
+      "rarity": 8,
+      "bonus": "Teostra Technique"
+    },
+    {
+      "setId": 211,
+      "name": "钢龙伽马",
+      "slug": "Kushala γ",
+      "rarity": 8,
+      "bonus": "Kushala Daora Flight"
+    },
+    {
+      "setId": 212,
+      "name": "战纹伽马",
+      "slug": "Nergigante γ",
+      "rarity": 8,
+      "bonus": "Nergigante Hunger"
+    },
+    {
+      "setId": 213,
+      "name": "铸岛熔岩伽马",
+      "slug": "Zorah γ",
+      "rarity": 8,
+      "bonus": "Zorah Magdaros Mastery"
+    },
+    {
+      "setId": 214,
+      "name": "冥灯幽火伽马",
+      "slug": "Xeno'jiiva γ",
+      "rarity": 8,
+      "bonus": "Xeno'jiiva Divinity"
+    },
+    {
+      "setId": 217,
+      "name": "隆阿尔法",
+      "slug": "Ryu α",
+      "rarity": 7,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 218,
+      "name": "樱阿尔法",
+      "slug": "Sakura α",
+      "rarity": 6,
+      "bonus": "Pink Rathian Mastery"
+    },
+    {
+      "setId": 219,
+      "name": "苍星之将阿尔法",
+      "slug": "Azure Starlord α",
+      "rarity": 7,
+      "bonus": "Rathalos Mastery"
+    },
+    {
+      "setId": 221,
+      "name": "皇后阿尔法",
+      "slug": "Lunastra α",
+      "rarity": 8,
+      "bonus": "Lunastra Favor"
+    },
+    {
+      "setId": 222,
+      "name": "皇后贝塔",
+      "slug": "Lunastra β",
+      "rarity": 8,
+      "bonus": "Lunastra Favor"
+    },
+    {
+      "setId": 243,
+      "name": "皇后伽马",
+      "slug": "Lunastra γ",
+      "rarity": 8,
+      "bonus": "Lunastra Favor"
+    },
+    {
+      "setId": 244,
+      "name": "杰洛特阿尔法",
+      "slug": "Geralt α",
+      "rarity": 8,
+      "bonus": "Witcher's Knowledge"
+    },
+    {
+      "setId": 298,
+      "name": "精英·蛮颚龙阿尔法",
+      "slug": "Anja α+",
+      "rarity": 9,
+      "bonus": "Anjanath Dominance"
+    },
+    {
+      "setId": 299,
+      "name": "精英·蛮颚龙贝塔",
+      "slug": "Anja β+",
+      "rarity": 9,
+      "bonus": "Anjanath Dominance"
+    },
+    {
+      "setId": 300,
+      "name": "精英·雌火龙阿尔法",
+      "slug": "Rathian α+",
+      "rarity": 9,
+      "bonus": "Rathian Essence"
+    },
+    {
+      "setId": 301,
+      "name": "精英·雌火龙贝塔",
+      "slug": "Rathian β+",
+      "rarity": 9,
+      "bonus": "Rathian Essence"
+    },
+    {
+      "setId": 302,
+      "name": "精英·火龙心阿尔法",
+      "slug": "Rath Heart α+",
+      "rarity": 9,
+      "bonus": "Rathian Essence"
+    },
+    {
+      "setId": 303,
+      "name": "精英·火龙心贝塔",
+      "slug": "Rath Heart β+",
+      "rarity": 9,
+      "bonus": "Rathian Essence"
+    },
+    {
+      "setId": 330,
+      "name": "精英·冰牙龙阿尔法",
+      "slug": "Barioth α+",
+      "rarity": 10,
+      "bonus": "Barioth Hidden Art"
+    },
+    {
+      "setId": 331,
+      "name": "精英·冰牙龙贝塔",
+      "slug": "Barioth β+",
+      "rarity": 10,
+      "bonus": "Barioth Hidden Art"
+    },
+    {
+      "setId": 332,
+      "name": "精英·火龙阿尔法",
+      "slug": "Rathalos α+",
+      "rarity": 10,
+      "bonus": "Rathalos Essence"
+    },
+    {
+      "setId": 333,
+      "name": "精英·火龙贝塔",
+      "slug": "Rathalos β+",
+      "rarity": 10,
+      "bonus": "Rathalos Essence"
+    },
+    {
+      "setId": 334,
+      "name": "精英·角龙阿尔法",
+      "slug": "Diablos α+",
+      "rarity": 10,
+      "bonus": "Diablos Ambition"
+    },
+    {
+      "setId": 335,
+      "name": "精英·角龙贝塔",
+      "slug": "Diablos β+",
+      "rarity": 10,
+      "bonus": "Diablos Ambition"
+    },
+    {
+      "setId": 336,
+      "name": "精英·风漂龙阿尔法",
+      "slug": "Legiana α+",
+      "rarity": 10,
+      "bonus": "Legiana Ambition"
+    },
+    {
+      "setId": 337,
+      "name": "精英·风漂龙贝塔",
+      "slug": "Legiana β+",
+      "rarity": 10,
+      "bonus": "Legiana Ambition"
+    },
+    {
+      "setId": 338,
+      "name": "精英·惨爪阿尔法",
+      "slug": "Odogaron α+",
+      "rarity": 10,
+      "bonus": "Odogaron Essence"
+    },
+    {
+      "setId": 339,
+      "name": "精英·惨爪贝塔",
+      "slug": "Odogaron β+",
+      "rarity": 10,
+      "bonus": "Odogaron Essence"
+    },
+    {
+      "setId": 342,
+      "name": "精英·爆锤龙阿尔法",
+      "slug": "Uragaan α+",
+      "rarity": 10,
+      "bonus": "Uragaan Ambition"
+    },
+    {
+      "setId": 343,
+      "name": "精英·爆锤龙贝塔",
+      "slug": "Uragaan β+",
+      "rarity": 10,
+      "bonus": "Uragaan Ambition"
+    },
+    {
+      "setId": 344,
+      "name": "精英·迅龙阿尔法",
+      "slug": "Nargacuga α+",
+      "rarity": 10,
+      "bonus": "Nargacuga Essence"
+    },
+    {
+      "setId": 345,
+      "name": "精英·迅龙贝塔",
+      "slug": "Nargacuga β+",
+      "rarity": 10,
+      "bonus": "Nargacuga Essence"
+    },
+    {
+      "setId": 346,
+      "name": "精英·斩龙阿尔法",
+      "slug": "Glavenus α+",
+      "rarity": 10,
+      "bonus": "Glavenus Essence"
+    },
+    {
+      "setId": 347,
+      "name": "精英·斩龙贝塔",
+      "slug": "Glavenus β+",
+      "rarity": 10,
+      "bonus": "Glavenus Essence"
+    },
+    {
+      "setId": 348,
+      "name": "精英·碎龙阿尔法",
+      "slug": "Brachydios α+",
+      "rarity": 10,
+      "bonus": "Brachydios Essence"
+    },
+    {
+      "setId": 349,
+      "name": "精英·碎龙贝塔",
+      "slug": "Brachydios β+",
+      "rarity": 10,
+      "bonus": "Brachydios Essence"
+    },
+    {
+      "setId": 350,
+      "name": "精英·轰龙阿尔法",
+      "slug": "Tigrex α+",
+      "rarity": 10,
+      "bonus": "Tigrex Essence"
+    },
+    {
+      "setId": 351,
+      "name": "精英·轰龙贝塔",
+      "slug": "Tigrex β+",
+      "rarity": 10,
+      "bonus": "Tigrex Essence"
+    },
+    {
+      "setId": 352,
+      "name": "精英·雷颚阿尔法",
+      "slug": "Fulgur Anja α+",
+      "rarity": 11,
+      "bonus": "Anjanath Dominance"
+    },
+    {
+      "setId": 353,
+      "name": "精英·雷颚贝塔",
+      "slug": "Fulgur Anja β+",
+      "rarity": 11,
+      "bonus": "Anjanath Dominance"
+    },
+    {
+      "setId": 356,
+      "name": "精英·黑带阿尔法",
+      "slug": "Black Belt α+",
+      "rarity": 11,
+      "bonus": "Instructor's Guidance"
+    },
+    {
+      "setId": 357,
+      "name": "精英·黑带贝塔",
+      "slug": "Black Belt β+",
+      "rarity": 11,
+      "bonus": "Instructor's Guidance"
+    },
+    {
+      "setId": 363,
+      "name": "精英·霜漂阿尔法",
+      "slug": "Shrieking Legia α+",
+      "rarity": 11,
+      "bonus": "Legiana Ambition"
+    },
+    {
+      "setId": 364,
+      "name": "精英·霜漂贝塔",
+      "slug": "Shrieking Legia β+",
+      "rarity": 11,
+      "bonus": "Legiana Ambition"
+    },
+    {
+      "setId": 365,
+      "name": "精英·火龙魂阿尔法",
+      "slug": "Rath Soul α+",
+      "rarity": 11,
+      "bonus": "Rathalos Essence"
+    },
+    {
+      "setId": 366,
+      "name": "精英·火龙魂贝塔",
+      "slug": "Rath Soul β+",
+      "rarity": 11,
+      "bonus": "Rathalos Essence"
+    },
+    {
+      "setId": 367,
+      "name": "精英·暴君角龙阿尔法",
+      "slug": "Diablos Nero α+",
+      "rarity": 11,
+      "bonus": "Diablos Ambition"
+    },
+    {
+      "setId": 368,
+      "name": "精英·暴君角龙贝塔",
+      "slug": "Diablos Nero β+",
+      "rarity": 11,
+      "bonus": "Diablos Ambition"
+    },
+    {
+      "setId": 369,
+      "name": "精英·亡爪阿尔法",
+      "slug": "Death Garon α+",
+      "rarity": 11,
+      "bonus": "Odogaron Essence"
+    },
+    {
+      "setId": 370,
+      "name": "精英·亡爪贝塔",
+      "slug": "Death Garon β+",
+      "rarity": 11,
+      "bonus": "Odogaron Essence"
+    },
+    {
+      "setId": 371,
+      "name": "精英·斩黄阿尔法",
+      "slug": "Acidic Glavenus α+",
+      "rarity": 11,
+      "bonus": "Glavenus Essence"
+    },
+    {
+      "setId": 372,
+      "name": "精英·斩黄贝塔",
+      "slug": "Acidic Glavenus β+",
+      "rarity": 11,
+      "bonus": "Glavenus Essence"
+    },
+    {
+      "setId": 373,
+      "name": "精英·机械阿尔法",
+      "slug": "Artian α+",
+      "rarity": 10,
+      "bonus": "Ancient Divinity"
+    },
+    {
+      "setId": 374,
+      "name": "精英·机械贝塔",
+      "slug": "Artian β+",
+      "rarity": 10,
+      "bonus": "Ancient Divinity"
+    },
+    {
+      "setId": 382,
+      "name": "精英·雪崩阿尔法",
+      "slug": "Velkhana α+",
+      "rarity": 12,
+      "bonus": "Velkhana Divinity"
+    },
+    {
+      "setId": 383,
+      "name": "精英·雪崩贝塔",
+      "slug": "Velkhana β+",
+      "rarity": 12,
+      "bonus": "Velkhana Divinity"
+    },
+    {
+      "setId": 384,
+      "name": "精英·矜持阿尔法",
+      "slug": "Seething Bazel α+",
+      "rarity": 11,
+      "bonus": "Bazelgeuse Ambition"
+    },
+    {
+      "setId": 385,
+      "name": "精英·矜持贝塔",
+      "slug": "Seething Bazel β+",
+      "rarity": 11,
+      "bonus": "Bazelgeuse Ambition"
+    },
+    {
+      "setId": 386,
+      "name": "精英·死灭阿尔法",
+      "slug": "Blackveil Hazak α+",
+      "rarity": 12,
+      "bonus": "Vaal Soulvein"
+    },
+    {
+      "setId": 387,
+      "name": "精英·死灭贝塔",
+      "slug": "Blackveil Hazak β+",
+      "rarity": 12,
+      "bonus": "Vaal Soulvein"
+    },
+    {
+      "setId": 388,
+      "name": "精英·帝王阿尔法",
+      "slug": "Teostra α+",
+      "rarity": 12,
+      "bonus": "Teostra Technique"
+    },
+    {
+      "setId": 389,
+      "name": "精英·帝王贝塔",
+      "slug": "Teostra β+",
+      "rarity": 12,
+      "bonus": "Teostra Technique"
+    },
+    {
+      "setId": 390,
+      "name": "精英·钢龙阿尔法",
+      "slug": "Kushala α+",
+      "rarity": 12,
+      "bonus": "Kushala Daora Flight"
+    },
+    {
+      "setId": 391,
+      "name": "精英·钢龙贝塔",
+      "slug": "Kushala β+",
+      "rarity": 12,
+      "bonus": "Kushala Daora Flight"
+    },
+    {
+      "setId": 392,
+      "name": "精英·麒麟阿尔法",
+      "slug": "Kirin α+",
+      "rarity": 12,
+      "bonus": "Kirin Divinity"
+    },
+    {
+      "setId": 393,
+      "name": "精英·麒麟贝塔",
+      "slug": "Kirin β+",
+      "rarity": 12,
+      "bonus": "Kirin Divinity"
+    },
+    {
+      "setId": 394,
+      "name": "精英·触角阿尔法",
+      "slug": "Namielle α+",
+      "rarity": 12,
+      "bonus": "Namielle Divinity"
+    },
+    {
+      "setId": 395,
+      "name": "精英·触角贝塔",
+      "slug": "Namielle β+",
+      "rarity": 12,
+      "bonus": "Namielle Divinity"
+    },
+    {
+      "setId": 398,
+      "name": "精英·公会宫殿阿尔法",
+      "slug": "Guild Palace α+",
+      "rarity": 11,
+      "bonus": "Guild Pride"
+    },
+    {
+      "setId": 399,
+      "name": "精英·公会宫殿贝塔",
+      "slug": "Guild Palace β+",
+      "rarity": 11,
+      "bonus": "Guild Pride"
+    },
+    {
+      "setId": 400,
+      "name": "精英·蒸汽贵族阿尔法",
+      "slug": "Clockwork α+",
+      "rarity": 10,
+      "bonus": "Commission Alchemy"
+    },
+    {
+      "setId": 401,
+      "name": "精英·蒸汽贵族贝塔",
+      "slug": "Clockwork β+",
+      "rarity": 10,
+      "bonus": "Commission Alchemy"
+    },
+    {
+      "setId": 403,
+      "name": "精英·狂纹阿尔法",
+      "slug": "Ruiner Nergi α+",
+      "rarity": 12,
+      "bonus": "Nergigante Ambition"
+    },
+    {
+      "setId": 404,
+      "name": "精英·狂纹贝塔",
+      "slug": "Ruiner Nergi β+",
+      "rarity": 12,
+      "bonus": "Nergigante Ambition"
+    },
+    {
+      "setId": 405,
+      "name": "精英·迦楼罗阿尔法",
+      "slug": "Shara Ishvalda α+",
+      "rarity": 12,
+      "bonus": "Shara Ishvalda Divinity"
+    },
+    {
+      "setId": 406,
+      "name": "精英·迦楼罗贝塔",
+      "slug": "Shara Ishvalda β+",
+      "rarity": 12,
+      "bonus": "Shara Ishvalda Divinity"
+    },
+    {
+      "setId": 407,
+      "name": "精英·贪欲阿尔法",
+      "slug": "Savage Jho α+",
+      "rarity": 11,
+      "bonus": "Deviljho Essence"
+    },
+    {
+      "setId": 408,
+      "name": "精英·贪欲贝塔",
+      "slug": "Savage Jho β+",
+      "rarity": 11,
+      "bonus": "Deviljho Essence"
+    },
+    {
+      "setId": 411,
+      "name": "精英·公会成果阿尔法",
+      "slug": "Guildwork α+",
+      "rarity": 12,
+      "bonus": "Guild Pride"
+    },
+    {
+      "setId": 412,
+      "name": "精英·公会成果贝塔",
+      "slug": "Guildwork β+",
+      "rarity": 12,
+      "bonus": "Guild Pride"
+    },
+    {
+      "setId": 414,
+      "name": "精英·金黄澄月阿尔法",
+      "slug": "Golden Lune α+",
+      "rarity": 12,
+      "bonus": "Gold Rathian Essence"
+    },
+    {
+      "setId": 415,
+      "name": "精英·金黄澄月贝塔",
+      "slug": "Golden Lune β+",
+      "rarity": 12,
+      "bonus": "Gold Rathian Essence"
+    },
+    {
+      "setId": 416,
+      "name": "精英·银白耀日阿尔法",
+      "slug": "Silver Sol α+",
+      "rarity": 12,
+      "bonus": "Silver Rathalos Essence"
+    },
+    {
+      "setId": 417,
+      "name": "精英·银白耀日贝塔",
+      "slug": "Silver Sol β+",
+      "rarity": 12,
+      "bonus": "Silver Rathalos Essence"
+    },
+    {
+      "setId": 420,
+      "name": "精英·雷狼龙阿尔法",
+      "slug": "Zinogre α+",
+      "rarity": 11,
+      "bonus": "Zinogre Essence"
+    },
+    {
+      "setId": 421,
+      "name": "精英·雷狼龙贝塔",
+      "slug": "Zinogre β+",
+      "rarity": 11,
+      "bonus": "Zinogre Essence"
+    },
+    {
+      "setId": 422,
+      "name": "精英·狱狼龙阿尔法",
+      "slug": "Stygian Zin α+",
+      "rarity": 11,
+      "bonus": "Zinogre Essence"
+    },
+    {
+      "setId": 423,
+      "name": "精英·狱狼龙贝塔",
+      "slug": "Stygian Zin β+",
+      "rarity": 11,
+      "bonus": "Zinogre Essence"
+    },
+    {
+      "setId": 426,
+      "name": "精英·铸岛熔岩阿尔法",
+      "slug": "Zorah α+",
+      "rarity": 12,
+      "bonus": "Zorah Magdaros Essence"
+    },
+    {
+      "setId": 427,
+      "name": "精英·铸岛熔岩贝塔",
+      "slug": "Zorah β+",
+      "rarity": 12,
+      "bonus": "Zorah Magdaros Essence"
+    },
+    {
+      "setId": 428,
+      "name": "精英·金色阿尔法",
+      "slug": "Rajang α+",
+      "rarity": 11,
+      "bonus": "Rajang's Rage"
+    },
+    {
+      "setId": 429,
+      "name": "精英·金色贝塔",
+      "slug": "Rajang β+",
+      "rarity": 11,
+      "bonus": "Rajang's Rage"
+    },
+    {
+      "setId": 430,
+      "name": "精英·齐天阿尔法",
+      "slug": "Furious Rajang α+",
+      "rarity": 12,
+      "bonus": "Rajang Will"
+    },
+    {
+      "setId": 431,
+      "name": "精英·齐天贝塔",
+      "slug": "Furious Rajang β+",
+      "rarity": 12,
+      "bonus": "Rajang Will"
+    },
+    {
+      "setId": 432,
+      "name": "精英·铁腕阿尔法",
+      "slug": "Raging Brachy α+",
+      "rarity": 12,
+      "bonus": "Brachydios Will"
+    },
+    {
+      "setId": 433,
+      "name": "精英·铁腕贝塔",
+      "slug": "Raging Brachy β+",
+      "rarity": 12,
+      "bonus": "Brachydios Will"
+    },
+    {
+      "setId": 434,
+      "name": "精英·龙纹阿尔法",
+      "slug": "Safi'jiiva α+",
+      "rarity": 12,
+      "bonus": "Safi'jiiva Seal"
+    },
+    {
+      "setId": 435,
+      "name": "精英·龙纹贝塔",
+      "slug": "Safi'jiiva β+",
+      "rarity": 12,
+      "bonus": "Safi'jiiva Seal"
+    },
+    {
+      "setId": 436,
+      "name": "精英·煌黑龙阿尔法",
+      "slug": "Alatreon α+",
+      "rarity": 12,
+      "bonus": "Alatreon Divinity"
+    },
+    {
+      "setId": 437,
+      "name": "精英·煌黑龙贝塔",
+      "slug": "Alatreon β+",
+      "rarity": 12,
+      "bonus": "Alatreon Divinity"
+    },
+    {
+      "setId": 442,
+      "name": "精英·皇后阿尔法",
+      "slug": "Lunastra α+",
+      "rarity": 12,
+      "bonus": "Lunastra Essence"
+    },
+    {
+      "setId": 443,
+      "name": "精英·皇后贝塔",
+      "slug": "Lunastra β+",
+      "rarity": 12,
+      "bonus": "Lunastra Essence"
+    },
+    {
+      "setId": 444,
+      "name": "精英·绚辉龙铠罗阿尔法",
+      "slug": "Kulve Taroth α+",
+      "rarity": 12,
+      "bonus": "Kulve Taroth Essence"
+    },
+    {
+      "setId": 445,
+      "name": "精英·绚辉龙铠罗贝塔",
+      "slug": "Kulve Taroth β+",
+      "rarity": 12,
+      "bonus": "Kulve Taroth Essence"
+    },
+    {
+      "setId": 446,
+      "name": "精英·蔷薇阿尔法",
+      "slug": "Rose α+",
+      "rarity": 10,
+      "bonus": "Full Bloom Blessing"
+    },
+    {
+      "setId": 448,
+      "name": "精英·热情阿尔法",
+      "slug": "Passion α+",
+      "rarity": 10,
+      "bonus": "Sizzling Blessing"
+    },
+    {
+      "setId": 450,
+      "name": "精英·魔界之主阿尔法",
+      "slug": "Demonlord α+",
+      "rarity": 11,
+      "bonus": "Fun Fright Blessing"
+    },
+    {
+      "setId": 452,
+      "name": "精英·风火轮阿尔法",
+      "slug": "Oolong α+",
+      "rarity": 9,
+      "bonus": "Joyful Blessing"
+    },
+    {
+      "setId": 454,
+      "name": "精英·阿斯特拉阿尔法",
+      "slug": "Astral α+",
+      "rarity": 9,
+      "bonus": "Appreciation Blessing"
+    },
+    {
+      "setId": 468,
+      "name": "精英·轰吼阿尔法",
+      "slug": "Brute Tigrex α+",
+      "rarity": 11,
+      "bonus": "Tigrex Essence"
+    },
+    {
+      "setId": 469,
+      "name": "精英·轰吼贝塔",
+      "slug": "Brute Tigrex β+",
+      "rarity": 11,
+      "bonus": "Tigrex Essence"
+    },
+    {
+      "setId": 474,
+      "name": "精英·触角伽马",
+      "slug": "Namielle γ+",
+      "rarity": 12,
+      "bonus": "Namielle Divinity"
+    },
+    {
+      "setId": 476,
+      "name": "精英·苍世武士阿尔法",
+      "slug": "Azure Age α+",
+      "rarity": 12,
+      "bonus": "Silver Rathalos Essence"
+    },
+    {
+      "setId": 477,
+      "name": "精英·雪崩伽马",
+      "slug": "Velkhana γ+",
+      "rarity": 12,
+      "bonus": "Velkhana Divinity"
+    },
+    {
+      "setId": 478,
+      "name": "精英·霜刃冰牙龙阿尔法",
+      "slug": "Frostfang Barioth α+",
+      "rarity": 11,
+      "bonus": "Frostfang Absolute Art"
+    },
+    {
+      "setId": 479,
+      "name": "精英·霜刃冰牙龙贝塔",
+      "slug": "Frostfang Barioth β+",
+      "rarity": 11,
+      "bonus": "Frostfang Absolute Art"
+    },
+    {
+      "setId": 480,
+      "name": "精英·龙阿尔法",
+      "slug": "Fatalis α+",
+      "rarity": 12,
+      "bonus": "Fatalis Legend"
+    },
+    {
+      "setId": 481,
+      "name": "精英·龙贝塔",
+      "slug": "Fatalis β+",
+      "rarity": 12,
+      "bonus": "Fatalis Legend"
+    },
+    {
+      "setId": 484,
+      "name": "精英·里昂阿尔法",
+      "slug": "Leon α+",
+      "rarity": 12,
+      "bonus": "Survivor"
+    },
+    {
+      "setId": 485,
+      "name": "精英·克莱尔阿尔法",
+      "slug": "Claire α+",
+      "rarity": 12,
+      "bonus": "Survivor"
+    },
+    {
+      "setId": 189,
+      "name": "盛装",
+      "slug": "Gala Suit",
+      "rarity": 4,
+      "bonus": "星辰的祝福"
+    },
+    {
+      "setId": 201,
+      "name": "盛装阿尔法",
+      "slug": "Gala Suit α",
+      "rarity": 7,
+      "bonus": "星辰的祝福"
+    }
+  ]
+}

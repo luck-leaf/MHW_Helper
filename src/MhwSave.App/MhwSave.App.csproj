@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\MhwSave.Core\MhwSave.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MHW_Helper</AssemblyName>
+    <Product>MHW_Helper</Product>
+    <AssemblyTitle>怪物猎人世界辅助器</AssemblyTitle>
+    <Version>1.1.1</Version>
+  </PropertyGroup>
+
+</Project>
+

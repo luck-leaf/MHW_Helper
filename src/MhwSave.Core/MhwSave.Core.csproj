@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 数据库（来源 mhw.poedb.tw，由 tools/DataMiner 生成） -->
+    <EmbeddedResource Include="Data\decorations.json" LogicalName="MhwSave.Core.Data.decorations.json" />
+    <EmbeddedResource Include="Data\armors.json" LogicalName="MhwSave.Core.Data.armors.json" />
+    <EmbeddedResource Include="Data\weapons.json" LogicalName="MhwSave.Core.Data.weapons.json" />
+    <EmbeddedResource Include="Data\charms.json" LogicalName="MhwSave.Core.Data.charms.json" />
+    <EmbeddedResource Include="Data\skills.json" LogicalName="MhwSave.Core.Data.skills.json" />
+    <EmbeddedResource Include="Data\skillranks.json" LogicalName="MhwSave.Core.Data.skillranks.json" />
+    <EmbeddedResource Include="Data\setbonus.json" LogicalName="MhwSave.Core.Data.setbonus.json" />
+    <EmbeddedResource Include="Data\monsters.json" LogicalName="MhwSave.Core.Data.monsters.json" />
+    <EmbeddedResource Include="Data\locations.json" LogicalName="MhwSave.Core.Data.locations.json" />
+    <EmbeddedResource Include="Data\layered.json" LogicalName="MhwSave.Core.Data.layered.json" />
+    <!-- 素材详情（来源 mhworld.kiranico.com，由 tools/kiranico_items.ps1 抓取） -->
+    <EmbeddedResource Include="Data\materials.json" LogicalName="MhwSave.Core.Data.materials.json" />
+    <!-- 游戏道具 id → 中文名（素材箱里的 id 靠它翻译成名字，只覆盖素材段） -->
+    <EmbeddedResource Include="Data\itemnames.json" LogicalName="MhwSave.Core.Data.itemnames.json" />
+    <!-- 装备原始 id → 自建库名字（解析加工屋解锁位图要用，由 tools/UnlockMapGen 生成） -->
+    <EmbeddedResource Include="Data\unlockmap.json" LogicalName="MhwSave.Core.Data.unlockmap.json" />
+    <!-- 防具说明文与套装解锁条件（来源 mhdatalab.com，由 tools/ArmorMetaGen 生成） -->
+    <EmbeddedResource Include="Data\armor_meta.json" LogicalName="MhwSave.Core.Data.armor_meta.json" />
+    <!-- 技能上限解锁（极意）规则（由 tools/SkillCapGen 从 setbonus 的 desc 解析） -->
+    <EmbeddedResource Include="Data\skillcaps.json" LogicalName="MhwSave.Core.Data.skillcaps.json" />
+    <!-- 物品/装备图标（来源 mhworld.kiranico.com 图标 CDN，由 tools/build_icons.ps1 抓取打包）：名称映射 + 去重后的 PNG 包 -->
+    <EmbeddedResource Include="Data\iconmap.json" LogicalName="MhwSave.Core.Data.iconmap.json" />
+    <EmbeddedResource Include="Data\icons.zip" LogicalName="MhwSave.Core.Data.icons.zip" />
+    <!-- 武器所属衍生分组（来源 mhworld.kiranico.com 各武器页的「XX衍生」区块，由 tools/fetch_weapon_families.ps1 抓取）：武器名 → 衍生名 -->
+    <EmbeddedResource Include="Data\weapon_families.json" LogicalName="MhwSave.Core.Data.weapon_families.json" />
+    <!-- 怪物 HUD（来源 HunterPie：MonsterData.xml + zh-cn 语言包 + 怪物头像 + 各版本内存偏移表，由 tools/build_monster_hud.ps1 生成） -->
+    <EmbeddedResource Include="Data\monster_hud.json" LogicalName="MhwSave.Core.Data.monster_hud.json" />
+    <EmbeddedResource Include="Data\monster_icons.zip" LogicalName="MhwSave.Core.Data.monster_icons.zip" />
+    <EmbeddedResource Include="Data\hud_maps\*.map" LogicalName="MhwSave.Core.Data.hud_maps.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

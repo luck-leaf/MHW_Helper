@@ -1,0 +1,187 @@
+{
+  "source": "规则来自 setbonus.json 各套装技能 desc 里的「〈技能〉·极意 解放上限」；基础上限 = skills.json maxLevel − 2（极意统一抬 2 级）",
+  "generated": "2026-12-26",
+  "unlockAll": [
+    {
+      "bonus": "黑龙的传说",
+      "level": 2,
+      "pieces": 2
+    }
+  ],
+  "skills": [
+    {
+      "name": "击晕术",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "冰牙龙的绝技",
+          "level": 3,
+          "pieces": 3
+        },
+        {
+          "bonus": "角龙的霸气",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "name": "力量解放",
+      "baseMax": 5,
+      "finalMax": 7,
+      "unlocks": [
+        {
+          "bonus": "雷狼龙的真髓",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "name": "夺取耐力",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "恐暴龙的真髓",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "name": "投射器装填数提升",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "银火龙的真髓",
+          "level": 2,
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "name": "挑战者",
+      "baseMax": 5,
+      "finalMax": 7,
+      "unlocks": [
+        {
+          "bonus": "碎龙之斗志",
+          "level": 2,
+          "pieces": 4
+        },
+        {
+          "bonus": "碎龙的真髓",
+          "level": 3,
+          "pieces": 3
+        },
+        {
+          "bonus": "生还者",
+          "level": 4,
+          "pieces": 4
+        }
+      ]
+    },
+    {
+      "name": "整备",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "炎妃龙的真髓",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "name": "满足感",
+      "baseMax": 1,
+      "finalMax": 3,
+      "unlocks": [
+        {
+          "bonus": "轰龙的真髓",
+          "level": 3,
+          "pieces": 3
+        },
+        {
+          "bonus": "绚辉龙的真髓",
+          "level": 4,
+          "pieces": 4
+        }
+      ]
+    },
+    {
+      "name": "火场怪力",
+      "baseMax": 5,
+      "finalMax": 7,
+      "unlocks": [
+        {
+          "bonus": "金狮子之斗志",
+          "level": 4,
+          "pieces": 4
+        }
+      ]
+    },
+    {
+      "name": "炮术",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "熔山龙的真髓",
+          "level": 3,
+          "pieces": 3
+        },
+        {
+          "bonus": "碎龙之斗志",
+          "level": 4,
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "name": "炸弹客",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "调查团的炼金术",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "name": "精灵加护",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "金火龙的真髓",
+          "level": 2,
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "name": "精神抖擞",
+      "baseMax": 3,
+      "finalMax": 5,
+      "unlocks": [
+        {
+          "bonus": "金狮子之斗志",
+          "level": 2,
+          "pieces": 2
+        },
+        {
+          "bonus": "斩龙的真髓",
+          "level": 3,
+          "pieces": 3
+        }
+      ]
+    }
+  ]
+}
