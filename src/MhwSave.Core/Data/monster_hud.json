@@ -17,17 +17,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -76,7 +65,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -93,17 +84,6 @@
       "name": "火龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -173,7 +153,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -441,17 +423,6 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -520,7 +491,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -538,17 +511,6 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -617,7 +579,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -635,17 +599,6 @@
       "capture": 15.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -714,7 +667,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -744,17 +699,6 @@
           ]
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -817,7 +761,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -847,17 +793,6 @@
           ]
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -920,7 +855,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -981,17 +918,6 @@
       "name": "贝希摩斯",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "大角",
           "kind": "part",
@@ -1069,7 +995,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -1086,17 +1014,6 @@
       "name": "钢龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -1124,7 +1041,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "左肢",
@@ -1170,17 +1089,6 @@
       "name": "炎妃龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -1239,7 +1147,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -1256,17 +1166,6 @@
       "name": "炎王龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "可断的角",
           "kind": "part",
@@ -1332,7 +1231,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -1429,17 +1330,6 @@
       "capture": 20.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "特殊反击硬直",
           "kind": "buildup",
           "group": "MISC",
@@ -1522,7 +1412,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -1540,35 +1432,15 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可破坏的头部",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "头部的泥",
@@ -1674,7 +1546,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "尾巴的泥",
@@ -1702,17 +1576,6 @@
       "name": "爆锤龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "下颚",
           "kind": "part",
@@ -1872,26 +1735,6 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可破坏的头部",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -1960,7 +1803,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -1987,17 +1832,6 @@
           "thresholds": [
             2,
             3
-          ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
           ]
         },
         {
@@ -2097,7 +1931,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -2114,17 +1950,6 @@
       "name": "冥灯龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "未知部位",
           "kind": "part",
@@ -2230,7 +2055,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -2576,17 +2403,6 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可破坏的气囊",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -2602,7 +2418,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "身体",
@@ -2770,17 +2588,6 @@
       "capture": 30.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -2827,7 +2634,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -2852,17 +2661,6 @@
           "skip": false,
           "index": 0,
           "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "头部",
@@ -2933,17 +2731,6 @@
       "name": "骨锤龙",
       "capture": 25.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "未知部位",
           "kind": "part",
@@ -3023,7 +2810,9 @@
           "removable": false,
           "skip": false,
           "index": 5,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "下颚",
@@ -3098,17 +2887,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -3146,7 +2924,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "左前臂",
@@ -3213,17 +2993,6 @@
       "capture": 30.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -3270,7 +3039,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -3294,17 +3065,6 @@
           "removable": true,
           "skip": false,
           "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
-          "name": "大角的黄金",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
           "thresholds": [
             1
           ]
@@ -3491,17 +3251,6 @@
       "capture": 30.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -3561,7 +3310,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -3653,17 +3404,6 @@
       "capture": 20.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -3730,7 +3470,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -3747,17 +3489,6 @@
       "name": "迅龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -3825,7 +3556,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -3842,17 +3575,6 @@
       "name": "冰牙龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -3920,7 +3642,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -3937,17 +3661,6 @@
       "name": "惶怒恐暴龙",
       "capture": 10.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "特殊反击硬直",
           "kind": "buildup",
@@ -4040,7 +3753,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -4057,17 +3772,6 @@
       "name": "碎龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -4135,7 +3839,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -4160,17 +3866,6 @@
           "skip": false,
           "index": 1,
           "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "头部",
@@ -4267,17 +3962,6 @@
           "skip": false,
           "index": 1,
           "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "未知部位",
@@ -4385,17 +4069,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -4444,7 +4117,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -4461,26 +4136,6 @@
       "name": "水妖鸟",
       "capture": 25.0,
       "parts": [
-        {
-          "name": "可破坏的头部",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 2,
-          "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "充气尾巴",
           "kind": "part",
@@ -4559,7 +4214,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -4586,17 +4243,6 @@
           "thresholds": [
             2,
             4
-          ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
           ]
         },
         {
@@ -4751,7 +4397,9 @@
           "removable": false,
           "skip": false,
           "index": 8,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -4846,17 +4494,6 @@
       "capture": 25.0,
       "parts": [
         {
-          "name": "可破坏的气囊",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -4872,7 +4509,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "身体",
@@ -5049,36 +4688,16 @@
           "thresholds": []
         },
         {
-          "name": "可破坏的头部",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 2,
-          "thresholds": [
-            1,
-            2
-          ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1,
+            2
+          ]
         },
         {
           "name": "身体",
@@ -5138,17 +4757,6 @@
       "capture": 0.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "瘴气排放",
           "kind": "part",
           "group": "MISC",
@@ -5195,7 +4803,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "左前臂",
@@ -5316,17 +4926,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "发光的尾巴",
           "kind": "part",
           "group": "MISC",
@@ -5395,7 +4994,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -5544,17 +5145,6 @@
           ]
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "未知部位",
           "kind": "part",
           "group": "MISC",
@@ -5610,7 +5200,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -5627,17 +5219,6 @@
       "name": "冰呪龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "坠机积蓄",
           "kind": "buildup",
@@ -5739,7 +5320,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -5756,17 +5339,6 @@
       "name": "溟波龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -5794,7 +5366,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "臂",
@@ -5843,34 +5417,6 @@
       "capture": 0.0,
       "parts": [
         {
-          "name": "可破坏的头部岩石",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1,
-            2,
-            3,
-            4
-          ]
-        },
-        {
-          "name": "可破坏的头部岩石",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1,
-            2,
-            3,
-            4
-          ]
-        },
-        {
           "name": "可破坏的胸部岩石",
           "kind": "part",
           "group": "MISC",
@@ -5894,17 +5440,6 @@
           "skip": false,
           "index": 4,
           "thresholds": []
-        },
-        {
-          "name": "可破坏的头部",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 3,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "左颈部岩石",
@@ -5931,7 +5466,12 @@
           "removable": false,
           "skip": false,
           "index": 5,
-          "thresholds": []
+          "thresholds": [
+            1,
+            2,
+            3,
+            4
+          ]
         },
         {
           "name": "尾巴的岩石",
@@ -6094,17 +5634,6 @@
           ]
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 1,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "炸膛值",
           "kind": "part",
           "group": "MISC",
@@ -6169,7 +5698,9 @@
           "removable": false,
           "skip": false,
           "index": 3,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6196,17 +5727,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -6275,7 +5795,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6302,17 +5824,6 @@
           "thresholds": []
         },
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -6381,7 +5892,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6398,17 +5911,6 @@
       "name": "黑狼鸟",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -6479,7 +5981,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6503,17 +6007,6 @@
           "removable": true,
           "skip": false,
           "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 2,
           "thresholds": [
             1
           ]
@@ -6603,7 +6096,9 @@
           "removable": false,
           "skip": false,
           "index": 4,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6630,15 +6125,6 @@
           "thresholds": [
             1
           ]
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 2,
-          "thresholds": []
         },
         {
           "name": "破坏双角",
@@ -6743,17 +6229,6 @@
       "capture": 15.0,
       "parts": [
         {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
-        {
           "name": "头部",
           "kind": "part",
           "group": "HEAD",
@@ -6820,7 +6295,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6845,17 +6322,6 @@
           "skip": false,
           "index": 1,
           "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "头部",
@@ -6916,7 +6382,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -6941,17 +6409,6 @@
           "skip": false,
           "index": 1,
           "thresholds": []
-        },
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
         },
         {
           "name": "头部",
@@ -7012,7 +6469,9 @@
           "removable": false,
           "skip": false,
           "index": 2,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -7029,17 +6488,6 @@
       "name": "猛爆碎龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -7116,7 +6564,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         },
         {
           "name": "尾尖",
@@ -7142,17 +6592,6 @@
       "name": "冥赤龙",
       "capture": 0.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -7278,7 +6717,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -7295,17 +6736,6 @@
       "name": "战痕黑狼鸟",
       "capture": 15.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -7376,7 +6806,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {
@@ -7393,17 +6825,6 @@
       "name": "霜刃冰牙龙",
       "capture": 20.0,
       "parts": [
-        {
-          "name": "可断的尾巴",
-          "kind": "part",
-          "group": "MISC",
-          "removable": true,
-          "skip": false,
-          "index": 0,
-          "thresholds": [
-            1
-          ]
-        },
         {
           "name": "头部",
           "kind": "part",
@@ -7472,7 +6893,9 @@
           "removable": false,
           "skip": false,
           "index": 1,
-          "thresholds": []
+          "thresholds": [
+            1
+          ]
         }
       ],
       "weaknesses": {

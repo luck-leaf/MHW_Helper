@@ -120,6 +120,27 @@ foreach ($m in $xml.Monsters.Monster) {
             thresholds = @($thresholds)
         })
     }
+    # HunterPie 同时给出普通部位和可拆部位（如“头部”+“可破坏的头部”、“尾巴”+“可断的尾巴”）。
+    # 两套条目指向同一实体部位，平铺展示会重名；把可拆部位的破坏阈值合并进同名普通部位后移除重复项。
+    $normalNames = [System.Collections.Generic.HashSet[string]]::new()
+    foreach ($p in $parts) {
+        if (-not $p.removable) { [void]$normalNames.Add([string]$p.name) }
+    }
+    $dupeRemovable = [System.Collections.Generic.List[object]]::new()
+    foreach ($p in $parts) {
+        if (-not $p.removable) { continue }
+        $normName = ([string]$p.name) -replace '^(可破坏的|可断的|可消除的)', ''
+        if (-not $normalNames.Contains($normName)) { continue }
+        foreach ($target in $parts) {
+            if (-not $target.removable -and [string]$target.name -eq $normName) {
+                $merged = @($target.thresholds) + @($p.thresholds) | Select-Object -Unique | Sort-Object
+                $target['thresholds'] = @($merged)
+                break
+            }
+        }
+        $dupeRemovable.Add($p)
+    }
+    foreach ($p in $dupeRemovable) { $parts.Remove($p) | Out-Null }
     $list.Add([ordered]@{
         em = $em
         gameId = $gameId

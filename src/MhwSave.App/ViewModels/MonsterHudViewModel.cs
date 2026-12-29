@@ -141,7 +141,7 @@ public sealed class PartyMemberRow : INotifyPropertyChanged
     public int Damage => _damage;
     public double Percent => _percent;
     public double BarPercent => _percent;
-    public string NameText => IsLeader ? $"{Name}（队长）" : Name;
+    public string NameText => Name;
     public string DamageText => _damage.ToString("N0");
     public string PercentText => $"{_percent:0.0}%";
 
