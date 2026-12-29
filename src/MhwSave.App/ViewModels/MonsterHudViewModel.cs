@@ -317,7 +317,10 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
             return;
         }
 
-        var snaps = s.Parts;
+        var snaps = s.Parts
+            .OrderBy(p => (int)p.Def.Kind)
+            .ThenBy(p => p.Ordinal)
+            .ToList();
         bool rebuild = Parts.Count != snaps.Count;
         if (!rebuild)
         {
