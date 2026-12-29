@@ -12,9 +12,59 @@ $root = Split-Path -Parent $PSScriptRoot
 $dataDir = Join-Path $root 'src\MhwSave.Core\Data'
 
 $xml = [xml](Get-Content (Join-Path $HunterPieDir 'HunterPie.Resources\Data\MonsterData.xml') -Raw -Encoding utf8)
+$lang = [xml](Get-Content (Join-Path $HunterPieDir 'Languages\zh-cn.xml') -Raw -Encoding utf8)
 $names = @{}
-foreach ($m in ([xml](Get-Content (Join-Path $HunterPieDir 'Languages\zh-cn.xml') -Raw -Encoding utf8)).Strings.Monsters.Monster) {
+foreach ($m in $lang.Strings.Monsters.Monster) {
     $names[$m.ID] = $m.Name
+}
+$partNames = @{}
+foreach ($p in @($lang.Strings.Parts.Part)) {
+    if ($null -ne $p) { $partNames[[string]$p.ID] = [string]$p.Name }
+}
+# HunterPie 自带简中语言包把部分特殊机制/状态名机翻了（如 Removable Charge→“可消除的命令”、
+# Big Flinch→“大胆怯”）；这些不是官方简体译名。
+# 同一名称 ID 在不同怪物身上对应不同机制（如 CHARGE 在雷狼龙/狱狼龙、REMOVABLE_HORNS 在
+# 金狮子/绚辉龙），所以必须按 em + 名称 ID 逐怪校正，不能按 ID 全局替换。
+# 校正用词已逐项对照本地百科库 monsters.json 与 mhdatalab.com 怪物详情（mhdatalab 用词优先）。
+# HUD 显示分类：part = 实体部位；mechanic = 怪物机制状态；buildup = 特殊积蓄。
+# 其余未列出的可拆部位（尾巴/头/角等实体）都按 part 处理。
+$partKindById = @{
+    'MONSTER_PART_CHARGE'              = 'mechanic'
+    'MONSTER_PART_RAGE'                = 'mechanic'
+    'MONSTER_PART_KNOCKDOWN'           = 'mechanic'
+    'MONSTER_PART_REPEL'               = 'mechanic'
+    'MONSTER_PART_BIG_FLINCH'          = 'buildup'
+    'MONSTER_PART_COUNTERATTACK'       = 'buildup'
+    'MONSTER_PART_SKY_FALL'            = 'buildup'
+    'MONSTER_PART_EMERGE_SNOW_HEAD'    = 'buildup'
+    'MONSTER_PART_EMERGE_SNOW_BODY'    = 'buildup'
+    'MONSTER_PART_EMERGE_SNOW_TAIL'    = 'buildup'
+}
+$partNameOverridesByEm = @{
+    'em001_02|MONSTER_PART_BIG_FLINCH'        = '劫炎炸膛值'
+    'em002_02|MONSTER_PART_BIG_FLINCH'        = '劫炎炸膛值'
+    'em043_00|MONSTER_PART_BIG_FLINCH'        = '特殊反击硬直'
+    'em043_05|MONSTER_PART_BIG_FLINCH'        = '特殊反击硬直'
+    'em043_05|MONSTER_PART_COUNTERATTACK'     = '反击积蓄'
+    'em057_00|MONSTER_PART_CHARGE'            = '解除带电炸膛'
+    'em057_01|MONSTER_PART_CHARGE'            = '解除龙光状态'
+    'em023_00|MONSTER_PART_RAGE'              = '解除斗气硬化'
+    'em023_05|MONSTER_PART_RAGE'              = '解除斗气硬化'
+    'em023_00|MONSTER_PART_REMOVABLE_HORNS'   = '破坏单角'
+    'em023_05|MONSTER_PART_REMOVABLE_HORNS'   = '破坏单角'
+    'em023_00|MONSTER_PART_REMOVABLE_HORNS_2' = '破坏双角'
+    'em023_05|MONSTER_PART_REMOVABLE_HORNS_2' = '破坏双角'
+    'em117_00|MONSTER_PART_REMOVABLE_HORNS'   = '角'
+    'em117_00|MONSTER_PART_REMOVABLE_HORNS_2' = '大角的黄金'
+    'em113_00|MONSTER_PART_COUNTERATTACK'     = '反击硬直'
+    'em113_01|MONSTER_PART_COUNTERATTACK'     = '反击硬直'
+    'em013_00|MONSTER_PART_KNOCKDOWN'         = '器械硬直'
+    'em106_00|MONSTER_PART_REPEL'             = '击退值'
+    'em111_05|MONSTER_PART_SKY_FALL'          = '坠机积蓄'
+    'em124_00|MONSTER_PART_SKY_FALL'          = '坠机积蓄'
+    'em122_00|MONSTER_PART_EMERGE_SNOW_HEAD'  = '出雪积蓄（头部）'
+    'em122_00|MONSTER_PART_EMERGE_SNOW_BODY'  = '出雪积蓄（身体）'
+    'em122_00|MONSTER_PART_EMERGE_SNOW_TAIL'  = '出雪积蓄（尾巴）'
 }
 # HunterPie 的 zh-cn 语言包部分怪物名沿用了繁体/旧译名；
 # 统一以项目内百科（官方简体中文）的怪物名为准，避免 HUD 与百科叫法不一致。
@@ -43,11 +93,39 @@ foreach ($m in $xml.Monsters.Monster) {
         $key = $elems[[string]$w.ID]
         if ($key) { $weak[$key] = [int]$w.Stars }
     }
+    $parts = [System.Collections.Generic.List[object]]::new()
+    $removableIdx = 0
+    foreach ($p in @($m.Parts.Part)) {
+        if ($null -eq $p) { continue }
+        $nameKey = [string]$p.Name
+        $partName = if ($partNames.ContainsKey($nameKey)) { $partNames[$nameKey] } else { $nameKey }
+        $overrideKey = "${em}|$nameKey"
+        if ($partNameOverridesByEm.ContainsKey($overrideKey)) { $partName = $partNameOverridesByEm[$overrideKey] }
+        $isRemovable = ([string]$p.IsRemovable -eq 'true')
+        $partKind = if ($partKindById.ContainsKey($nameKey)) { $partKindById[$nameKey] } else { 'part' }
+        $idxAttr = [string]$p.Index
+        $index = if ($idxAttr.Length -gt 0) { [int]$idxAttr } else { $removableIdx }
+        if ($isRemovable) { $removableIdx++ }
+        $thresholds = [System.Collections.Generic.List[int]]::new()
+        foreach ($b in @($p.Break)) {
+            if ($null -ne $b -and $null -ne $b.Threshold) { $thresholds.Add([int]$b.Threshold) }
+        }
+        $parts.Add([ordered]@{
+            name = $partName
+            kind = $partKind
+            group = if ($p.Group) { [string]$p.Group } else { 'MISC' }
+            removable = $isRemovable
+            skip = ([string]$p.Skip -eq 'true')
+            index = $index
+            thresholds = @($thresholds)
+        })
+    }
     $list.Add([ordered]@{
         em = $em
         gameId = $gameId
         name = $name
         capture = [double]::Parse($m.Capture, [Globalization.CultureInfo]::InvariantCulture)
+        parts = @($parts)
         weaknesses = $weak
     })
 }

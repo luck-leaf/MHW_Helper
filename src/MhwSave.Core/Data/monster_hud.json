@@ -6,6 +6,79 @@
       "gameId": 0,
       "name": "蛮颚龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "咽喉",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -19,6 +92,90 @@
       "gameId": 1,
       "name": "火龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -32,6 +189,168 @@
       "gameId": 4,
       "name": "熔山龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "击退值",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "外壳",
+          "kind": "part",
+          "group": "SHELL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "中央散热器官",
+          "kind": "part",
+          "group": "ORGAN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部散热器官",
+          "kind": "part",
+          "group": "ORGAN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "背部散热器官",
+          "kind": "part",
+          "group": "ORGAN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾部散热器官",
+          "kind": "part",
+          "group": "ORGAN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左侧薄壳",
+          "kind": "part",
+          "group": "SHELL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右侧薄壳",
+          "kind": "part",
+          "group": "SHELL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -45,6 +364,68 @@
       "gameId": 7,
       "name": "大贼龙",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "腹部",
+          "kind": "part",
+          "group": "ABDOMEN",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            3
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -58,6 +439,90 @@
       "gameId": 9,
       "name": "雌火龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -71,6 +536,90 @@
       "gameId": 10,
       "name": "樱火龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -84,6 +633,90 @@
       "gameId": 11,
       "name": "苍火龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -97,6 +730,96 @@
       "gameId": 12,
       "name": "角龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -110,6 +833,96 @@
       "gameId": 13,
       "name": "黑角龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -123,6 +936,37 @@
       "gameId": 14,
       "name": "麒麟",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 2,
@@ -136,6 +980,98 @@
       "gameId": 15,
       "name": "贝希摩斯",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "大角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -149,6 +1085,77 @@
       "gameId": 16,
       "name": "钢龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左肢",
+          "kind": "part",
+          "group": "LIMB",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右肢",
+          "kind": "part",
+          "group": "LIMB",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -162,6 +1169,79 @@
       "gameId": 17,
       "name": "炎妃龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "四肢",
+          "kind": "part",
+          "group": "LIMB",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -175,6 +1255,86 @@
       "gameId": 18,
       "name": "炎王龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -188,6 +1348,72 @@
       "gameId": 19,
       "name": "熔岩龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            6
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "腹部",
+          "kind": "part",
+          "group": "ABDOMEN",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            4
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            4
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            4
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -201,6 +1427,104 @@
       "gameId": 20,
       "name": "恐暴龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "特殊反击硬直",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "臀部",
+          "kind": "part",
+          "group": "REAR",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -214,6 +1538,156 @@
       "gameId": 21,
       "name": "土砂龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部的泥",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体的泥",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "前臂的泥",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿的泥",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右腿的泥",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴的泥",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 3,
@@ -227,6 +1701,88 @@
       "gameId": 22,
       "name": "爆锤龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "下颚",
+          "kind": "part",
+          "group": "JAW",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -240,6 +1796,67 @@
       "gameId": 23,
       "name": "鹿首精",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "身体和腿",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "鹿角",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -253,6 +1870,99 @@
       "gameId": 24,
       "name": "毒妖鸟",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -266,6 +1976,130 @@
       "gameId": 25,
       "name": "灭尽龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": true,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "大角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -279,6 +2113,126 @@
       "gameId": 26,
       "name": "冥灯龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "颈部",
+          "kind": "part",
+          "group": "NECK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -292,6 +2246,57 @@
       "gameId": 27,
       "name": "搔鸟",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "石块",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 3,
@@ -305,6 +2310,55 @@
       "gameId": 28,
       "name": "眩鸟",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -318,6 +2372,118 @@
       "gameId": 29,
       "name": "泥鱼龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "头部的泥",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体的泥",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "左腿的泥",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右腿的泥",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "尾巴的泥",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -331,6 +2497,70 @@
       "gameId": 30,
       "name": "飞雷龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "鬃毛",
+          "kind": "part",
+          "group": "MANE",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            4
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 3,
@@ -344,6 +2574,99 @@
       "gameId": 31,
       "name": "浮空龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可破坏的气囊",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "气囊",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -357,6 +2680,81 @@
       "gameId": 32,
       "name": "风漂龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -370,6 +2768,68 @@
       "gameId": 33,
       "name": "大痹贼龙",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -383,6 +2843,82 @@
       "gameId": 34,
       "name": "惨爪龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "反击硬直",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -396,6 +2932,148 @@
       "gameId": 35,
       "name": "骨锤龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "下颚",
+          "kind": "part",
+          "group": "JAW",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "左骨头",
+          "kind": "part",
+          "group": "BONE",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "右骨头",
+          "kind": "part",
+          "group": "BONE",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -409,6 +3087,117 @@
       "gameId": 36,
       "name": "尸套龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "瘴气排放",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -422,6 +3211,68 @@
       "gameId": 37,
       "name": "岩贼龙",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -435,6 +3286,196 @@
       "gameId": 38,
       "name": "绚辉龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "大角的黄金",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "大角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左肢",
+          "kind": "part",
+          "group": "LIMB",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右肢",
+          "kind": "part",
+          "group": "LIMB",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "大角的黄金",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "背部的黄金",
+          "kind": "part",
+          "group": "MANE",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左胸的黄金",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右胸的黄金",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左前脚的黄金",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前脚的黄金",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左后脚的黄金",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右后脚的黄金",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴左侧的黄金",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴右侧的黄金",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -448,6 +3489,81 @@
       "gameId": 39,
       "name": "爆鳞龙",
       "capture": 30.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -461,6 +3577,67 @@
       "gameId": 51,
       "name": "古代鹿首精",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "身体和腿",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "鹿角",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -474,6 +3651,88 @@
       "gameId": 61,
       "name": "轰龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -487,6 +3746,88 @@
       "gameId": 62,
       "name": "迅龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -500,6 +3841,88 @@
       "gameId": 63,
       "name": "冰牙龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -513,6 +3936,113 @@
       "gameId": 64,
       "name": "惶怒恐暴龙",
       "capture": 10.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "特殊反击硬直",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "反击积蓄",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "臀部",
+          "kind": "part",
+          "group": "REAR",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -526,6 +4056,88 @@
       "gameId": 65,
       "name": "碎龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -539,6 +4151,100 @@
       "gameId": 66,
       "name": "斩龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "咽喉",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "背鳍",
+          "kind": "part",
+          "group": "FIN",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -552,6 +4258,109 @@
       "gameId": 67,
       "name": "硫斩龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "咽喉",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "背鳍",
+          "kind": "part",
+          "group": "FIN",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -565,6 +4374,79 @@
       "gameId": 68,
       "name": "雷颚龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "咽喉",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -578,6 +4460,108 @@
       "gameId": 69,
       "name": "水妖鸟",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "充气尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -591,6 +4575,185 @@
       "gameId": 70,
       "name": "歼世灭尽龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": true,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部的银刺",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左臂的银刺",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 4,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右臂的银刺",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼的银刺",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 6,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼的银刺",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 7,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "大角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 8,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -604,6 +4767,70 @@
       "gameId": 71,
       "name": "痹毒龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "鬃毛",
+          "kind": "part",
+          "group": "MANE",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -617,6 +4844,99 @@
       "gameId": 72,
       "name": "浮眠龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可破坏的气囊",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "气囊",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 3,
@@ -630,6 +4950,81 @@
       "gameId": 73,
       "name": "霜翼风漂龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "坠机积蓄",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -643,6 +5038,91 @@
       "gameId": 74,
       "name": "凶爪龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "反击硬直",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -656,6 +5136,162 @@
       "gameId": 75,
       "name": "雾瘴尸套龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "瘴气排放",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -669,6 +5305,99 @@
       "gameId": 76,
       "name": "红莲爆鳞龙",
       "capture": 10.0,
+      "parts": [
+        {
+          "name": "发光的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "发光的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -682,6 +5411,112 @@
       "gameId": 77,
       "name": "冰鱼龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "出雪积蓄（头部）",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "出雪积蓄（身体）",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "出雪积蓄（尾巴）",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "头部积雪",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体积雪",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴积雪",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -695,6 +5530,89 @@
       "gameId": 78,
       "name": "猛牛龙",
       "capture": 25.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "大角",
+          "kind": "part",
+          "group": "HORN",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -708,6 +5626,122 @@
       "gameId": 79,
       "name": "冰呪龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "坠机积蓄",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "头部冰",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "身体冰",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "翅膀冰",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "前腿冰",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -721,6 +5755,79 @@
       "gameId": 80,
       "name": "溟波龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -734,6 +5841,232 @@
       "gameId": 81,
       "name": "天地煌啼龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可破坏的头部岩石",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "可破坏的头部岩石",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "可破坏的胸部岩石",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "未知部位",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "可破坏的头部",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左颈部岩石",
+          "kind": "part",
+          "group": "NECK",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "右颈部岩石",
+          "kind": "part",
+          "group": "NECK",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "头部岩石",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴的岩石",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "左翼岩石",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼岩石",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左前腿岩石",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "右前腿岩石",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 5,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -747,6 +6080,98 @@
       "gameId": 87,
       "name": "煌黑龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "炸膛值",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -760,6 +6185,99 @@
       "gameId": 88,
       "name": "金火龙",
       "capture": 10.0,
+      "parts": [
+        {
+          "name": "劫炎炸膛值",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -773,6 +6291,99 @@
       "gameId": 89,
       "name": "银火龙",
       "capture": 10.0,
+      "parts": [
+        {
+          "name": "劫炎炸膛值",
+          "kind": "buildup",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -786,6 +6397,91 @@
       "gameId": 90,
       "name": "黑狼鸟",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -799,6 +6495,117 @@
       "gameId": 91,
       "name": "金狮子",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "破坏单角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "破坏双角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "解除斗气硬化",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 1,
@@ -812,6 +6619,115 @@
       "gameId": 92,
       "name": "激昂金狮子",
       "capture": 10.0,
+      "parts": [
+        {
+          "name": "破坏单角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "破坏双角",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "解除斗气硬化",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 3,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 4,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 1,
@@ -825,6 +6741,88 @@
       "gameId": 93,
       "name": "黑轰龙",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -838,6 +6836,89 @@
       "gameId": 94,
       "name": "雷狼龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "解除带电炸膛",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -851,6 +6932,89 @@
       "gameId": 95,
       "name": "狱狼龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "解除龙光状态",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 2,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,
@@ -864,6 +7028,106 @@
       "gameId": 96,
       "name": "猛爆碎龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾尖",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 2,
@@ -877,6 +7141,146 @@
       "gameId": 97,
       "name": "冥赤龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            5,
+            10
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "腹部",
+          "kind": "part",
+          "group": "ABDOMEN",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "背部",
+          "kind": "part",
+          "group": "BACK",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            7
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            7
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            5
+          ]
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 0,
@@ -890,6 +7294,91 @@
       "gameId": 99,
       "name": "战痕黑狼鸟",
       "capture": 15.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 0,
         "water": 3,
@@ -903,6 +7392,89 @@
       "gameId": 100,
       "name": "霜刃冰牙龙",
       "capture": 20.0,
+      "parts": [
+        {
+          "name": "可断的尾巴",
+          "kind": "part",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 3,
         "water": 0,
@@ -916,6 +7488,125 @@
       "gameId": 101,
       "name": "黑龙",
       "capture": 0.0,
+      "parts": [
+        {
+          "name": "器械硬直",
+          "kind": "mechanic",
+          "group": "MISC",
+          "removable": true,
+          "skip": false,
+          "index": 0,
+          "thresholds": []
+        },
+        {
+          "name": "头部",
+          "kind": "part",
+          "group": "HEAD",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            3,
+            6
+          ]
+        },
+        {
+          "name": "颈部",
+          "kind": "part",
+          "group": "NECK",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "胸部",
+          "kind": "part",
+          "group": "CHEST",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            2
+          ]
+        },
+        {
+          "name": "身体",
+          "kind": "part",
+          "group": "BODY",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右前臂",
+          "kind": "part",
+          "group": "ARM",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "右腿",
+          "kind": "part",
+          "group": "LEG",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        },
+        {
+          "name": "左翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "右翼",
+          "kind": "part",
+          "group": "WING",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": [
+            1
+          ]
+        },
+        {
+          "name": "尾巴",
+          "kind": "part",
+          "group": "TAIL",
+          "removable": false,
+          "skip": false,
+          "index": 1,
+          "thresholds": []
+        }
+      ],
       "weaknesses": {
         "fire": 2,
         "water": 0,

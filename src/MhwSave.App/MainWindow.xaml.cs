@@ -28,6 +28,7 @@ public partial class MainWindow : Window
 
         // 怪物 HUD 悬浮窗：开关由页面按钮 / 启动参数触发，窗口本体的位置跟随与鼠标穿透在 HudOverlayWindow 里
         _vm.Hud.OverlayRequested += OnHudOverlayRequested;
+        Loaded += (_, _) => _vm.Hud.RestoreOverlayOpenState();
 
         // 窗口关闭时一并关掉悬浮窗并释放怪物 HUD 对游戏进程的只读句柄
         Closed += (_, _) =>

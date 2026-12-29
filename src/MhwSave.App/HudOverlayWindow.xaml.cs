@@ -36,7 +36,7 @@ public partial class HudOverlayWindow : Window
     private const double DefaultOffsetY = 72;
     private const double DefaultWidth = 420;
     private const double DefaultHeight = 372;
-    private const double MinOverlayWidth = 260;
+    private const double MinOverlayWidth = 460;
     private const double MinOverlayHeight = 110;
 
     [StructLayout(LayoutKind.Sequential)]
@@ -83,6 +83,8 @@ public partial class HudOverlayWindow : Window
     private POINT _dragStartCursor;
     private double _dragStartScreenX;
     private double _dragStartScreenY;
+    private double _minContentWidth = MinOverlayWidth;
+    private double _minContentHeight = MinOverlayHeight;
 
     public bool IsEditing => _editing;
 
@@ -99,13 +101,17 @@ public partial class HudOverlayWindow : Window
         {
             Interval = TimeSpan.FromMilliseconds(120),
         };
-        _trackTimer.Tick += (_, _) => SyncPosition();
+        _trackTimer.Tick += (_, _) =>
+        {
+            UpdateMinSize();
+            SyncPosition();
+        };
 
         // 注意：Loaded 里不要同步 Hide() —— Show() 尚未走完时 Hide 可能被随后的显示流程覆盖；
         // 延后到 dispatcher 空闲再同步一次位置 / 显隐，之后交给跟随定时器
         Loaded += (_, _) =>
         {
-            Dispatcher.BeginInvoke(new Action(() => SyncPosition()), DispatcherPriority.Background);
+            Dispatcher.BeginInvoke(new Action(() => { UpdateMinSize(); SyncPosition(); }), DispatcherPriority.Background);
             _trackTimer.Start();
         };
         Closed += (_, _) =>
@@ -226,9 +232,9 @@ public partial class HudOverlayWindow : Window
         EditBar.Visibility = vis;
         EditFrame.Visibility = vis;
         ResizeGrip.Visibility = vis;
-        ScrollHost.VerticalScrollBarVisibility = editing ? ScrollBarVisibility.Auto : ScrollBarVisibility.Hidden;
 
         ApplyExStyle();
+        UpdateMinSize();
         if (editing)
         {
             // 调整时确保窗口可见（没怪 / 游戏没开也允许先摆位置）
@@ -238,6 +244,36 @@ public partial class HudOverlayWindow : Window
         {
             SaveState();
         }
+    }
+
+    /// <summary>
+    /// 按当前内容计算最小尺寸并夹紧窗口：允许放大，但不允许缩小到内容溢出 / 出现滚动条 / 文本被截断。
+    /// 内容变化（怪物增减、展开部位、队伍伤害行更新）后会在跟随定时器里自动重新计算。
+    /// </summary>
+    private void UpdateMinSize()
+    {
+        if (ContentHost == null) return;
+        // 宽度固定用安全下限：横向布局带星号列，DesiredSize.Width 会跟随当前窗口宽度，
+        // 一旦把宽度回写就会形成“每轮 +2”的反馈循环持续变宽。
+        ContentHost.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double w = MinOverlayWidth;
+        double h = Math.Max(MinOverlayHeight, Math.Ceiling(ContentHost.DesiredSize.Height));
+
+        if (EditBar.Visibility == Visibility.Visible)
+        {
+            EditBar.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            h += Math.Ceiling(EditBar.DesiredSize.Height);
+        }
+
+        // 预留 2px 边框/取整误差，避免刚好卡在临界值时被裁剪
+        w += 2;
+        h += 2;
+        _minContentWidth = w;
+        _minContentHeight = h;
+        MinWidth = w;
+        MinHeight = h;
+        if (double.IsNaN(Width) || Width < w) Width = w;
+        if (double.IsNaN(Height) || Height < h) Height = h;
     }
 
     // 手动拖拽：按屏幕光标位移直接改屏幕坐标并 SetWindowPos（比 DragMove 稳）
@@ -274,8 +310,9 @@ public partial class HudOverlayWindow : Window
     private void OnResizeGripDragDelta(object sender, DragDeltaEventArgs e)
     {
         if (!_editing) return;
-        Width = Math.Max(MinOverlayWidth, ActualWidth + e.HorizontalChange);
-        Height = Math.Max(MinOverlayHeight, ActualHeight + e.VerticalChange);
+        UpdateMinSize();
+        Width = Math.Max(_minContentWidth, ActualWidth + e.HorizontalChange);
+        Height = Math.Max(_minContentHeight, ActualHeight + e.VerticalChange);
     }
 
     private void OnResizeGripDragCompleted(object sender, DragCompletedEventArgs e) => SaveState();
