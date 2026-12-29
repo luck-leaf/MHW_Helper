@@ -199,13 +199,14 @@
                                 <DataTemplate>
                                     <Grid Margin="0,2,0,0">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="80"/>
                                             <ColumnDefinition Width="*" MinWidth="70"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="64"/>
+                                            <ColumnDefinition Width="54"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding NameText}" ToolTip="{Binding Name}"
                                                    FontSize="14" Foreground="#E8EEF7"
+                                                   TextWrapping="Wrap"
                                                    VerticalAlignment="Center"/>
                                         <Grid x:Name="PartyTrack" Grid.Column="1" Height="10" Margin="6,0,6,0"
                                               VerticalAlignment="Center">
@@ -222,10 +223,11 @@
                                             </Border>
                                         </Grid>
                                         <TextBlock Grid.Column="2" Text="{Binding DamageText}" FontSize="14"
-                                                   Foreground="#E8EEF7" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                   Foreground="#E8EEF7" VerticalAlignment="Center"
+                                                   TextAlignment="Right" Margin="0,0,8,0"/>
                                         <TextBlock Grid.Column="3" Text="{Binding PercentText}" FontSize="14"
                                                    FontWeight="SemiBold" Foreground="#F2C94C"
-                                                   VerticalAlignment="Center" MinWidth="40" TextAlignment="Right"/>
+                                                   VerticalAlignment="Center" TextAlignment="Right"/>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
