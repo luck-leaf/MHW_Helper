@@ -46,14 +46,6 @@ public sealed class WeaknessChip
     }
 }
 
-/// <summary>任务目标下拉里的一只怪物。</summary>
-public sealed class MonsterOption
-{
-    public MonsterHudInfo Info { get; init; } = null!;
-    public string Name => Info.Name;
-    public override string ToString() => Name;
-}
-
 /// <summary>锁定怪物卡片里的一行部位耐久 / 破坏计数。</summary>
 public sealed class LivePartRow : INotifyPropertyChanged
 {
@@ -389,7 +381,7 @@ internal static class HudWeakness
 
 /// <summary>
 /// 怪物 HUD 页：定时只读轮询游戏进程的内存，显示地图内大型怪物实时血量 / 可捕捉线 / 弱点属性，
-/// 并提供「接取任务 · 目标弱点」查询区（选一只怪看五属性弱点星级与可捕捉阈值）。
+/// 并提供 HUD 显示项设置与队伍伤害列表。
 /// </summary>
 public sealed class MonsterHudViewModel : INotifyPropertyChanged
 {
@@ -454,7 +446,6 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
     }
 
     public ObservableCollection<LiveMonsterRow> Monsters { get; } = new();
-    public ObservableCollection<MonsterOption> MonsterOptions { get; } = new();
     public ObservableCollection<PartyMemberRow> PartyMembers { get; } = new();
 
     // ───────── HUD 显示项（持久化到 settings.json） ─────────
@@ -553,15 +544,6 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         }
     }
 
-    public MonsterHudViewModel()
-    {
-        foreach (var m in MonsterHudCatalog.All.OrderBy(x => x.GameId == 0 ? 1 : 0).ThenBy(x => x.Name, StringComparer.Ordinal))
-            MonsterOptions.Add(new MonsterOption { Info = m });
-
-        // 默认选中「火龙」，没有就取第一只
-        SelectedMonster = MonsterOptions.FirstOrDefault(o => o.Name == "火龙") ?? MonsterOptions.FirstOrDefault();
-    }
-
     // ───────── 状态条 ─────────
     private string _statusText = "未检测到游戏";
     public string StatusText { get => _statusText; private set { if (_statusText == value) return; _statusText = value; Raise(); } }
@@ -580,53 +562,6 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
     public bool HasMonsters => Monsters.Count > 0;
     public bool ShowEmptyState => Monsters.Count == 0;
     public bool ShowCaptureLegend => HasMonsters;
-
-    // ───────── 接取任务 · 目标弱点 ─────────
-    private MonsterOption? _selectedMonster;
-    public MonsterOption? SelectedMonster
-    {
-        get => _selectedMonster;
-        set
-        {
-            if (ReferenceEquals(_selectedMonster, value)) return;
-            _selectedMonster = value;
-            Raise();
-            RefreshTarget();
-        }
-    }
-
-    private string _targetName = "—";
-    public string TargetName { get => _targetName; private set { if (_targetName == value) return; _targetName = value; Raise(); } }
-
-    private string _targetCaptureText = "";
-    public string TargetCaptureText { get => _targetCaptureText; private set { if (_targetCaptureText == value) return; _targetCaptureText = value; Raise(); } }
-
-    private BitmapSource? _targetIcon;
-    public BitmapSource? TargetIcon { get => _targetIcon; private set { if (ReferenceEquals(_targetIcon, value)) return; _targetIcon = value; Raise(); Raise(nameof(TargetHasIcon)); } }
-    public bool TargetHasIcon => TargetIcon != null;
-
-    private IReadOnlyList<WeaknessChip> _targetWeaknesses = new List<WeaknessChip>();
-    public IReadOnlyList<WeaknessChip> TargetWeaknesses { get => _targetWeaknesses; private set { _targetWeaknesses = value; Raise(); } }
-
-    private void RefreshTarget()
-    {
-        var info = SelectedMonster?.Info;
-        if (info == null)
-        {
-            TargetName = "—";
-            TargetCaptureText = "";
-            TargetIcon = null;
-            TargetWeaknesses = new List<WeaknessChip>();
-            return;
-        }
-
-        TargetName = info.Name;
-        TargetIcon = IconProvider.GetMonsterIcon(info.Em);
-        TargetCaptureText = info.CanCapture
-            ? $"可捕捉：血量 ≤ {info.CapturePercent:0}% 时可捕获"
-            : "不可捕捉（古龙等），只能讨伐";
-        TargetWeaknesses = HudWeakness.Build(info);
-    }
 
     // ───────── 启停 ─────────
     // 只要「HUD 页在前台」或「悬浮窗开着」任一成立就轮询；两者都不成立才停表清空

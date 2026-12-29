@@ -3152,7 +3152,7 @@
                 <Grid Visibility="{Binding IsHudPage, Converter={StaticResource B2V}}">
                     <Grid DataContext="{Binding Hud}">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="2*"/>
                         <ColumnDefinition Width="16"/>
                         <ColumnDefinition Width="*" MinWidth="310"/>
                     </Grid.ColumnDefinitions>
@@ -3412,7 +3412,7 @@
                         </StackPanel>
                     </ScrollViewer>
 
-                    <!-- 右：接取任务 · 目标弱点 -->
+                    <!-- 右：HUD 显示项设置与队伍伤害 -->
                     <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                         <!-- HUD 显示项设置 -->
@@ -3500,70 +3500,6 @@
                                 <TextBlock Text="进入任务并造成伤害后，这里会显示队伍伤害…"
                                            Foreground="{StaticResource TextDim}" FontSize="14" Margin="0,10,0,0"
                                            Visibility="{Binding ShowPartyEmptyHint, Converter={StaticResource B2V}}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource Card}" Padding="18,16" VerticalAlignment="Top">
-                            <StackPanel>
-                                <TextBlock Text="接取任务 · 目标弱点" Style="{StaticResource SectionTitle}"/>
-                                <TextBlock Text="接任务前选好目标怪物，确认它的五属性弱点星级与能否捕获"
-                                           Foreground="{StaticResource TextDim}" FontSize="14"
-                                           Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="21"/>
-                                <ComboBox Style="{StaticResource DarkCombo}" Margin="0,14,0,0" Height="34"
-                                          ItemsSource="{Binding MonsterOptions}"
-                                          SelectedItem="{Binding SelectedMonster, Mode=TwoWay}"
-                                          DisplayMemberPath="Name"/>
-
-                                <Border Background="#161A20" BorderBrush="#2A313B" BorderThickness="1"
-                                        CornerRadius="9" Padding="14,14" Margin="0,14,0,0">
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Border Width="64" Height="64" CornerRadius="12" Background="#232932"
-                                                    BorderBrush="#3A4350" BorderThickness="1" Margin="0,0,14,0">
-                                                <Image Source="{Binding TargetIcon}" Stretch="Uniform" Margin="3"/>
-                                            </Border>
-                                            <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding TargetName}" FontSize="20" FontWeight="Bold"
-                                                           Foreground="{StaticResource TextMain}"/>
-                                                <TextBlock Text="{Binding TargetCaptureText}" FontSize="14"
-                                                           Foreground="{StaticResource TextDim}" Margin="0,5,0,0"
-                                                           TextWrapping="Wrap" LineHeight="21" MaxWidth="230"/>
-                                            </StackPanel>
-                                        </StackPanel>
-
-                                        <TextBlock Text="属性弱点" Foreground="#8A919C" FontSize="14"
-                                                   Margin="0,16,0,8"/>
-                                        <ItemsControl ItemsSource="{Binding TargetWeaknesses}">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                    <UniformGrid Columns="5"/>
-                                                </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate>
-                                                    <Border Background="{Binding ChipBg}"
-                                                            BorderBrush="{Binding ChipBorder}"
-                                                            BorderThickness="1" CornerRadius="8"
-                                                            Padding="0,10" Margin="0,0,6,0"
-                                                            ToolTip="{Binding Tip}">
-                                                        <StackPanel HorizontalAlignment="Center">
-                                                            <TextBlock Text="{Binding Element}" FontSize="16"
-                                                                       FontWeight="SemiBold"
-                                                                       Foreground="{Binding ChipFg}"
-                                                                       HorizontalAlignment="Center"/>
-                                                            <TextBlock Text="{Binding StarsText}" FontSize="14"
-                                                                       Foreground="{Binding ChipFg}"
-                                                                       HorizontalAlignment="Center"
-                                                                       Margin="0,5,0,0"/>
-                                                        </StackPanel>
-                                                    </Border>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                        <TextBlock Text="★ 越多越怕该属性；— 表示该属性不是弱点"
-                                                   Foreground="#6F7A88" FontSize="14" Margin="0,9,0,0"
-                                                   TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Border>
                             </StackPanel>
                         </Border>
 
