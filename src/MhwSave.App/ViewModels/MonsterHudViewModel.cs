@@ -58,6 +58,8 @@ public sealed class MonsterOption
 public sealed class LivePartRow : INotifyPropertyChanged
 {
     private static readonly Brush BarFill = Frozen("#5BB9A0");
+    private static readonly Brush MechanicBrush = Frozen("#E8A33D");
+    private static readonly Brush BuildupBrush = Frozen("#A78BFA");
     private static readonly Brush BreakNormal = Frozen("#B8C7DC");
     private static readonly Brush BreakDone = Frozen("#F2C94C");
 
@@ -80,8 +82,19 @@ public sealed class LivePartRow : INotifyPropertyChanged
 
     public double HpPercent => _maxHp > 0 ? Math.Clamp(_hp / _maxHp * 100.0, 0, 100) : 0;
     public string HpText => $"{_hp:0} / {_maxHp:0}";
-    public Brush BarBrush => BarFill;
-    public Brush BreakBrush => Def.Kind == MonsterPartKind.Part && Def.CanBreak && _broken >= Def.MaxBreakCount ? BreakDone : BreakNormal;
+    public Brush BarBrush => Def.Kind switch
+    {
+        MonsterPartKind.Mechanic => MechanicBrush,
+        MonsterPartKind.Buildup => BuildupBrush,
+        _ => BarFill,
+    };
+    public Brush BreakBrush => Def.Kind switch
+    {
+        MonsterPartKind.Mechanic => MechanicBrush,
+        MonsterPartKind.Buildup => BuildupBrush,
+        _ when Def.CanBreak && _broken >= Def.MaxBreakCount => BreakDone,
+        _ => BreakNormal,
+    };
     public string BreakText => Def.Kind switch
     {
         MonsterPartKind.Mechanic => "机制状态",
@@ -645,8 +658,10 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
             ("灭尽龙", 45, false),
         };
         long addr = 1;
+        bool hasTarget = specs.Any(s => s.IsTarget);
         foreach (var sp in specs)
         {
+            if (hasTarget && !sp.IsTarget) continue;
             var info = MonsterHudCatalog.ByName(sp.Name);
             if (info == null) continue;
             float max = 1000f;
@@ -755,7 +770,9 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         }
 
         // 同步怪物列表：按地址复用行对象，位置按游戏内槽位顺序
-        var snaps = r.Monsters;
+        // 有锁定目标时只展示锁定目标，避免其他怪物挤占悬浮窗空间
+        var targetSnaps = r.Monsters.Where(x => x.IsTarget).ToList();
+        IReadOnlyList<LiveMonsterSnapshot> snaps = targetSnaps.Count > 0 ? targetSnaps : r.Monsters;
         var existing = Monsters.ToDictionary(x => x.Address);
         var keep = new HashSet<long>();
 
