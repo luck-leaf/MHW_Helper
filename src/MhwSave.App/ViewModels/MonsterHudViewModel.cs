@@ -204,6 +204,20 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
     public ObservableCollection<LivePartRow> Parts { get; } = new();
     public bool ShowParts => IsTarget && Parts.Count > 0;
 
+    private bool _compactParts;
+    private LiveMonsterSnapshot? _lastSnapshot;
+    /// <summary>精简模式：普通部位仅在剩余血量低于 50% 时显示，隐藏项不占用布局。</summary>
+    public bool CompactParts
+    {
+        get => _compactParts;
+        set
+        {
+            if (_compactParts == value) return;
+            _compactParts = value;
+            if (_lastSnapshot != null) ApplyParts(_lastSnapshot);
+        }
+    }
+
     private double _hpPercent;
     private float _hp;
     private float _maxHp;
@@ -297,6 +311,7 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
 
     public void Apply(LiveMonsterSnapshot s)
     {
+        _lastSnapshot = s;
         MaxHp = s.MaxHp;
         HpPercent = s.HpPercent;
         Hp = s.Hp;
@@ -318,6 +333,7 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
         }
 
         var snaps = s.Parts
+            .Where(p => !_compactParts || p.Def.Kind != MonsterPartKind.Part || p.HpPercent < 50.0)
             .OrderBy(p => (int)p.Def.Kind)
             .ThenBy(p => p.Ordinal)
             .ToList();
@@ -452,6 +468,22 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
             _showPartInfo = value;
             AppSettingsStore.HudShowParts = value;
             Raise(nameof(ShowPartInfo));
+            OnDisplayOptionsChanged();
+        }
+    }
+
+    private bool _compactPartInfo = AppSettingsStore.HudCompactParts;
+    /// <summary>部位精简模式：仅显示剩余血量低于 50% 的普通部位；高于等于 50% 的部位不占布局。</summary>
+    public bool CompactPartInfo
+    {
+        get => _compactPartInfo;
+        set
+        {
+            if (_compactPartInfo == value) return;
+            _compactPartInfo = value;
+            AppSettingsStore.HudCompactParts = value;
+            Raise(nameof(CompactPartInfo));
+            foreach (var row in Monsters) row.CompactParts = value;
             OnDisplayOptionsChanged();
         }
     }
@@ -698,7 +730,7 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
                 IsTarget = sp.IsTarget,
                 Parts = demoParts,
             };
-            Monsters.Add(new LiveMonsterRow(snap));
+            Monsters.Add(new LiveMonsterRow(snap) { CompactParts = CompactPartInfo });
         }
         StatusBrush = DotOn;
         StatusText = "已连接游戏（演示数据）";
@@ -795,7 +827,7 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
             }
             else
             {
-                var nr = new LiveMonsterRow(s);
+                var nr = new LiveMonsterRow(s) { CompactParts = CompactPartInfo };
                 if (i < Monsters.Count) Monsters.Insert(i, nr);
                 else Monsters.Add(nr);
             }

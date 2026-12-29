@@ -19,6 +19,8 @@ public sealed class AppSettingsData
     public bool HudShowBuildups { get; set; } = true;
     /// <summary>怪物 HUD 是否显示/读取队伍伤害。</summary>
     public bool HudShowTeamDamage { get; set; } = true;
+    /// <summary>怪物 HUD 部位精简模式：仅显示剩余血量低于 50% 的普通部位。</summary>
+    public bool HudCompactParts { get; set; }
     /// <summary>怪物 HUD 悬浮窗上次是否处于打开状态；下次启动按这个状态恢复。</summary>
     public bool HudOverlayOpen { get; set; }
 }
@@ -112,6 +114,18 @@ public static class AppSettingsStore
             var data = Current;
             if (data.HudOverlayOpen == value) return;
             data.HudOverlayOpen = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudCompactParts
+    {
+        get => Current.HudCompactParts;
+        set
+        {
+            var data = Current;
+            if (data.HudCompactParts == value) return;
+            data.HudCompactParts = value;
             Save(data);
         }
     }
