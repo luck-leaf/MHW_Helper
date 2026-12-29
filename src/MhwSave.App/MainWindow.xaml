@@ -348,6 +348,50 @@
             </Setter>
         </Style>
 
+        <!-- HUD 显示项：每项一行，文字左对齐，开关右对齐 -->
+        <Style x:Key="ToggleSwitchRow" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter Grid.Column="0" Margin="0,0,12,0"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"/>
+                            <Border x:Name="track" Grid.Column="1" Width="38" Height="20" CornerRadius="10"
+                                    Background="#343C48" BorderBrush="#4A5563" BorderThickness="1"
+                                    VerticalAlignment="Center">
+                                <Grid>
+                                    <Border x:Name="thumb" Width="14" Height="14" CornerRadius="7"
+                                            Background="#B8C4D4" HorizontalAlignment="Left"
+                                            VerticalAlignment="Center" Margin="2,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="track" Property="Background" Value="{StaticResource Gold}"/>
+                                <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Gold}"/>
+                                <Setter TargetName="thumb" Property="Background" Value="#101318"/>
+                                <Setter TargetName="thumb" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="thumb" Property="Margin" Value="0,0,2,0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- ═════════ 下拉框：深色（稀有度上限用） ═════════ -->
         <Style x:Key="DarkCombo" TargetType="ComboBox">
             <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
@@ -3422,28 +3466,28 @@
                                 <TextBlock Text="关闭的项目不再读取对应内存，重新开启后立即刷新一次"
                                            Foreground="{StaticResource TextDim}" FontSize="14"
                                            Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="21"/>
-                                <UniformGrid Columns="2" Margin="0,12,0,0">
-                                    <CheckBox Style="{StaticResource ToggleSwitch}" Margin="0,0,0,9"
+                                <StackPanel Margin="0,12,0,0">
+                                    <CheckBox Style="{StaticResource ToggleSwitchRow}" Margin="0,0,0,10"
                                               IsChecked="{Binding ShowPartInfo, Mode=TwoWay}"
                                               Content="部位情况"
                                               ToolTip="锁定怪物的各部位耐久与破坏次数"/>
-                                    <CheckBox Style="{StaticResource ToggleSwitch}" Margin="0,0,0,9"
+                                    <CheckBox Style="{StaticResource ToggleSwitchRow}" Margin="0,0,0,10"
                                               IsChecked="{Binding ShowMechanicState, Mode=TwoWay}"
                                               Content="怪物机制状态"
                                               ToolTip="带电、龙光、斗气硬化、器械硬直、击退等特殊机制状态"/>
-                                    <CheckBox Style="{StaticResource ToggleSwitch}"
+                                    <CheckBox Style="{StaticResource ToggleSwitchRow}" Margin="0,0,0,10"
                                               IsChecked="{Binding ShowBuildupState, Mode=TwoWay}"
                                               Content="积蓄状态"
                                               ToolTip="坠机积蓄、反击积蓄/硬直、出雪积蓄、炸膛值等特殊积蓄"/>
-                                    <CheckBox Style="{StaticResource ToggleSwitch}"
+                                    <CheckBox Style="{StaticResource ToggleSwitchRow}" Margin="0,0,0,10"
                                               IsChecked="{Binding ShowTeamDamage, Mode=TwoWay}"
                                               Content="队伍伤害"
                                               ToolTip="显示队伍成员名称、伤害与全队占比"/>
-                                </UniformGrid>
-                                <CheckBox Style="{StaticResource ToggleSwitch}" Margin="0,10,0,0"
-                                          IsChecked="{Binding CompactPartInfo, Mode=TwoWay}"
-                                          Content="部位精简模式（仅显示低于 50%）"
-                                          ToolTip="开启后，普通部位只有剩余血量低于 50% 时才显示；高于等于 50% 的部位不显示，也不占用布局。机制状态和特殊积蓄不受影响。"/>
+                                    <CheckBox Style="{StaticResource ToggleSwitchRow}"
+                                              IsChecked="{Binding CompactPartInfo, Mode=TwoWay}"
+                                              Content="部位精简模式（低于 50%）"
+                                              ToolTip="开启后，普通部位只有剩余血量低于 50% 时才显示；高于等于 50% 的部位不显示，也不占用布局。机制状态和特殊积蓄不受影响。"/>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
 
