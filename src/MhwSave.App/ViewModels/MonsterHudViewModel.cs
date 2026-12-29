@@ -798,7 +798,14 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         }
 
         int total = snaps.Sum(x => x.Damage);
-        PartyTotalText = total > 0 ? $"全队伤害 {total:N0}" : "等待任务伤害数据";
+        // 非任务场景（据点/探索）仍能读到队伍成员姓名，但任务伤害计数器还未建立，伤害全为 0；
+        // 此时不展示全 0 的成员行，等进入任务造成伤害后再显示。
+        if (total <= 0)
+        {
+            ClearParty();
+            return;
+        }
+        PartyTotalText = $"全队伤害 {total:N0}";
 
         bool rebuild = PartyMembers.Count != snaps.Count;
         if (!rebuild)
