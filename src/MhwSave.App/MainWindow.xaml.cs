@@ -545,7 +545,12 @@ public partial class MainWindow : Window
             new DoubleAnimation(0.35, 1, TimeSpan.FromMilliseconds(150)));
     }
 
-    private void OnDetailClose(object sender, MouseButtonEventArgs e) => _vm.Detail.Close();
+    private void OnDetailClose(object sender, MouseButtonEventArgs e)
+    {
+        if (_litPieceRow is { } lit) lit.IsSelected = false;
+        _litPieceRow = null;
+        _vm.Detail.Close();
+    }
 
     /// <summary>详情里的可点击行 → 跳到另一条详情（素材 ⇄ 装备 ⇄ 套装 ⇄ 怪物）。</summary>
     private void OnDetailLineClick(object sender, MouseButtonEventArgs e)
@@ -581,12 +586,248 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>百科·武器派生树节点 → 打开这把武器的二级菜单（与表格行点击同一个面板）。</summary>
+    private void OnWeaponTreeNodeClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement fe || fe.Tag is not string name) return;
+        var typeCn = _vm.DbWeaponBoard.TypeCn;
+        var w = MhwDatabase.Current.Weapons.FirstOrDefault(x => x.Name == name && x.TypeCn == typeCn)
+                ?? MhwDatabase.Current.Weapons.FirstOrDefault(x => x.Name == name);
+        if (w != null) _vm.Detail.OpenWeapon(w);
+        e.Handled = true;
+    }
+
+    /// <summary>
+    /// 百科珠子卡片区尺寸变化：先按最小卡宽算能放几列，再把这一行的宽度平均分给卡片，
+    /// 窗口越大卡越大（图、字都跟着变大），不会只是一排小卡里多塞几张。
+    /// </summary>
+    private void OnDbDecoAreaSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        double avail = e.NewSize.Width - 20;   // 留出纵向滚动条和边距，不然第 5 张正好被挤到下一行
+        if (avail < 200) return;
+        const double gap = 9;
+        const double minCard = 176;
+        int perRow = Math.Clamp((int)Math.Floor((avail + gap) / (minCard + gap)), 2, 9);
+        double cardW = Math.Floor((avail + gap) / perRow) - gap;
+        _vm.DbDecoCardWidth = Math.Clamp(cardW, minCard, 250);
+    }
+
+    /// <summary>百科·珠子卡片 → 打开这颗珠子的二级菜单（和珠子库存页点卡同一个面板）。</summary>
+    private void OnDbDecoCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is DecoRow row)
+        {
+            var info = DecorationCatalog.LookupName(row.Name);
+            if (info != null) _vm.Detail.OpenDeco(info);
+            e.Handled = true;
+        }
+    }
+
+    // ───────── 百科四张卡片区（护石 / 素材 / 词条 / 怪物）：尺寸变化重排 + 点卡开二级页面 ─────────
+
+    /// <summary>
+    /// 卡区宽度变化：先按最小卡宽定每行几张，再把这一行的宽度均分给卡片，
+    /// 卡里的图与字跟着卡宽等比放大（窗口最大化时不会只是一排小卡堆在左边）。
+    /// </summary>
+    private void OnDbCardAreaSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not FrameworkElement fe) return;
+        int tab = (fe.Tag as string) switch
+        {
+            "charm" => 3,
+            "item" => 5,
+            "skill" => 6,
+            "monster" => 7,
+            _ => -1,
+        };
+        if (tab < 0) return;
+        _vm.ResizeDbCards(tab, e.NewSize.Width - 20);
+    }
+
+    /// <summary>护石卡里的等级块：切到那一级（技能、稀有度、解锁条件一起换）。</summary>
+    private void OnCharmLevelClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is DbCharmLevel chip
+            && FindUpData<DbCharmCard>(fe) is { } card)
+        {
+            card.Select(chip.Level);
+            e.Handled = true;
+        }
+    }
+
+    private void OnDbCharmCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is DbCharmCard card && card.Current != null)
+        {
+            _vm.Detail.OpenCharm(card.Current);
+            e.Handled = true;
+        }
+    }
+
+    private void OnDbItemCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is ItemDto item)
+        {
+            _vm.Detail.OpenItem(item);
+            e.Handled = true;
+        }
+    }
+
+    private void OnDbSkillCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is DbSkillCard card && card.Dto != null)
+        {
+            _vm.Detail.OpenSkill(card.Dto);
+            e.Handled = true;
+        }
+    }
+
+    private void OnDbMonsterCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is DbMonsterCard card && card.Dto != null)
+        {
+            _vm.Detail.OpenMonster(card.Dto);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>往上找第一个 DataContext 是指定类型的祖先（卡片里嵌套了列表时用）。</summary>
+    private static T? FindUpData<T>(DependencyObject? d) where T : class
+    {
+        while (d != null)
+        {
+            if (d is FrameworkElement fe && fe.DataContext is T t) return t;
+            d = VisualTreeHelper.GetParent(d);
+        }
+        return null;
+    }
+
+    // ───────── 武器派生树：滚轮横向、空白处拖拽平移、左栏固定跟随、按窗口宽度定档位 ─────────
+
+
+    /// <summary>
+    /// 普通滚轮纵向滚；纵向滚到头（树只有几十行）后继续滚就转成横向；
+    /// 按住 Shift 直接横向滚。树比窗口宽时这一个键就能全看遍。
+    /// </summary>
+    private void OnWeaponTreeWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (sender is not ScrollViewer sv) return;
+        bool shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+        if (shift && sv.ScrollableWidth > 1)
+        {
+            sv.ScrollToHorizontalOffset(sv.HorizontalOffset - e.Delta * 1.1);
+            e.Handled = true;
+            return;
+        }
+        if (sv.ScrollableHeight <= 1 && sv.ScrollableWidth > 1)
+        {
+            sv.ScrollToHorizontalOffset(sv.HorizontalOffset - e.Delta * 1.1);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>右侧纵向滚动时把左栏名字同步过去（左栏本身不横滚，字也不动）。</summary>
+    private void OnWeaponTreeScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (sender is not ScrollViewer sv) return;
+        // 隔行底色层在 ScrollViewer 外面，纵向跟着内容走、横向不动
+        if (WeaponRowBandShift != null) WeaponRowBandShift.Y = -sv.VerticalOffset;
+        if (WeaponNavScroll == null) return;
+        if (e.VerticalChange == 0 && e.ExtentHeightChange == 0) return;
+        WeaponNavScroll.ScrollToVerticalOffset(sv.VerticalOffset);
+    }
+
+    /// <summary>
+    /// 视口宽了就把整棵树等比放大一档（列步长 60→最大 80，行高、节点跟着大），
+    /// 而不是只把内容往两边摊——窗口越大，格子和图标越清楚。
+    /// </summary>
+    private void OnWeaponTreeViewSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        double avail = e.NewSize.Width;
+        if (avail < 300) return;
+        const int cols = 14;
+        double step = Math.Clamp(avail / cols, WeaponTreeVm.BaseStep, 96);
+        _vm.DbWeaponScale = step / WeaponTreeVm.BaseStep;
+    }
+
+    private static T? FindUp<T>(DependencyObject? d) where T : DependencyObject
+    {
+        while (d != null)
+        {
+            if (d is T t) return t;
+            d = System.Windows.Media.VisualTreeHelper.GetParent(d);
+        }
+        return null;
+    }
+
     /// <summary>配装方案里的装备行 → 打开这件防具的详情（和百科页点行是同一个面板）。</summary>
     private void OnBuildPieceDetail(object sender, MouseButtonEventArgs e)
     {
         if (sender is FrameworkElement fe && fe.DataContext is PieceRow row && row.Piece != null)
         {
             _vm.Detail.OpenArmorPiece(row.Piece);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>
+    /// 百科「防具套装」卡片区尺寸变化：按可用宽度决定每行几张、每张多宽（最大化后自动铺开，
+    /// 不会固定 3 列留一大片空白）。只重排卡片分块，不重建卡片本身。
+    /// </summary>
+    private void OnDbCardSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not Border host) return;
+        int dbTab = _vm.DbTabIndex;
+        if (dbTab != 0 && dbTab != 1) return;   // 套装卡 / 单件卡
+
+
+        const double gap = 12;      // 卡片右/下的外边距
+        const double minCard = 300; // 再窄就把件名挤没了
+        double avail = host.ActualWidth - host.Padding.Left - host.Padding.Right - 4;
+        if (avail < minCard) return;
+
+        // 列数最多 5 列：再宽也不继续加列，改成把卡等比放大（内容跟着大，看着更清楚）
+        int perRow = (int)Math.Floor((avail + gap) / (minCard + gap));
+        perRow = Math.Clamp(perRow, 2, 5);
+        double cardW = Math.Floor((avail + gap) / perRow) - gap;
+        if (dbTab == 0) _vm.RechunkArmorCards(perRow, cardW);
+        else _vm.RechunkArmorPieceCards(perRow, cardW);
+    }
+
+    /// <summary>百科·防具单件卡 → 打开这件防具的二级菜单（和表格行点击同一个面板）。</summary>
+    private void OnArmorPieceCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is ArmorPieceCard card)
+        {
+            _vm.Detail.OpenArmorPiece(card.Piece);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>百科·防具套装卡片里的部件行 → 打开这件部件的二级菜单（与表格行点击同一个面板）。</summary>
+    private void OnArmorPieceRowClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is ArmorPieceRow row)
+        {
+            // 同一时刻只亮一行：先把上一次的高亮清掉
+            if (_litPieceRow is { } prev && !ReferenceEquals(prev, row)) prev.IsSelected = false;
+            row.IsSelected = true;
+            _litPieceRow = row;
+
+            _vm.Detail.OpenArmorPiece(row.Piece);
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>当前高亮的部件行（关掉详情面板时清掉）。</summary>
+    private ArmorPieceRow? _litPieceRow;
+
+    /// <summary>百科·防具套装卡片的标题行 → 打开整套详情。</summary>
+    private void OnArmorSetCardClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.DataContext is ArmorSetCard card)
+        {
+            _vm.Detail.OpenArmorSet(card.Set);
             e.Handled = true;
         }
     }
@@ -1017,6 +1258,30 @@ public sealed class IconConverter : System.Windows.Data.IValueConverter
 {
     public object? Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         => value is string name && parameter is string kind ? IconProvider.Get(kind, name) : null;
+
+    public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>稀有度数字 → 品阶色（和护石卡「RARE N」胶囊同一套分档）。</summary>
+public sealed class RarityBrushConverter : System.Windows.Data.IValueConverter
+{
+    public object? Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+    {
+        int rarity = 0;
+        if (value is int i) rarity = i;
+        else if (value is string s) int.TryParse(s, out rarity);
+        var c = rarity switch
+        {
+            <= 4 => System.Windows.Media.Color.FromRgb(0x5B, 0x9B, 0xD5),
+            <= 6 => System.Windows.Media.Color.FromRgb(0x9B, 0x7B, 0xE8),
+            <= 8 => System.Windows.Media.Color.FromRgb(0xE0, 0xA0, 0x60),
+            _ => System.Windows.Media.Color.FromRgb(0xE0, 0x65, 0x4E),
+        };
+        var b = new System.Windows.Media.SolidColorBrush(c);
+        b.Freeze();
+        return b;
+    }
 
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         => throw new NotSupportedException();

@@ -15,6 +15,9 @@ public sealed class DetailChip
 {
     public string Label { get; init; } = "";
     public string Value { get; init; } = "";
+    /// <summary>数值前面的小图标（例如槽位对应的 1~4 级镶嵌孔），没有就为空。</summary>
+    public IReadOnlyList<BitmapSource> Icons { get; init; } = Array.Empty<BitmapSource>();
+    public bool HasIcons => Icons.Count > 0;
 }
 
 /// <summary>
@@ -55,6 +58,7 @@ public sealed class DetailLine
                     _ => null,
                 };
                 if (cat != null) _icon = IconProvider.Get(cat, LinkKey);
+                else if (LinkKind == "skill") _icon = IconProvider.SkillIconOrBonus(LinkKey);
             }
             return _icon;
         }
@@ -160,7 +164,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     public void OpenItem(ItemDto item)
     {
         Begin(item.Name, "素材", item.RarityText, item.Desc,
-            "获取途径与用途来自 mhworld.kiranico.com；离线内嵌。");
+            "");
         Icon = IconProvider.Get("items", item.Name);
         Chips.Add(new DetailChip { Label = "稀有度", Value = item.RarityText });
         Chips.Add(new DetailChip { Label = "最大", Value = item.MaxText });
@@ -261,7 +265,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     public void OpenWeapon(WeaponDto w)
     {
         Begin(w.Name, "武器", w.RarityText, w.Note ?? "",
-            "数据源 mhw.poedb.tw；素材可点击查看获取途径。");
+            "");
         Icon = IconProvider.Get("weapons", w.Name);
         Chips.Add(new DetailChip { Label = "种类", Value = w.TypeCn });
         Chips.Add(new DetailChip { Label = "攻击", Value = w.Attack.ToString() });
@@ -328,16 +332,50 @@ public sealed class DetailViewModel : INotifyPropertyChanged
         int real = conds.Count(c => !c.StartsWith("剧情标记", StringComparison.Ordinal));
         return real > 1 ? $"{real} 条（同时满足）" : "";
     }
+    /// <summary>套装技能的每一档：件数 + 效果名 + 效果等级（setbonus.desc 里的 LvN 是件数，不是等级）。</summary>
+    private static string BonusRanks(string desc, IEnumerable<(int Pieces, int Level)> ranks)
+    {
+        var names = new Dictionary<int, string>();
+        foreach (var seg in (desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(seg, @"Lv(\d+)\s*([^\s，,（(]+)");
+            if (!m.Success) continue;
+            int pcs = int.Parse(m.Groups[1].Value);
+            if (!names.ContainsKey(pcs)) names[pcs] = m.Groups[2].Value;
+        }
+        return string.Join(" / ", ranks.Select(r =>
+            names.TryGetValue(r.Pieces, out var n) ? $"{r.Pieces}件 {n} Lv{r.Level}" : $"{r.Pieces}件 Lv{r.Level}"));
+    }
+    /// <summary>套装效果 desc 的每一段：件数 / 效果名 / 中文说明（desc 里的 LvN 是件数）。</summary>
+    private static (int Pieces, string Name, string Text)? BonusSegOne(string desc, int pieces)
+    {
+        foreach (var seg in (desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(seg.Trim(), @"^Lv(\d+)\s*(\S+)\s*(.*)$");
+            if (!m.Success) continue;
+            if (int.Parse(m.Groups[1].Value) != pieces) continue;
+            return (pieces, m.Groups[2].Value, m.Groups[3].Value.Trim());
+        }
+        return null;
+    }
+    private static string BonusTierName(string desc, int pieces) => BonusSegOne(desc, pieces)?.Name ?? "";
+    private static string BonusTierText(string desc, int pieces) => BonusSegOne(desc, pieces)?.Text ?? "";
 
     public void OpenArmorPiece(ArmorPieceDto p)
     {
         Begin(p.Name, "防具", p.RarityText, p.Desc,
-            "数据源 mhw.poedb.tw + mhdatalab（说明文、解锁条件）；技能、套装、素材均可点击。");
+            "");
         Icon = IconProvider.Get("armors", p.Name);
         Chips.Add(new DetailChip { Label = "部位", Value = p.PartCn });
         Chips.Add(new DetailChip { Label = "防御", Value = p.Defense.ToString() });
         if (p.DefenseMax > 0) Chips.Add(new DetailChip { Label = "强化上限", Value = p.DefenseMax.ToString() });
-        Chips.Add(new DetailChip { Label = "槽位", Value = p.SlotText });
+        Chips.Add(new DetailChip
+        {
+            Label = "槽位",
+            Value = p.SlotText,
+            Icons = p.Slots.Where(l => l >= 1).Select(l => IconProvider.SlotIcon(l))
+                .Where(b => b != null).Select(b => b!).ToList(),
+        });
         Chips.Add(new DetailChip { Label = "耐性", Value =
             $"火{p.Res.Fire} 水{p.Res.Water} 雷{p.Res.Thunder} 冰{p.Res.Ice} 龙{p.Res.Dragon}" });
 
@@ -359,7 +397,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
                 new DetailLine
                 {
                     Main = p.BonusName,
-                    Sub = bonus == null ? "" : string.Join(" / ", bonus.Ranks.Select(r => $"{r.Pieces}件 Lv{r.Level}")),
+                    Sub = bonus == null ? "" : BonusRanks(bonus.Desc, bonus.Ranks.Select(r => (r.Pieces, r.Level))),
                     LinkKind = "skill",
                     // 用 slug 跳转，避免同名系列技能（如两种「风漂龙之恩宠」）点错条目
                     LinkKey = bonus?.Slug ?? p.BonusName,
@@ -390,7 +428,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     {
         var db = MhwDatabase.Current;
         Begin(s.Name, "防具套装", s.RarityText, "",
-            "数据源 mhw.poedb.tw；部件、技能、素材均可点击。");
+            "");
         Icon = IconProvider.Get("sets", s.Name);
         Chips.Add(new DetailChip { Label = "件数", Value = s.PieceCount.ToString() });
         Chips.Add(new DetailChip { Label = "防御合计", Value = s.DefenseText });
@@ -413,14 +451,16 @@ public sealed class DetailViewModel : INotifyPropertyChanged
                 new[] { new DetailLine
                     {
                         Main = bonus.Name,
-                        Sub = bonus.Desc,
+                        Sub = "",
                         LinkKind = "skill",
                         LinkKey = bonus.Slug,
                     } }
                     .Concat(bonus.Ranks.Select(r => new DetailLine
                     {
-                        Main = $"{r.Pieces} 件 · Lv{r.Level}",
-                        Sub = r.Effect,
+                        Main = BonusTierName(bonus.Desc, r.Pieces) is { Length: > 0 } tierName
+                            ? $"{r.Pieces} 件 · {tierName} Lv{r.Level}"
+                            : $"{r.Pieces} 件 · Lv{r.Level}",
+                        Sub = BonusTierText(bonus.Desc, r.Pieces),
                     })),
                 bonus.RankText);
         }
@@ -450,7 +490,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     public void OpenCharm(CharmDto c)
     {
         Begin(c.Name, "护石", c.RarityText, "",
-            "数据源 mhw.poedb.tw；技能与素材均可点击。");
+            "");
         Icon = IconProvider.Get("charms", c.Name);
         Chips.Add(new DetailChip { Label = "稀有度", Value = c.RarityText });
         Chips.Add(new DetailChip { Label = "技能数", Value = c.SkillCount.ToString() });
@@ -481,7 +521,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     public void OpenDeco(DecorationCatalog.DecoInfo d)
     {
         Begin(d.NameCn, "珠子", d.Rarity == 0 ? "" : $"R{d.Rarity}", "",
-            "数据源 mhw.poedb.tw 饰品表；词条可点击。");
+            "");
         Icon = IconProvider.Get("decos", d.NameCn);
         Chips.Add(new DetailChip { Label = "孔位", Value = d.Slot == 0 ? "—" : $"【{d.Slot}】" });
         Chips.Add(new DetailChip { Label = "稀有度", Value = d.Rarity == 0 ? "—" : $"R{d.Rarity}" });
@@ -543,7 +583,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     {
         Begin(m.Name, m.SizeText == "大型" ? "大型怪物" : (m.SizeText == "小型" ? "小型怪物" : "怪物"),
             m.DangerText == "—" ? "" : $"危险度 {m.DangerText}", m.Notes,
-            "数据源 mhw.poedb.tw；地区可点击。");
+            "");
         Chips.Add(new DetailChip { Label = "危险度", Value = m.DangerText });
         Chips.Add(new DetailChip { Label = "最大血量", Value = m.MaxHp > 0 ? m.MaxHp.ToString("N0") : "—" });
         Chips.Add(new DetailChip { Label = "弱点", Value = m.WeakText });
@@ -588,7 +628,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
 
     public void OpenLocation(LocationDto l)
     {
-        Begin(l.Name, "地区", "", "", "数据源 mhw.poedb.tw；出现怪物可点击。");
+        Begin(l.Name, "地区", "", "", "");
         Chips.Add(new DetailChip { Label = "区域数", Value = l.Areas.ToString() });
         Chips.Add(new DetailChip { Label = "营地", Value = l.Camps.Count.ToString() });
 
@@ -627,7 +667,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
     public void OpenLayered(LayeredSetDto s)
     {
         Begin(s.Name, "外观套装", s.Rarity <= 0 ? "" : $"R{s.Rarity}", "",
-            "数据源 mhw.poedb.tw；素材可点击查看获取途径。");
+            "");
         Chips.Add(new DetailChip { Label = "件数", Value = s.PieceCount.ToString() });
 
         foreach (var p in s.Pieces)
