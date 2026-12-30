@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -31,9 +31,27 @@
     <!-- 物品/装备图标（来源 mhworld.kiranico.com 图标 CDN，由 tools/build_icons.ps1 抓取打包）：名称映射 + 去重后的 PNG 包 -->
     <EmbeddedResource Include="Data\iconmap.json" LogicalName="MhwSave.Core.Data.iconmap.json" />
     <EmbeddedResource Include="Data\icons.zip" LogicalName="MhwSave.Core.Data.icons.zip" />
+    <!-- 界面用的 UI 小图标（来源 mhdatalab.com 的 equipment 解包图 + poedb 技能掩膜按配色合成）：孔位 1-4 级、技能配色六边形 -->
+    <EmbeddedResource Include="Data\ui_icons.zip" LogicalName="MhwSave.Core.Data.ui_icons.zip" />
+    <!-- 技能名 → 技能图标配色 id（0-26，对应 ui_icons.zip 里的 skcNN.png） -->
+    <EmbeddedResource Include="Data\skill_colors.json" LogicalName="MhwSave.Core.Data.skill_colors.json" />
     <!-- 武器所属衍生分组（来源 mhworld.kiranico.com 各武器页的「XX衍生」区块，由 tools/fetch_weapon_families.ps1 抓取）：武器名 → 衍生名 -->
     <EmbeddedResource Include="Data\weapon_families.json" LogicalName="MhwSave.Core.Data.weapon_families.json" />
+    <!-- 武器派生树定位（来源 mhdatalab.com 的 /db/world/weapon/tree/*_tree.json + 各类武器 json，由 ui_design/_tools/gen_tree_layout.py 合并到本库）：衍生行 → 武器所在列 + 前置 -->
+    <EmbeddedResource Include="Data\weapon_tree_layout.json" LogicalName="MhwSave.Core.Data.weapon_tree_layout.json" />
+    <!-- 武器节点角标（来源 mhdatalab.com 原版素材）：属性 el-*.png（水/火/雷/冰/龙/毒/睡眠/麻痹/爆破/昏厥）+ 可制作锤子 craftable.png -->
+    <EmbeddedResource Include="Data\weapon_marks.zip" LogicalName="MhwSave.Core.Data.weapon_marks.zip" />
+    <!-- 高清图标包（来源 mhdatalab.com 解包图 + 对 icons.zip 重采样补强）：护石剪影、珠子/素材去半透明提饱和，同名覆盖 icons.zip -->
+    <EmbeddedResource Include="Data\sharp_icons.zip" LogicalName="MhwSave.Core.Data.sharp_icons.zip" />
+    <EmbeddedResource Include="Data\sharp_items_extra.zip" LogicalName="MhwSave.Core.Data.sharp_items_extra.zip" />
+    <EmbeddedResource Include="Data\iconmap_extra.json" LogicalName="MhwSave.Core.Data.iconmap_extra.json" />
+    <!-- 高清 UI 小图标（skillranks/slot/setbonus 的锐化不透明版）：同名覆盖 ui_icons.zip -->
+    <EmbeddedResource Include="Data\sharp_ui.zip" LogicalName="MhwSave.Core.Data.sharp_ui.zip" />
     <!-- 怪物 HUD（来源 HunterPie：MonsterData.xml + zh-cn 语言包 + 怪物头像 + 各版本内存偏移表，由 tools/build_monster_hud.ps1 生成） -->
+    <!-- 高清怪物头像（来源 mhdatalab.com 的 monsters 图标，456×487 缩到 128，同名覆盖 monster_icons.zip） -->
+    <EmbeddedResource Include="Data\sharp_monster_icons.zip" LogicalName="MhwSave.Core.Data.sharp_monster_icons.zip" />
+    <!-- 怪物中文名 → em 编号（来源 mhdatalab.com 的 monster_index.json，91 只怪全可查到头像） -->
+    <EmbeddedResource Include="Data\monster_em.json" LogicalName="MhwSave.Core.Data.monster_em.json" />
     <EmbeddedResource Include="Data\monster_hud.json" LogicalName="MhwSave.Core.Data.monster_hud.json" />
     <EmbeddedResource Include="Data\monster_icons.zip" LogicalName="MhwSave.Core.Data.monster_icons.zip" />
     <EmbeddedResource Include="Data\hud_maps\*.map" LogicalName="MhwSave.Core.Data.hud_maps.%(Filename)%(Extension)" />

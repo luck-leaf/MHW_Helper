@@ -18,10 +18,46 @@ public static class IconProvider
 {
     private static readonly Lazy<Dictionary<string, Dictionary<string, string>>> Map = new(LoadMap);
     private static readonly Lazy<ZipArchive?> Zip = new(OpenZip);
+    private static readonly Lazy<ZipArchive?> SharpZip = new(OpenSharpZip);
+    private static readonly Lazy<ZipArchive?> ExtraZip = new(OpenExtraZip);
     private static readonly Lazy<ZipArchive?> MonsterZip = new(OpenMonsterZip);
+    private static readonly Lazy<ZipArchive?> SharpMonsterZip = new(OpenSharpMonsterZip);
+    private static readonly Lazy<Dictionary<string, string>> MonsterEmMap = new(LoadMonsterEm);
     private static readonly Dictionary<(string Kind, string Name), BitmapSource?> Cache = new();
     private static readonly Dictionary<string, BitmapSource?> MonsterCache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly object Gate = new();
+
+    /// <summary>怪物中文名 → em 编号（Data\monster_em.json，取自 mhdatalab 的 monster_index.json）。</summary>
+    public static string? MonsterEmByName(string? name)
+    {
+        if (string.IsNullOrEmpty(name)) return null;
+        return MonsterEmMap.Value.TryGetValue(name, out var em) ? em : null;
+    }
+
+    private static Dictionary<string, string> LoadMonsterEm()
+    {
+        try
+        {
+            using var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+                .GetManifestResourceStream("MhwSave.Core.Data.monster_em.json");
+            if (s == null) return new Dictionary<string, string>(StringComparer.Ordinal);
+            using var doc = JsonDocument.Parse(s);
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var kv in doc.RootElement.EnumerateObject())
+                if (kv.Value.ValueKind == JsonValueKind.String) map[kv.Name] = kv.Value.GetString() ?? "";
+            return map;
+        }
+        catch { return new Dictionary<string, string>(StringComparer.Ordinal); }
+    }
+
+    private static ZipArchive? OpenSharpMonsterZip()
+    {
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.sharp_monster_icons.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
 
     /// <summary>怪物头像：MhwSave.Core 内嵌的 monster_icons.zip，条目名 emXXX_YY.png（取自 HunterPie 资源）。</summary>
     public static BitmapSource? GetMonsterIcon(string? em)
@@ -33,22 +69,7 @@ public static class IconProvider
             BitmapSource? bmp = null;
             try
             {
-                var zip = MonsterZip.Value;
-                var entry = zip?.GetEntry(em + ".png");
-                if (entry != null)
-                {
-                    using var es = entry.Open();
-                    var ms = new MemoryStream();
-                    es.CopyTo(ms);
-                    ms.Position = 0;
-                    var img = new BitmapImage();
-                    img.BeginInit();
-                    img.CacheOption = BitmapCacheOption.OnLoad;
-                    img.StreamSource = ms;
-                    img.EndInit();
-                    img.Freeze();
-                    bmp = img;
-                }
+                bmp = LoadFromZip(SharpMonsterZip.Value, em + ".png") ?? LoadFromZip(MonsterZip.Value, em + ".png");
             }
             catch
             {
@@ -66,6 +87,139 @@ public static class IconProvider
         if (s == null) return null;
         try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
         catch { return null; }
+    }
+
+    // ═════════ UI 小图标（孔位槽 / 技能六边形 / 套装技能） ═════════
+
+    private static readonly Lazy<ZipArchive?> UiZip = new(OpenUiZip);
+    private static readonly Lazy<ZipArchive?> SharpUiZip = new(OpenSharpUiZip);
+    private static readonly Lazy<Dictionary<string, int>> SkillColors = new(LoadSkillColors);
+    private static readonly Dictionary<string, BitmapSource?> UiCache = new(StringComparer.Ordinal);
+
+    /// <summary>镶嵌槽图标：1~4 级（游戏原版解包图，64×64 带 alpha）。</summary>
+    public static BitmapSource? SlotIcon(int level) =>
+        level < 1 || level > 4 ? null : GetUi("slot" + level + ".png");
+
+    /// <summary>技能图标：游戏里同一枚六边形，按技能配色区分（ui_icons.zip 的 skcNN.png）。</summary>
+    public static BitmapSource? SkillIcon(string? skillName)
+    {
+        if (string.IsNullOrEmpty(skillName)) return null;
+        var colors = SkillColors.Value;
+        var col = colors.TryGetValue(skillName, out var c) ? c : 0;
+        return GetUi("skc" + col + ".png");
+    }
+
+    /// <summary>技能图标：先按技能名查配色；查不到（例如传入的是套装技能 slug）就给中性灰六边形。</summary>
+    public static BitmapSource? SkillIconOrBonus(string? key)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+        return SkillColors.Value.TryGetValue(key, out var c) ? GetUi("skc" + c + ".png") : GetUi("setbonus.png");
+    }
+
+    /// <summary>套装技能图标（中性灰六边形）。</summary>
+    public static BitmapSource? SetBonusIcon() => GetUi("setbonus.png");
+
+    private static BitmapSource? GetUi(string file)
+    {
+        lock (Gate)
+        {
+            if (UiCache.TryGetValue(file, out var hit)) return hit;
+            BitmapSource? bmp = null;
+            try
+            {
+                bmp = LoadFromZip(SharpUiZip.Value, file) ?? LoadFromZip(UiZip.Value, file);
+            }
+            catch { bmp = null; }
+            UiCache[file] = bmp;
+            return bmp;
+        }
+    }
+
+    /// <summary>锐化 + 去半透明的同名覆盖包（Data\sharp_ui.zip，取自 mhdatalab 解包图重采样）。</summary>
+    private static ZipArchive? OpenSharpUiZip()
+    {
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.sharp_ui.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
+
+    private static ZipArchive? OpenUiZip()
+    {
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.ui_icons.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
+
+    // ═════════ 武器派生树节点的角标（属性图标 / 可制作锤子） ═════════
+
+    private static readonly Lazy<ZipArchive?> MarkZip = new(OpenMarkZip);
+    private static readonly Dictionary<string, BitmapSource?> MarkCache = new(StringComparer.Ordinal);
+
+    /// <summary>武器属性图标：water / fire / thunder / ice / dragon / poison / sleep / paralysis / blast / stun。</summary>
+    public static BitmapSource? ElementIcon(string? element)
+    {
+        if (string.IsNullOrEmpty(element)) return null;
+        var key = element.Trim().ToLowerInvariant();
+        if (key == "none") return null;
+        return GetMark("el-" + key + ".png");
+    }
+
+    /// <summary>可制作标记：原版紫底银锤（能直接用素材打造的武器才挂，升级获得的没有）。</summary>
+    public static BitmapSource? CraftMarkIcon() => GetMark("craftable.png");
+
+    private static BitmapSource? GetMark(string file)
+    {
+        lock (Gate)
+        {
+            if (MarkCache.TryGetValue(file, out var hit)) return hit;
+            BitmapSource? bmp = null;
+            try
+            {
+                var entry = MarkZip.Value?.GetEntry(file);
+                if (entry != null)
+                {
+                    using var es = entry.Open();
+                    var ms = new MemoryStream();
+                    es.CopyTo(ms);
+                    ms.Position = 0;
+                    var img = new BitmapImage();
+                    img.BeginInit();
+                    img.CacheOption = BitmapCacheOption.OnLoad;
+                    img.StreamSource = ms;
+                    img.EndInit();
+                    img.Freeze();
+                    bmp = img;
+                }
+            }
+            catch { bmp = null; }
+            MarkCache[file] = bmp;
+            return bmp;
+        }
+    }
+
+    private static ZipArchive? OpenMarkZip()
+    {
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.weapon_marks.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
+
+    private static Dictionary<string, int> LoadSkillColors()
+    {
+        using var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.skill_colors.json");
+        if (s == null) return new Dictionary<string, int>(StringComparer.Ordinal);
+        using var doc = JsonDocument.Parse(s);
+        var map = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var kv in doc.RootElement.EnumerateObject())
+            if (kv.Value.TryGetInt32(out var c)) map[kv.Name] = c;
+        return map;
     }
 
     /// <summary>kind：weapons / armors / charms / decos / items；name 为库里的中文名称。</summary>
@@ -104,6 +258,20 @@ public static class IconProvider
             foreach (var kv in kind.Value.EnumerateObject()) inner[kv.Name] = kv.Value.GetString() ?? "";
             map[kind.Name] = inner;
         }
+
+        // 补充映射（Data\iconmap_extra.json）：后补的零散图标，覆盖前面的同名项
+        using var es = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.iconmap_extra.json");
+        if (es != null)
+        {
+            using var doc2 = JsonDocument.Parse(es);
+            foreach (var kind in doc2.RootElement.EnumerateObject())
+            {
+                if (!map.TryGetValue(kind.Name, out var inner))
+                    map[kind.Name] = inner = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var kv in kind.Value.EnumerateObject()) inner[kv.Name] = kv.Value.GetString() ?? "";
+            }
+        }
         return map;
     }
 
@@ -116,11 +284,29 @@ public static class IconProvider
         catch { return null; }
     }
 
-    private static BitmapSource? LoadPng(string file)
+    /// <summary>锐化 + 提饱和的同名覆盖包（Data\sharp_icons.zip）：护石换成 mhdatalab 的护石剪影，珠子/素材去半透明。</summary>
+    private static ZipArchive? OpenSharpZip()
     {
-        var zip = Zip.Value;
-        if (zip == null) return null;
-        var entry = zip.GetEntry(file);
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.sharp_icons.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
+
+    /// <summary>补充图标包（Data\sharp_items_extra.zip）：零散缺图的素材。</summary>
+    private static ZipArchive? OpenExtraZip()
+    {
+        var s = typeof(MhwSave.Core.MhwDatabase).Assembly
+            .GetManifestResourceStream("MhwSave.Core.Data.sharp_items_extra.zip");
+        if (s == null) return null;
+        try { return new ZipArchive(s, ZipArchiveMode.Read, leaveOpen: true); }
+        catch { return null; }
+    }
+
+    private static BitmapSource? LoadFromZip(ZipArchive? zip, string file)
+    {
+        var entry = zip?.GetEntry(file);
         if (entry == null) return null;
         using var es = entry.Open();
         var ms = new MemoryStream();
@@ -133,5 +319,12 @@ public static class IconProvider
         bmp.EndInit();
         bmp.Freeze();
         return bmp;
+    }
+
+    private static BitmapSource? LoadPng(string file)
+    {
+        return LoadFromZip(SharpZip.Value, file)
+            ?? LoadFromZip(ExtraZip.Value, file)
+            ?? LoadFromZip(Zip.Value, file);
     }
 }

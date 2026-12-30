@@ -49,6 +49,13 @@ public sealed class SlotCard : INotifyPropertyChanged
     public string ResearchText { get; init; } = "";
     public string PlaytimeText { get; init; } = "";
     public string StateText { get; init; } = "";
+    // 卡片骨架用的「不带标签」值（金币 / 研究点 / 时长 / 珠子·素材·道具种数）
+    public string ZeniValue { get; init; } = "";
+    public string ResearchValue { get; init; } = "";
+    public string PlaytimeValue { get; init; } = "";
+    public string DecoText { get; init; } = "";
+    public string MaterialText { get; init; } = "";
+    public string ItemText { get; init; } = "";
     public string InventoryText { get; init; } = "";
     public bool IsEmpty
     {
@@ -65,6 +72,18 @@ public sealed class DecoRow
     public string SlotText { get; init; } = "";
     public string SkillsText { get; init; } = "";
     public string QtyText { get; init; } = "";
+    /// <summary>珠子图标（iconmap.decos）。</summary>
+    public System.Windows.Media.Imaging.BitmapSource? Icon { get; init; }
+    /// <summary>名字去掉「【N】」后缀：槽位已用孔位图标表达，不再重复。</summary>
+    public string DisplayName { get; init; } = "";
+    /// <summary>镶嵌孔位图标（1–4 级，游戏解包图）；无槽为空。</summary>
+    public IReadOnlyList<System.Windows.Media.Imaging.BitmapSource> SlotIcons { get; init; }
+        = Array.Empty<System.Windows.Media.Imaging.BitmapSource>();
+    public bool HasSlots => SlotIcons.Count > 0;
+    public bool NoSlots => SlotIcons.Count == 0;
+    /// <summary>词条（带配色六边形图标）。</summary>
+    public IReadOnlyList<DecoSkillChip> Skills { get; init; } = Array.Empty<DecoSkillChip>();
+    public bool HasSkills => Skills.Count > 0;
     public int Quantity
     {
         get;
@@ -84,6 +103,8 @@ public sealed class DecoRow
     /// <summary>这颗珠子提供的词条名（1–2 个），筛选「词条」时按它匹配。</summary>
     public IReadOnlyList<string> SkillNames { get; init; } = Array.Empty<string>();
     public int SkillCount => SkillNames.Count;
+    /// <summary>稀有度文字（百科珠子卡片底部用，珠子库存卡不显示）。</summary>
+    public string RarityText { get; init; } = "";
 }
 public sealed class RegionRow
 {
@@ -141,6 +162,13 @@ public sealed class DbFilter : INotifyPropertyChanged
     public bool IsActive => _selected?.Value != null;
     public Action? Changed;
 }
+/// <summary>库存页珠子卡上的一条词条：按配色六边形 + 名 + 等级。</summary>
+public sealed class DecoSkillChip
+{
+    public string Name { get; init; } = "";
+    public string LvText { get; init; } = "";
+    public System.Windows.Media.Imaging.BitmapSource? Icon { get; init; }
+}
 /// <summary>数据库页的珠子行（与库存页区分：这里展示全部珠子）。</summary>
 public sealed class DbDecoRow
 {
@@ -156,7 +184,7 @@ public sealed class DbDecoRow
         init;
     }
 }
-public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
+public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     public ObservableCollection<NavItem> Nav
@@ -349,6 +377,8 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     // ───────── 珠子库存搜索 ─────────
     private readonly List<DecoRow> _allDecoRows = new();
     private int _decoTotalPieces;
+    /// <summary>当前角色珠子总颗数（骨架里「共 592 颗」那一段）。</summary>
+    public string DecoTotalText => _decoTotalPieces <= 0 ? "" : $"共 {_decoTotalPieces} 颗";
     private int _decoMappedKinds;
     private string _decoBaseSummary = "打开存档后显示";
     private string _decoKeyword = "";
@@ -700,6 +730,12 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                     ResearchText = slot.IsEmpty ? "—" : $"研究点 {slot.ResearchPoints:N0}",
                     PlaytimeText = slot.IsEmpty ? "—" : slot.PlaytimeText,
                     StateText = slot.IsEmpty ? "空槽" : "有角色",
+                    ZeniValue = slot.IsEmpty ? "—" : slot.Zeni.ToString("N0"),
+                    ResearchValue = slot.IsEmpty ? "—" : slot.ResearchPoints.ToString("N0"),
+                    PlaytimeValue = slot.IsEmpty ? "—" : slot.PlaytimeText,
+                    DecoText = slot.IsEmpty ? "—" : $"{slot.Box.Decorations.Count} 种",
+                    MaterialText = slot.IsEmpty ? "—" : $"{slot.Box.Materials.Count} 种",
+                    ItemText = slot.IsEmpty ? "—" : $"{slot.Box.Items.Count} 种",
                     IsEmpty = slot.IsEmpty,
                 }
                 );
@@ -773,6 +809,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             RebuildDecoFilters();
             OnPropertyChanged(nameof(SelectedInventoryText));
             OnPropertyChanged(nameof(CurrentTargetDetail));
+            OnPropertyChanged(nameof(DecoTotalText));
             return;
         }
         var box = slot.Box;
@@ -782,6 +819,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         _decoTotalPieces = box.TotalDecorationCount;
         OnPropertyChanged(nameof(SelectedInventoryText));
         OnPropertyChanged(nameof(CurrentTargetDetail));
+        OnPropertyChanged(nameof(DecoTotalText));
         foreach (var d in box.DecorationsByQuantity())
         {
             var info = DecorationCatalog.Lookup(d.ItemId);
@@ -796,6 +834,21 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 QtyText = d.Quantity.ToString(),
                 Quantity = (int)d.Quantity,
                 Mapped = info != null,
+                Icon = info == null ? null : IconProvider.Get("decos", info.NameCn),
+                DisplayName = info == null
+                    ? (d.ItemId >= DecorationCatalog.IdRange.Min - 400 && d.ItemId <= DecorationCatalog.IdRange.Max ? $"未知装饰品 #{d.ItemId}" : $"非装饰品物品 #{d.ItemId}")
+                    : System.Text.RegularExpressions.Regex.Replace(info.NameCn, @"【\d+】$", ""),
+                SlotIcons = info == null || info.Slot < 1
+                    ? Array.Empty<System.Windows.Media.Imaging.BitmapSource>()
+                    : new[] { IconProvider.SlotIcon(info.Slot) }.Where(b => b != null).Select(b => b!).ToArray(),
+                Skills = info == null
+                    ? Array.Empty<DecoSkillChip>()
+                    : info.Skills.Select(k => new DecoSkillChip
+                    {
+                        Name = k.Name,
+                        LvText = $"Lv{k.Level}",
+                        Icon = IconProvider.SkillIcon(k.Name),
+                    }).ToArray(),
             }
             );
         }
@@ -818,6 +871,39 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         get;
     }
     = new();
+    /// <summary>当前筛选/排序后的套装卡（窗口尺寸变化时只重新分块，不重建卡片）。</summary>
+    private List<ArmorSetCard> _armorSetCards = new();
+    private int _armorCardPerRow = 3;
+    private double _armorCardWidth = 308;
+    /// <summary>窗口尺寸变化后按新的列数与卡宽重新排布套装卡（宽度差太小就不折腾）。</summary>
+    public void RechunkArmorCards(int perRow, double cardWidth)
+    {
+        if (_armorSetCards.Count == 0) return;
+        if ((perRow == _armorCardPerRow && Math.Abs(cardWidth - _armorCardWidth) < 10) || cardWidth < 200) return;
+        _armorCardPerRow = perRow;
+        _armorCardWidth = cardWidth;
+        DbArmorSetCards.ReplaceAll(ArmorSetCardBuilder.Chunk(_armorSetCards, perRow, cardWidth));
+    }
+    /// <summary>百科「防具套装」的卡片网格（每行 3 张卡，虚拟化列表把它当普通行来渲染）。</summary>
+    public BulkObservableCollection<ArmorSetCardRow> DbArmorSetCards
+    {
+        get;
+    }
+    = new();
+    /// <summary>百科「防具单件」的卡片网格（与套装卡同一套虚拟化行渲染）。</summary>
+    public BulkObservableCollection<ArmorPieceCardRow> DbArmorPieceCards { get; } = new();
+    private List<ArmorPieceCard> _armorPieceCards = new();
+    private int _pieceCardPerRow = 3;
+    private double _pieceCardWidth = 300;
+    /// <summary>窗口尺寸变化后按新的列数与卡宽重排单件卡（宽度差太小就不折腾）。</summary>
+    public void RechunkArmorPieceCards(int perRow, double cardWidth)
+    {
+        if (_armorPieceCards.Count == 0) return;
+        if ((perRow == _pieceCardPerRow && Math.Abs(cardWidth - _pieceCardWidth) < 10) || cardWidth < 200) return;
+        _pieceCardPerRow = perRow;
+        _pieceCardWidth = cardWidth;
+        DbArmorPieceCards.ReplaceAll(ArmorPieceCardBuilder.Chunk(_armorPieceCards, perRow, cardWidth));
+    }
     public BulkObservableCollection<ArmorPieceDto> DbArmorPieces
     {
         get;
@@ -833,6 +919,8 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         get;
     }
     = new();
+    /// <summary>百科·珠子页的卡片版（与珠子库存页同一套 DecoRow，卡面一样）。</summary>
+    public BulkObservableCollection<DecoRow> DbDecoCards { get; } = new();
     public BulkObservableCollection<DbDecoRow> DbDecos
     {
         get;
@@ -1023,7 +1111,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                     );
                     break;
                 case 2: // 武器
-                    AddTextFilter("type", "武器种类", db.Weapons.Select(w => w.TypeCn), WeaponTypeOrder);
+                    AddTextFilter("type", "武器种类", db.Weapons.Select(w => w.TypeCn), WeaponTypeOrder, allowAll: false);
                     AddNumberFilter("rarity", "稀有度", db.Weapons.Select(w => w.Rarity), v => $"R{v}");
                     AddTextFilter("element", "属性", db.Weapons.Select(w => w.ElementName), ElementOrder);
                     // 「无槽」也是有效分类（1372 把），所以不能用 AddNumberFilter —— 它会把 0 滤掉
@@ -1164,7 +1252,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     private static readonly string[] SpeciesOrder =    {
         "飞龙种", "鸟龙种", "兽龙种", "牙龙种", "牙兽种", "鱼龙种", "古龙种", "遗存种",    }
     ;
-    private void AddTextFilter(string key, string label, IEnumerable<string> values, string[]? preferOrder = null)
+    private void AddTextFilter(string key, string label, IEnumerable<string> values, string[]? preferOrder = null, bool allowAll = true)
     {
         var texts = values.Where(v => !string.IsNullOrWhiteSpace(v)).Distinct().ToList();
         if (texts.Count <= 1) return;
@@ -1178,7 +1266,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             Label = label
         }
         ;
-        filter.Options.Add(new DbFilterOption
+        if (allowAll) filter.Options.Add(new DbFilterOption
         {
             Text = "全部",
             Value = null
@@ -1294,6 +1382,8 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbArmors.ReplaceAll(rows);
+            _armorSetCards = ArmorSetCardBuilder.BuildCards(rows, db);
+            DbArmorSetCards.ReplaceAll(ArmorSetCardBuilder.Chunk(_armorSetCards, _armorCardPerRow, _armorCardWidth));
         }
         // ── 防具单件 ──
         if (DbTabIndex == 1)
@@ -1309,6 +1399,8 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbArmorPieces.ReplaceAll(rows);
+            _armorPieceCards = ArmorPieceCardBuilder.BuildCards(rows);
+            DbArmorPieceCards.ReplaceAll(ArmorPieceCardBuilder.Chunk(_armorPieceCards, _pieceCardPerRow, _pieceCardWidth));
         }
         // ── 武器 ──
         if (DbTabIndex == 2)
@@ -1325,11 +1417,13 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbWeapons.ReplaceAll(rows);
+            // 派生树也跟着筛选走：命中的武器正常亮度，没命中的压暗
+            ApplyWeaponFilter(rows.Select(r => r.Name));
         }
         // ── 护石 ──
         if (DbTabIndex == 3)
         {
-            var rows = db.Charms.Where(c => (fRarity is null || c.Rarity == fRarity) && (fSkillCnt is null || c.SkillCount == fSkillCnt) && Hit(c.Name, c.SkillText, c.Slug));
+            var rows = db.Charms.Where(c => HasChineseName(c.Name) && (fRarity is null || c.Rarity == fRarity) && (fSkillCnt is null || c.SkillCount == fSkillCnt) && Hit(c.Name, c.SkillText, c.Slug));
             rows = sort.Key switch
             {
                 "rarity" => Pick(rows, sort.Desc, c => c.Rarity, c => c.Name),
@@ -1339,6 +1433,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbCharms.ReplaceAll(rows);
+            DbCharmCards.ReplaceAll(BuildDbCharmCards(rows, db));
         }
         // ── 珠子 ──
         if (DbTabIndex == 4)
@@ -1353,6 +1448,8 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderBy(d => d.Id),
             }
             ;
+            // 卡片版：和珠子库存页同一套卡面（图标 + 名字 + 右上孔位 + 词条 + 稀有/ID）
+            DbDecoCards.ReplaceAll(rows.Select(BuildDbDecoCard).ToList());
             DbDecos.ReplaceAll(rows.Select(d => new DbDecoRow
             {
                 Name = d.NameCn,
@@ -1375,7 +1472,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 "none" => i.Uses.Count == 0,
                 _ => true,
             }
-            )) && Hit(i.SearchBlob));
+            )) && Hit(i.SearchBlob) && !IsPlaceholderItem(i));
             rows = sort.Key switch
             {
                 "rarity" => Pick(rows, sort.Desc, i => i.Rarity, i => i.Name),
@@ -1400,6 +1497,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbSkills.ReplaceAll(rows);
+            DbSkillCards.ReplaceAll(rows.Select(s => DbSkillCard.Build(s)).ToList());
         }
         // ── 怪物 ──
         if (DbTabIndex == 7)
@@ -1414,6 +1512,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             DbMonsters.ReplaceAll(rows);
+            DbMonsterCards.ReplaceAll(rows.Select(m => DbMonsterCard.Build(m)).ToList());
         }
         // ── 地区 ──
         if (DbTabIndex == 8)
@@ -1460,7 +1559,7 @@ public sealed class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         if (activeFilters > 0) conditions.Add($"{activeFilters} 项筛选");
         if (sort.Key != null) conditions.Add($"{SortLabel(DbTabIndex, sort.Key)} {(sort.Desc ? "↓" : "↑")}");
         DbCountText = conditions.Count == 0 ? $"共 {count} 条" : $"{string.Join(" + ", conditions)} · {count} 条";
-        DbSourceText = db.LoadError.Length > 0 ? "百科加载失败：" + db.LoadError : "数据源 mhw.poedb.tw · 离线内嵌 · 与游戏版本对应 Iceborne";
+        DbSourceText = db.LoadError.Length > 0 ? "百科加载失败：" + db.LoadError : "";
         sw.Stop();
         LastRefreshInfo = $"Tab {DbTabIndex} · {count} 行 · {sw.Elapsed.TotalMilliseconds:F1} ms";
     }
