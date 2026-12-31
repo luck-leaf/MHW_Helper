@@ -347,9 +347,57 @@ public sealed class DbMonsterCard
 /// <summary>百科四张卡片区（护石 / 素材 / 词条 / 怪物）的模型与尺寸：卡宽随窗口宽变，列数先变再改尺寸。</summary>
 public sealed partial class SaveViewModel
 {
-    public BulkObservableCollection<DbCharmCard> DbCharmCards { get; } = new();
-    public BulkObservableCollection<DbSkillCard> DbSkillCards { get; } = new();
-    public BulkObservableCollection<DbMonsterCard> DbMonsterCards { get; } = new();
+    public BulkObservableCollection<DbCardRow<DbCharmCard>> DbCharmCardRows { get; } = new();
+    public BulkObservableCollection<DbCardRow<DecoRow>> DbDecoCardRows { get; } = new();
+    public BulkObservableCollection<DbCardRow<ItemDto>> DbItemCardRows { get; } = new();
+    public BulkObservableCollection<DbCardRow<DbSkillCard>> DbSkillCardRows { get; } = new();
+    public BulkObservableCollection<DbCardRow<DbMonsterCard>> DbMonsterCardRows { get; } = new();
+
+    private readonly List<DbCharmCard> _charmCards = new();
+    private readonly List<DecoRow> _decoCards = new();
+    private readonly List<ItemDto> _itemCards = new();
+    private readonly List<DbSkillCard> _skillCards = new();
+    private readonly List<DbMonsterCard> _monsterCards = new();
+    private int _charmPerRow = 4;
+    private int _decoPerRow = 5;
+    private int _itemPerRow = 3;
+    private int _skillPerRow = 4;
+    private int _monsterPerRow = 3;
+
+    internal void SetDbCharmCards(IReadOnlyList<DbCharmCard> cards)
+    {
+        _charmCards.Clear();
+        _charmCards.AddRange(cards);
+        DbCharmCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_charmCards, _charmPerRow));
+    }
+
+    internal void SetDbDecoCards(IReadOnlyList<DecoRow> cards)
+    {
+        _decoCards.Clear();
+        _decoCards.AddRange(cards);
+        DbDecoCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_decoCards, _decoPerRow));
+    }
+
+    internal void SetDbItemCards(IReadOnlyList<ItemDto> cards)
+    {
+        _itemCards.Clear();
+        _itemCards.AddRange(cards);
+        DbItemCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_itemCards, _itemPerRow));
+    }
+
+    internal void SetDbSkillCards(IReadOnlyList<DbSkillCard> cards)
+    {
+        _skillCards.Clear();
+        _skillCards.AddRange(cards);
+        DbSkillCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_skillCards, _skillPerRow));
+    }
+
+    internal void SetDbMonsterCards(IReadOnlyList<DbMonsterCard> cards)
+    {
+        _monsterCards.Clear();
+        _monsterCards.AddRange(cards);
+        DbMonsterCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_monsterCards, _monsterPerRow));
+    }
 
     private const double CardGap = 9;
 
@@ -517,8 +565,8 @@ public sealed partial class SaveViewModel
     public Thickness MonHabitatMargin => new(79 * MonsterScale, 53 * MonsterScale, 0, 0);
 
     /// <summary>
-    /// 按当前页签和可用宽度算卡宽：先由宽度定每行几张，再把剩下的宽度均分给卡片（卡内尺寸随卡宽等比放大）。
-    /// tab 传 DbTabIndex 的值，避免四张卡各写一套尺寸事件。
+    /// 按当前页签和可用宽度算每行张数与卡宽；列数或宽度变化时按新列数把卡片重新分块，
+    /// 外层虚拟化列表只会实例化可视区那几行，而不是一次生成整页所有卡片的视觉树。
     /// </summary>
     public void ResizeDbCards(int tab, double availWidth)
     {
@@ -526,37 +574,71 @@ public sealed partial class SaveViewModel
         switch (tab)
         {
             case 3:
-                // 护石卡：宽度按画板回传的 240 固定，窗口变宽只增加每行张数
-                DbCharmCardWidth = FixedWidth(availWidth, CharmDesignW, 2, 8);
+            {
+                var (perRow, width) = FixedLayout(availWidth, CharmDesignW, 2, 8);
+                bool changed = perRow != _charmPerRow || Math.Abs(width - DbCharmCardWidth) >= 0.5;
+                _charmPerRow = perRow;
+                DbCharmCardWidth = width;
+                if (changed && _charmCards.Count > 0)
+                    DbCharmCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_charmCards, _charmPerRow));
                 break;
+            }
+            case 4:
+            {
+                int perRow = Math.Clamp((int)Math.Floor((availWidth + CardGap) / (176 + CardGap)), 2, 9);
+                double width = Math.Clamp(Math.Floor((availWidth + CardGap) / perRow) - CardGap, 176, 250);
+                bool changed = perRow != _decoPerRow || Math.Abs(width - DbDecoCardWidth) >= 0.5;
+                _decoPerRow = perRow;
+                DbDecoCardWidth = width;
+                if (changed && _decoCards.Count > 0)
+                    DbDecoCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_decoCards, _decoPerRow));
+                break;
+            }
             case 5:
-                DbItemCardWidth = FixedWidth(availWidth, ItemDesignW, 2, 8);
+            {
+                var (perRow, width) = FixedLayout(availWidth, ItemDesignW, 2, 8);
+                bool changed = perRow != _itemPerRow || Math.Abs(width - DbItemCardWidth) >= 0.5;
+                _itemPerRow = perRow;
+                DbItemCardWidth = width;
+                if (changed && _itemCards.Count > 0)
+                    DbItemCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_itemCards, _itemPerRow));
                 break;
+            }
             case 6:
-                DbSkillCardWidth = FixedWidth(availWidth, SkillDesignW, 2, 9);
+            {
+                var (perRow, width) = FixedLayout(availWidth, SkillDesignW, 2, 9);
+                bool changed = perRow != _skillPerRow || Math.Abs(width - DbSkillCardWidth) >= 0.5;
+                _skillPerRow = perRow;
+                DbSkillCardWidth = width;
+                if (changed && _skillCards.Count > 0)
+                    DbSkillCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_skillCards, _skillPerRow));
                 break;
+            }
             case 7:
-                DbMonsterCardWidth = FixedWidth(availWidth, MonsterDesignW, 2, 7);
+            {
+                var (perRow, width) = FixedLayout(availWidth, MonsterDesignW, 2, 7);
+                bool changed = perRow != _monsterPerRow || Math.Abs(width - DbMonsterCardWidth) >= 0.5;
+                _monsterPerRow = perRow;
+                DbMonsterCardWidth = width;
+                if (changed && _monsterCards.Count > 0)
+                    DbMonsterCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_monsterCards, _monsterPerRow));
                 break;
+            }
         }
     }
 
     /// <summary>
     /// 卡片保持画板里定的设计宽，窗口宽了就多排几张；只有窗口窄到放不下时才按均分收窄。
+    /// 返回实际每行张数（超宽时不受 maxCols 限制，继续按设计宽排满一行）。
     /// </summary>
-    private static double FixedWidth(double avail, double designWidth, int minCols, int maxCols)
+    private static (int PerRow, double Width) FixedLayout(double avail, double designWidth, int minCols, int maxCols)
     {
-        int cols = (int)Math.Floor((avail + CardGap) / (designWidth + CardGap));
-        cols = Math.Clamp(cols, minCols, maxCols);
-        double even = (avail - CardGap * (cols - 1)) / cols;
-        return Math.Round(Math.Min(designWidth, even));
-    }
-
-    private static double Fit(double avail, double baseWidth, int minCols, int maxCols)
-    {
-        int cols = (int)Math.Floor((avail + CardGap) / (baseWidth + CardGap));
-        cols = Math.Clamp(cols, minCols, maxCols);
-        return Math.Round((avail - CardGap * (cols - 1)) / cols);
+        int fit = (int)Math.Floor((avail + CardGap) / (designWidth + CardGap));
+        int cols = Math.Clamp(fit, minCols, maxCols);
+        double even = Math.Floor((avail + CardGap) / cols) - CardGap;
+        double width = Math.Min(designWidth, even);
+        int perRow = Math.Max(1, (int)Math.Floor((avail + CardGap) / (width + CardGap)));
+        return (perRow, width);
     }
 
     /// <summary>护石库里没本地化的条目（只有英文名、也没图标）不上列表。</summary>

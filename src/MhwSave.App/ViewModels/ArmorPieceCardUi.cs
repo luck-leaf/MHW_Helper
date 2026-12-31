@@ -120,7 +120,7 @@ public static class ArmorPieceCardBuilder
         return rows;
     }
 
-    private static ArmorPieceCard Build(ArmorPieceDto p) => new()
+    internal static ArmorPieceCard Build(ArmorPieceDto p) => new()
     {
         Piece = p,
         Name = p.Name,

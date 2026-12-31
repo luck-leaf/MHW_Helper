@@ -147,7 +147,7 @@ public static class ArmorSetCardBuilder
         return rows;
     }
 
-    private static ArmorSetCard BuildCard(ArmorSetDto s, MhwDatabase db)
+    internal static ArmorSetCard BuildCard(ArmorSetDto s, MhwDatabase db)
     {
         string bonusName = "";
         var tiers = new List<ArmorBonusTier>();
