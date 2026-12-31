@@ -324,7 +324,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     {
         "save" => "先选定角色槽，再看该角色的数据",
         "deco" => "所选角色目前持有的装饰品，按数量排序",
-        "db" => "装备 / 珠子 / 词条 / 怪物 / 地区 的离线全量数据",
+        "db" => "装备 / 珠子 / 词条 / 怪物 的离线全量数据",
         "loadout" => "根据珠子与素材，反推能做的最佳配装",
         "hud" => "只读读取游戏进程，实时显示地图内大型怪物血量、可捕捉线与弱点属性",
         "mods" => "mod 安装、启用、冲突检测与回滚",

@@ -1989,7 +1989,6 @@
                             <ListBoxItem Content="素材"/>
                             <ListBoxItem Content="词条"/>
                             <ListBoxItem Content="怪物"/>
-                            <ListBoxItem Content="地区"/>
                         </ListBox>
                     </DockPanel>
 
@@ -2449,8 +2448,9 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
+                                            <!-- 珠子卡高改成「最少这么高、技能多了自己拉长」 -->
                                             <Border Width="{Binding DataContext.DbDecoCardWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                    Height="{Binding DataContext.DbDecoCardHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    MinHeight="{Binding DataContext.DbDecoCardHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     Margin="0,0,9,9"
                                                     Background="#14181E" BorderBrush="#252C37"
                                                     BorderThickness="1" CornerRadius="8" Padding="10,9,10,8"
@@ -2458,7 +2458,7 @@
                                                 <Grid>
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="Auto"/>
                                                         <RowDefinition Height="Auto"/>
                                                     </Grid.RowDefinitions>
 
@@ -2503,20 +2503,20 @@
                                                                   Visibility="{Binding HasSkills, Converter={StaticResource B2V}}">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate>
-                                                                <Grid Height="16">
+                                                                <Grid Height="19" Margin="0,0,0,1">
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                         <ColumnDefinition Width="*"/>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                     </Grid.ColumnDefinitions>
-                                                                    <Image Grid.Column="0" Source="{Binding Icon}" Width="14" Height="14"
+                                                                    <Image Grid.Column="0" Source="{Binding Icon}" Width="15" Height="15"
                                                                            Margin="0,0,5,0" Stretch="Uniform"
                                                                            RenderOptions.BitmapScalingMode="HighQuality"
                                                                            VerticalAlignment="Center"/>
-                                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11"
+                                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12"
                                                                                Foreground="#A9B2BE" VerticalAlignment="Center"
                                                                                TextTrimming="CharacterEllipsis"/>
-                                                                    <TextBlock Grid.Column="2" Text="{Binding LvText}" FontSize="10"
+                                                                    <TextBlock Grid.Column="2" Text="{Binding LvText}" FontSize="11"
                                                                                Foreground="#77808D" Margin="5,0,0,0"
                                                                                VerticalAlignment="Center"/>
                                                                 </Grid>
@@ -2581,24 +2581,22 @@
                                                            Text="{Binding Desc}" FontSize="11" Foreground="#8A919C"
                                                            TextWrapping="Wrap" MaxHeight="32" LineHeight="15"/>
 
-                                                <!-- 名字：画板 12,55 -->
-                                                <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                           Width="{Binding DataContext.ItemNameWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                           Margin="{Binding DataContext.ItemNameMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                           Text="{Binding Name}"
-                                                           FontSize="{Binding DataContext.DbItemNameFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                           FontWeight="SemiBold" Foreground="{StaticResource TextMain}"
-                                                           TextTrimming="CharacterEllipsis"/>
-
-                                                <!-- 品阶胶囊：名字下方，和护石卡一样是透明底 + 品阶色描边 -->
-                                                <Border HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                        Margin="{Binding DataContext.ItemRarityMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                        Background="Transparent"
-                                                        BorderBrush="{Binding Rarity, Converter={StaticResource RarityBrush}}"
-                                                        BorderThickness="1" CornerRadius="4" Padding="5,0">
-                                                    <TextBlock Text="{Binding RarityText}" FontSize="10" FontWeight="SemiBold"
-                                                               Foreground="{Binding Rarity, Converter={StaticResource RarityBrush}}"/>
-                                                </Border>
+                                                <!-- 名字 + 品阶胶囊：画板 12,55，胶囊跟在名字后面（护石同款透明底 + 品阶色描边） -->
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                            Margin="{Binding DataContext.ItemNameMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                                    <TextBlock Text="{Binding Name}"
+                                                               MaxWidth="{Binding DataContext.ItemNameWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                               FontSize="{Binding DataContext.DbItemNameFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                               FontWeight="SemiBold" Foreground="{StaticResource TextMain}"
+                                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                    <Border Background="Transparent"
+                                                            BorderBrush="{Binding Rarity, Converter={StaticResource RarityBrush}}"
+                                                            BorderThickness="1" CornerRadius="4" Padding="5,0"
+                                                            Margin="7,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding RarityText}" FontSize="10" FontWeight="SemiBold"
+                                                                   Foreground="{Binding Rarity, Converter={StaticResource RarityBrush}}"/>
+                                                    </Border>
+                                                </StackPanel>
 
                                                 <!-- 售价：画板 265,61，小字在上、金额在下 -->
                                                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -2633,18 +2631,17 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Width="{Binding DataContext.DbSkillCardWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Height="{Binding DataContext.DbSkillCardHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            <Border Width="{Binding DataContext.DbSkillCardWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     Margin="0,0,9,9" Background="#14181E" BorderBrush="#252C37" BorderThickness="1"
                                                     CornerRadius="8" Cursor="Hand"
                                                     MouseLeftButtonUp="OnDbSkillCardClick">
-                                                <Grid>
-                                                    <!-- 标题：画板 10,9 -->
-                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                                Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                Margin="{Binding DataContext.SkillHeadMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                                <!-- 流式排版：卡高由内容撑开，效果描述写不完就换行，不再裁高度 -->
+                                                <StackPanel Margin="12,12,12,8">
+                                                    <!-- 标题：图标 + 名字 -->
+                                                    <StackPanel Orientation="Horizontal">
                                                         <Image Source="{Binding Icon}"
                                                                Width="{Binding DataContext.DbSkillIconSize, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Height="{Binding DataContext.DbSkillIconSize, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                               Margin="0,0,6,0" Stretch="Uniform" VerticalAlignment="Center"
+                                                               Margin="0,0,8,0" Stretch="Uniform" VerticalAlignment="Center"
                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                                         <TextBlock Text="{Binding Name}"
                                                                    FontSize="{Binding DataContext.DbSkillNameFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -2652,43 +2649,31 @@
                                                                    TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                     </StackPanel>
 
-                                                    <!-- 最上级：画板 10,34 -->
-                                                    <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                               Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                               Margin="{Binding DataContext.SkillMaxMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                               Text="{Binding MaxText}"
+                                                    <!-- 最高等级 -->
+                                                    <TextBlock Text="{Binding MaxText}" Margin="0,8,0,0"
                                                                FontSize="{Binding DataContext.DbSkillMaxFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                                Foreground="#8A919C"/>
 
-                                                    <!-- 效果：画板 10,56 -->
-                                                    <Border HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                            Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                            Height="{Binding DataContext.SkillEffectHeight, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                            Margin="{Binding DataContext.SkillEffectMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                            Background="#171C23" BorderBrush="#212832" BorderThickness="1"
-                                                            CornerRadius="5" Padding="7,4">
-                                                        <TextBlock Text="{Binding Desc}"
+                                                    <!-- 效果：不设高度、不省略，文字多了自己换行把块撑高 -->
+                                                    <Border Margin="0,10,0,0" Background="#171C23" BorderBrush="#212832" BorderThickness="1"
+                                                            CornerRadius="5" Padding="9,7">
+                                                        <TextBlock Text="{Binding Desc}" TextWrapping="Wrap"
                                                                    FontSize="{Binding DataContext.DbSkillDescFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                   Foreground="#8A919C"
-                                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
-                                                                   LineHeight="18"/>
+                                                                   Foreground="#8A919C" LineHeight="22"/>
                                                     </Border>
 
-                                                    <!-- 每级效果：画板 10,90 -->
-                                                    <ItemsControl HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                                  ItemsSource="{Binding Ranks}"
-                                                                  Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                  Margin="{Binding DataContext.SkillRanksMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                                    <!-- 每级效果：行距放大、字号放大 -->
+                                                    <ItemsControl ItemsSource="{Binding Ranks}" Margin="0,12,0,0">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate>
-                                                                <Grid Margin="0,2.5">
+                                                                <Grid Margin="0,0,0,9">
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                         <ColumnDefinition Width="*"/>
                                                                     </Grid.ColumnDefinitions>
                                                                     <Border Grid.Column="0" Background="#1E2631" BorderBrush="#33415A"
-                                                                            BorderThickness="1" CornerRadius="4" Padding="5,1" Height="21"
-                                                                            Margin="0,0,6,0" VerticalAlignment="Top">
+                                                                            BorderThickness="1" CornerRadius="4" Padding="7,2" Height="28"
+                                                                            Margin="0,0,8,0" VerticalAlignment="Top">
                                                                         <TextBlock Text="{Binding Text}"
                                                                                    FontSize="{Binding DataContext.DbSkillRankTagFont, RelativeSource={RelativeSource AncestorType=ItemsControl, AncestorLevel=2}}"
                                                                                    FontFamily="Consolas, Cascadia Mono"
@@ -2696,21 +2681,19 @@
                                                                     </Border>
                                                                     <TextBlock Grid.Column="1" Text="{Binding Tail}"
                                                                                FontSize="{Binding DataContext.DbSkillRankFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                                               Foreground="#A9B2BE" TextTrimming="CharacterEllipsis"
-                                                                               VerticalAlignment="Top"/>
+                                                                               Foreground="#A9B2BE" TextWrapping="Wrap"
+                                                                               VerticalAlignment="Center"/>
                                                                 </Grid>
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
 
-                                                    <!-- 更多：画板 10,168 -->
-                                                    <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                               Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                               Margin="{Binding DataContext.SkillMoreMargin, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                               Text="{Binding RankMore}"
+                                                    <!-- 还有几级没展开 -->
+                                                    <TextBlock Text="{Binding RankMore}" Margin="0,2,0,0"
+                                                               Visibility="{Binding HasRankMore, Converter={StaticResource B2V}}"
                                                                FontSize="{Binding DataContext.DbSkillRankTagFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                                Foreground="#5F6874"/>
-                                                </Grid>
+                                                </StackPanel>
                                             </Border>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -2826,40 +2809,6 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </ScrollViewer>
-
-                            <!-- 地区 -->
-                            <ListView app:GridViewSort.Enabled="True" Cursor="Hand" ItemsSource="{Binding DbLocations}"
-                                      app:GridViewAutoLayout.Weights="150:2, 58:0.5, 420:5">
-                                <ListView.Style>
-                                    <Style TargetType="ListView" BasedOn="{StaticResource ListBase}">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding DbTabIndex}" Value="8">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ListView.Style>
-                                <ListView.View>
-                                    <GridView>
-                                        <GridViewColumn Header="地区" Width="170">
-    <GridViewColumn.CellTemplate>
-        <DataTemplate><TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/></DataTemplate>
-    </GridViewColumn.CellTemplate>
-</GridViewColumn>
-                                        <GridViewColumn Header="区域数" Width="74" app:GridViewSort.Key="areas" HeaderContainerStyle="{StaticResource HdrMid}">
-    <GridViewColumn.CellTemplate>
-        <DataTemplate><TextBlock Text="{Binding Areas}" Style="{StaticResource CellNum}"/></DataTemplate>
-    </GridViewColumn.CellTemplate>
-</GridViewColumn>
-                                        <GridViewColumn Header="营地" Width="540">
-    <GridViewColumn.CellTemplate>
-        <DataTemplate><TextBlock Text="{Binding CampText}" Style="{StaticResource CellDim}"/></DataTemplate>
-    </GridViewColumn.CellTemplate>
-</GridViewColumn>
-                                    </GridView>
-                                </ListView.View>
-                            </ListView>
 
                         </Grid>
                     </Border>

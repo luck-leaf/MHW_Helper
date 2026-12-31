@@ -245,6 +245,7 @@ public sealed class DbSkillCard
     public bool IsSeries { get; init; }
     public IReadOnlyList<DbIconLine> Ranks { get; init; } = Array.Empty<DbIconLine>();
     public string RankMore { get; init; } = "";
+    public bool HasRankMore => RankMore.Length > 0;
 
     /// <summary>词条库里没有稀有度字段，卡片右上角这一格用「最上级 / 等级上限」代替，这里给说明用。</summary>
     public string RankNote => "词条库未收录稀有度，这里显示等级上限";
@@ -267,7 +268,7 @@ public sealed class DbSkillCard
             Dto = s,
             Name = s.Name,
             Icon = IconProvider.SkillIcon(s.Name),
-            MaxText = s.MaxLevel > 0 ? "最上级 MAX Lv" + s.MaxLevel : "—",
+            MaxText = s.MaxLevel > 0 ? "最高等级 LV：" + s.MaxLevel : "—",
             Desc = s.EffectText,
             IsSeries = s.IsSeries,
             SeriesTag = s.IsSeries ? "套装" : "",
@@ -356,8 +357,8 @@ public sealed partial class SaveViewModel
     // 设计基准：可编辑画板回传的坐标就是按这套尺寸量的，实际卡宽不同就整体等比缩放
     private const double CharmDesignW = 240, CharmDesignH = 100;
     private const double ItemDesignW = 303, ItemDesignH = 94;
-    private const double SkillDesignW = 251, SkillDesignH = 196;
-    private const double MonsterDesignW = 320, MonsterDesignH = 84;
+    private const double SkillDesignW = 303, SkillDesignH = 222;
+    private const double MonsterDesignW = 320, MonsterDesignH = 90;
 
     private double _dbCharmCardWidth = CharmDesignW;
     public double DbCharmCardWidth
@@ -433,7 +434,8 @@ public sealed partial class SaveViewModel
     public Thickness ItemDescMargin => new(57 * ItemScale, 8 * ItemScale, 0, 0);
     public double ItemDescWidth => (ItemDesignW - 2 - 57 - 8) * ItemScale;
     public Thickness ItemNameMargin => new(12 * ItemScale, 55 * ItemScale, 0, 0);
-    public double ItemNameWidth => (ItemDesignW - 2 - 12 - 6) * ItemScale;
+    /// <summary>名字这一行要给右侧的品阶胶囊和售价让位，名字本身留 100 逻辑像素给胶囊。</summary>
+    public double ItemNameWidth => (ItemDesignW - 2 - 12 - 100) * ItemScale;
     /// <summary>品阶胶囊：名字下方，和护石卡一样是透明底 + 品阶色描边。</summary>
     public Thickness ItemRarityMargin => new(12 * ItemScale, 75 * ItemScale, 0, 0);
     public Thickness ItemPriceMargin => new(0, 58 * ItemScale, 7 * ItemScale, 0);
@@ -466,21 +468,22 @@ public sealed partial class SaveViewModel
 
     private double SkillScale => DbSkillCardWidth / SkillDesignW;
     public double DbSkillCardHeight => Math.Round(SkillDesignH * SkillScale);
-    public double DbSkillIconSize => Math.Round(22 * SkillScale);
-    public double DbSkillNameFont => Math.Round(15 * SkillScale * 2) / 2;
-    public double DbSkillRankFont => Math.Round(13.5 * SkillScale * 2) / 2;
-    public double DbSkillRankTagFont => Math.Round(11.5 * SkillScale * 2) / 2;
-    public double DbSkillDescFont => Math.Round(12 * SkillScale * 2) / 2;
-    public double DbSkillMaxFont => Math.Round(11.5 * SkillScale * 2) / 2;
+    public double DbSkillIconSize => Math.Round(26 * SkillScale);
+    public double DbSkillNameFont => Math.Round(20 * SkillScale * 2) / 2;
+    public double DbSkillRankFont => Math.Round(16.5 * SkillScale * 2) / 2;
+    public double DbSkillRankTagFont => Math.Round(14 * SkillScale * 2) / 2;
+    public double DbSkillDescFont => Math.Round(15.5 * SkillScale * 2) / 2;
+    public double DbSkillMaxFont => Math.Round(14.5 * SkillScale * 2) / 2;
 
     // 词条卡部件坐标（画板回传：标题 10,9 / 最上级 10,34 / 效果 10,56 / 每级 10,90 / 更多 10,168）
+    // 字号整体放大后，下面各块依次下移，卡高 196 → 222
     public double SkillBodyWidth => (SkillDesignW - 2 - 10 - 10) * SkillScale;
     public Thickness SkillHeadMargin => new(10 * SkillScale, 9 * SkillScale, 0, 0);
-    public Thickness SkillMaxMargin => new(10 * SkillScale, 34 * SkillScale, 0, 0);
-    public Thickness SkillEffectMargin => new(10 * SkillScale, 56 * SkillScale, 0, 0);
-    public double SkillEffectHeight => 27 * SkillScale;
-    public Thickness SkillRanksMargin => new(10 * SkillScale, 90 * SkillScale, 0, 0);
-    public Thickness SkillMoreMargin => new(10 * SkillScale, 172 * SkillScale, 0, 0);
+    public Thickness SkillMaxMargin => new(10 * SkillScale, 36 * SkillScale, 0, 0);
+    public Thickness SkillEffectMargin => new(10 * SkillScale, 58 * SkillScale, 0, 0);
+    public double SkillEffectHeight => 46 * SkillScale;
+    public Thickness SkillRanksMargin => new(10 * SkillScale, 108 * SkillScale, 0, 0);
+    public Thickness SkillMoreMargin => new(10 * SkillScale, 202 * SkillScale, 0, 0);
 
     private double _dbMonsterCardWidth = MonsterDesignW;
     public double DbMonsterCardWidth
@@ -526,17 +529,18 @@ public sealed partial class SaveViewModel
         switch (tab)
         {
             case 3:
-                // 护石卡：宽度按画板回传的 240 固定，窗口变宽只增加每行张数
-                DbCharmCardWidth = FixedWidth(availWidth, CharmDesignW, 2, 8);
+                // 护石卡：默认窗口就要排满 4 张，宽度按均分收窄；窗口变宽再增加每行张数（最多回到设计宽 240）
+                DbCharmCardWidth = FixedWidth(availWidth, CharmDesignW, 4, 8);
                 break;
             case 5:
                 DbItemCardWidth = FixedWidth(availWidth, ItemDesignW, 2, 8);
                 break;
             case 6:
-                DbSkillCardWidth = FixedWidth(availWidth, SkillDesignW, 2, 9);
+                // 词条卡：三张铺满一行（均分可用宽），卡内文字随之等比放大；窗口更宽就自动增加列数
+                DbSkillCardWidth = Fit(availWidth, SkillDesignW, 3, 9);
                 break;
             case 7:
-                DbMonsterCardWidth = FixedWidth(availWidth, MonsterDesignW, 2, 7);
+                DbMonsterCardWidth = FixedWidth(availWidth, MonsterDesignW, 3, 7);
                 break;
         }
     }
