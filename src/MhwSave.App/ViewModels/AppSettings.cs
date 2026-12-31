@@ -10,6 +10,19 @@ public sealed class AppSettingsData
 {
     /// <summary>配装计算是否写详细排查日志；默认开启。</summary>
     public bool DetailedLogEnabled { get; set; } = true;
+
+    /// <summary>怪物 HUD 是否显示/读取实体部位情况。</summary>
+    public bool HudShowParts { get; set; } = true;
+    /// <summary>怪物 HUD 是否显示/读取怪物机制状态。</summary>
+    public bool HudShowMechanics { get; set; } = true;
+    /// <summary>怪物 HUD 是否显示/读取特殊积蓄状态。</summary>
+    public bool HudShowBuildups { get; set; } = true;
+    /// <summary>怪物 HUD 是否显示/读取队伍伤害。</summary>
+    public bool HudShowTeamDamage { get; set; } = true;
+    /// <summary>怪物 HUD 部位精简模式：仅显示剩余血量低于 50% 的普通部位。</summary>
+    public bool HudCompactParts { get; set; }
+    /// <summary>怪物 HUD 悬浮窗上次是否处于打开状态；下次启动按这个状态恢复。</summary>
+    public bool HudOverlayOpen { get; set; }
 }
 
 /// <summary>
@@ -41,6 +54,78 @@ public static class AppSettingsStore
             var data = Current;
             if (data.DetailedLogEnabled == value) return;
             data.DetailedLogEnabled = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudShowParts
+    {
+        get => Current.HudShowParts;
+        set
+        {
+            var data = Current;
+            if (data.HudShowParts == value) return;
+            data.HudShowParts = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudShowMechanics
+    {
+        get => Current.HudShowMechanics;
+        set
+        {
+            var data = Current;
+            if (data.HudShowMechanics == value) return;
+            data.HudShowMechanics = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudShowBuildups
+    {
+        get => Current.HudShowBuildups;
+        set
+        {
+            var data = Current;
+            if (data.HudShowBuildups == value) return;
+            data.HudShowBuildups = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudShowTeamDamage
+    {
+        get => Current.HudShowTeamDamage;
+        set
+        {
+            var data = Current;
+            if (data.HudShowTeamDamage == value) return;
+            data.HudShowTeamDamage = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudOverlayOpen
+    {
+        get => Current.HudOverlayOpen;
+        set
+        {
+            var data = Current;
+            if (data.HudOverlayOpen == value) return;
+            data.HudOverlayOpen = value;
+            Save(data);
+        }
+    }
+
+    public static bool HudCompactParts
+    {
+        get => Current.HudCompactParts;
+        set
+        {
+            var data = Current;
+            if (data.HudCompactParts == value) return;
+            data.HudCompactParts = value;
             Save(data);
         }
     }

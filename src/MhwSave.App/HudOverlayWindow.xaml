@@ -33,10 +33,15 @@
             </DockPanel>
         </Border>
 
-        <!-- 怪物卡片列表 -->
-        <ScrollViewer x:Name="ScrollHost" Grid.Row="1" VerticalScrollBarVisibility="Hidden"
-                      HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Margin="5">
+        <!-- 怪物卡片列表（不使用滚动条：窗口最小尺寸会跟随内容，内容不会被裁剪） -->
+        <StackPanel x:Name="ContentHost" Grid.Row="1" Margin="5">
+                <TextBlock Text="未锁定怪物：在游戏内锁定后显示部位 / 机制 / 积蓄信息"
+                           FontSize="12" Foreground="#B8C2D0" Margin="4,0,4,6" TextWrapping="Wrap"
+                           Visibility="{Binding ShowNoTargetHint, Converter={StaticResource B2V}}">
+                    <TextBlock.Effect>
+                        <DropShadowEffect BlurRadius="3" ShadowDepth="0" Opacity="0.9" Color="Black"/>
+                    </TextBlock.Effect>
+                </TextBlock>
                 <ItemsControl ItemsSource="{Binding Monsters}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -98,15 +103,138 @@
                                         </Canvas>
                                     </Grid>
 
-                                    <TextBlock Text="{Binding CaptureText}" Foreground="{Binding CaptureBrush}"
-                                               FontSize="14" Margin="0,4,0,0"/>
+                                    <DockPanel Margin="0,4,0,0" LastChildFill="True">
+                                        <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Weaknesses}"
+                                                      Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{Binding ChipBg}" BorderBrush="{Binding ChipBorder}"
+                                                            BorderThickness="1" CornerRadius="3" Padding="4,0"
+                                                            Margin="0,0,3,0" ToolTip="{Binding Tip}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Element}" FontSize="12"
+                                                                       FontWeight="SemiBold" Foreground="{Binding ChipFg}"/>
+                                                            <TextBlock Text="{Binding StarsText}" FontSize="12"
+                                                                       Foreground="{Binding ChipFg}" Margin="2,0,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="{Binding CaptureText}" Foreground="{Binding CaptureBrush}"
+                                                   FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    </DockPanel>
+
+                                    <!-- 只对锁定怪物展开部位耐久 / 破坏计数 -->
+                                    <StackPanel Visibility="{Binding ShowParts, Converter={StaticResource B2V}}"
+                                                Margin="0,4,0,0">
+                                        <Border Height="1" Background="#33FFFFFF" Margin="0,0,0,2"/>
+                                        <ItemsControl ItemsSource="{Binding Parts}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="2"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,1,4,1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="54"/>
+                                                            <ColumnDefinition Width="*" MinWidth="16"/>
+                                                            <ColumnDefinition Width="72"/>
+                                                            <ColumnDefinition Width="50"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding Name}" ToolTip="{Binding Name}"
+                                                                   FontSize="12" Foreground="#E8EEF7"
+                                                                   TextWrapping="Wrap" VerticalAlignment="Center"
+                                                                   Margin="0,0,4,0"/>
+                                                        <Grid x:Name="PartTrack" Grid.Column="1" Height="6" Margin="0,0,4,0"
+                                                              VerticalAlignment="Center">
+                                                            <Border Background="#99000000" CornerRadius="3"/>
+                                                            <Border HorizontalAlignment="Left" CornerRadius="3"
+                                                                    Background="{Binding BarBrush}">
+                                                                <Border.Width>
+                                                                    <MultiBinding Converter="{StaticResource FracW}"
+                                                                                  ConverterParameter="pct">
+                                                                        <Binding Path="HpPercent"/>
+                                                                        <Binding Path="ActualWidth" ElementName="PartTrack"/>
+                                                                    </MultiBinding>
+                                                                </Border.Width>
+                                                            </Border>
+                                                        </Grid>
+                                                        <TextBlock Grid.Column="2" Text="{Binding HpText}" FontSize="12"
+                                                                   Foreground="#C7D2E2" VerticalAlignment="Center"
+                                                                   TextAlignment="Right" Margin="0,0,4,0"/>
+                                                        <TextBlock Grid.Column="3" Text="{Binding BreakText}" FontSize="12"
+                                                                   Foreground="{Binding BreakBrush}" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </StackPanel>
-        </ScrollViewer>
+
+                <!-- 队伍伤害（设置项开启且读到队伍数据时显示） -->
+                <Border Background="#7A000000" CornerRadius="7" Padding="10,7" Margin="0,0,0,7"
+                        BorderBrush="#40FFFFFF" BorderThickness="1"
+                        Visibility="{Binding ShowPartySection, Converter={StaticResource B2V}}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                            <TextBlock DockPanel.Dock="Left" Text="队伍伤害" FontSize="16" FontWeight="Bold"
+                                       Foreground="White"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding PartyTotalText}" FontSize="14"
+                                       Foreground="#D7DEE8" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding PartyMembers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="*" MinWidth="70"/>
+                                            <ColumnDefinition Width="64"/>
+                                            <ColumnDefinition Width="54"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding NameText}" ToolTip="{Binding Name}"
+                                                   FontSize="14" Foreground="#E8EEF7"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center"/>
+                                        <Grid x:Name="PartyTrack" Grid.Column="1" Height="10" Margin="6,0,6,0"
+                                              VerticalAlignment="Center">
+                                            <Border Background="#99000000" CornerRadius="4"/>
+                                            <Border HorizontalAlignment="Left" CornerRadius="4"
+                                                    Background="{Binding BarBrush}">
+                                                <Border.Width>
+                                                    <MultiBinding Converter="{StaticResource FracW}"
+                                                                  ConverterParameter="pct">
+                                                        <Binding Path="BarPercent"/>
+                                                        <Binding Path="ActualWidth" ElementName="PartyTrack"/>
+                                                    </MultiBinding>
+                                                </Border.Width>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Grid.Column="2" Text="{Binding DamageText}" FontSize="14"
+                                                   Foreground="#E8EEF7" VerticalAlignment="Center"
+                                                   TextAlignment="Right" Margin="0,0,8,0"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding PercentText}" FontSize="14"
+                                                   FontWeight="SemiBold" Foreground="#F2C94C"
+                                                   VerticalAlignment="Center" TextAlignment="Right"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+        </StackPanel>
 
         <!-- 编辑模式外框（不拦鼠标） -->
         <Border x:Name="EditFrame" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed"

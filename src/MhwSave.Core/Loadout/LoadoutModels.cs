@@ -316,9 +316,12 @@ public sealed class LoadoutResult
     public int UnmetLevels => Skills.Where(s => s.Tier != GoalTier.Bonus)
                                     .Sum(s => Math.Max(0, s.Target - s.Level));
 
-    /// <summary>必须档 + 尽量档超出的等级（白堆的部分，加分堆多了不算浪费）。</summary>
-    public int Overflow => Skills.Where(s => s.Tier != GoalTier.Bonus)
-                                 .Sum(s => Math.Max(0, s.Level - s.Target));
+    /// <summary>
+    /// 必须档 + 尽量档超出目标的原始等级（白堆的部分，加分堆多了不算浪费）。
+    /// 按「装备 + 护石 + 珠子的原始等级」统计，所以即使某个技能因为未解锁上限被截回基础值，
+    /// 装备多堆出来的等级仍会被识别成浪费。
+    /// </summary>
+    public int Overflow { get; init; }
 
     public int DecoCount => Decorations.Count;
     public bool FullyMet => UnmetSkills == 0;
@@ -377,8 +380,9 @@ public sealed class LoadoutResult
         : $"必须缺 {MustUnmet} 项 / 尽量缺 {WantUnmet} 项 · 防御 {Defense} · 珠子 {DecoCount} 颗";
 
     /// <summary>
-    /// 方案排序：必须档 → 尽量档 → 溢出 → 加分收益，最后才比防御与来源。
+    /// 方案排序：必须档 → 溢出/上限损失 → 尽量档 → 加分收益，最后才比防御与来源。
     /// 必须档按「未达成数」先筛，未达成的越少越好；
+    /// 必须档都达成后，先排除「装备堆过实际生效上限、白浪费等级」的组合，再比尽量档拿到了多少；
     /// 尽量档逐项比有效等级（封顶到目标），前面的目标压倒后面；
     /// 加分档不按字典序，改按拿到的等级总和（多拿一项就是多一分）。
     /// </summary>
@@ -392,19 +396,21 @@ public sealed class LoadoutResult
         c = CompareTier(a.MustLevels, a.MustTargets, b.MustLevels, b.MustTargets);
         if (c != 0) return c;
 
-        // ③ 尽量档逐项：档内顺序就是「先凑谁」
-        c = CompareTier(a.WantLevels, a.WantTargets, b.WantLevels, b.WantTargets);
-        if (c != 0) return c;
-
-        // ③·⑤ 上限被卡住的项数：同样是「必须全达成」，极意没凑出来那套实际亏等级
+        // ③ 上限被卡住的项数：同样是「必须全达成」，极意没凑出来那套实际亏等级
         c = a.CapLocked.CompareTo(b.CapLocked);
         if (c != 0) return c;
 
-        // ④ 溢出就是白堆的等级：目标 Lv5 配到 Lv7 等于占着部位和珠子没换到别的东西
+        // ④ 溢出就是白堆的等级：目标 Lv5 配到 Lv7、或未解锁上限时堆到 Lv4 被截回 Lv3，
+        // 都等于占着部位和珠子没换到别的东西。放在尽量档之前，避免为了凑一项尽量目标
+        // 去选明显浪费装备的组合（宁可把这项尽量降一级，也不穿废件）。
         c = a.Overflow.CompareTo(b.Overflow);
         if (c != 0) return c;
 
-        // ⑤ 加分档：拿到的等级总和，多者优先
+        // ⑤ 尽量档逐项：档内顺序就是「先凑谁」
+        c = CompareTier(a.WantLevels, a.WantTargets, b.WantLevels, b.WantTargets);
+        if (c != 0) return c;
+
+        // ⑥ 加分档：拿到的等级总和，多者优先
         c = b.BonusAchieved.CompareTo(a.BonusAchieved);
         if (c != 0) return c;
 

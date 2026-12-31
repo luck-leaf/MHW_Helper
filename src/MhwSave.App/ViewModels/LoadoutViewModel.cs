@@ -211,6 +211,8 @@ public sealed class DecoLine
     public string Text { get; init; } = "";
     /// <summary>珠子本名（不带孔位/加成），用来取图标。</summary>
     public string IconName { get; init; } = "";
+    /// <summary>实际插入的孔位等级。</summary>
+    public int SlotLevel { get; init; }
 
     /// <summary>对应的珠子资料，点这一行时打开详情用；查不到则为 null（行不可点）。</summary>
     public DecorationCatalog.DecoInfo? Info { get; init; }
@@ -288,6 +290,8 @@ public sealed class SkillPill
 public sealed class LoadoutCard
 {
     public string RankText { get; init; } = "";
+    /// <summary>结果区卡片显示「保存方案」；已存方案库里的预览卡不需要再保存一次。</summary>
+    public bool ShowSaveButton { get; init; } = true;
     public string BadgeText { get; init; } = "";
     public bool FullyMet { get; init; }
     /// <summary>最优先目标是否达成（未全达成时用来区分「差在哪一层」）。</summary>
@@ -346,6 +350,13 @@ public sealed class LoadoutCard
     /// <summary>上限解锁（极意）说明，一行一项；空 = 这套方案没涉及极意目标。</summary>
     public string CapText { get; init; } = "";
     public bool HasCap => !string.IsNullOrEmpty(CapText);
+}
+
+/// <summary>已存方案库弹窗里的一条：外层存显示名/时间，内层复用结果区完整方案卡。</summary>
+public sealed class SavedBuildPreview
+{
+    public SavedBuild Build { get; init; } = new();
+    public LoadoutCard Card { get; init; } = new();
 }
 
 /// <summary>
@@ -1668,9 +1679,13 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
 
     // ───────── 方案卡：游戏装备栏式装备行 + 状态页式技能行 ─────────
 
-    /// <summary>构造装备行时使用的珠子数据（来自求解结果或已存方案）。</summary>
-    private sealed record EquipDecoData(int SlotLevel, string DecoName, string GainText, string IconName,
-                                        DecorationCatalog.DecoInfo? Info);
+    /// <summary>
+    /// 构造装备行时使用的珠子数据（来自求解结果或已存方案）。
+    /// HostSlotLevel = 实际落入的孔位等级（旧存档未知为 0）；
+    /// RequiredLevel = 珠子本身需要的孔位等级（1 级珠可以插进 2/3/4 级孔）。
+    /// </summary>
+    private sealed record EquipDecoData(int HostSlotLevel, int RequiredLevel, string DecoName, string GainText,
+                                        string IconName, DecorationCatalog.DecoInfo? Info);
 
     private static readonly Color[] SkillColors =
     {
@@ -1730,19 +1745,52 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         var slotLevels = ParseSlotLevels(slotText).ToList();
         // 旧已存方案没有记武器槽位时，用该武器上已记录的珠子反推槽位，至少能把已插的珠子展示出来
         if (slotLevels.Count == 0 && partLabel == "武器" && hostDecos.Count > 0)
-            slotLevels = hostDecos.Select(d => d.SlotLevel).Where(v => v > 0).OrderByDescending(v => v).ToList();
+            slotLevels = hostDecos.Select(d => d.HostSlotLevel > 0 ? d.HostSlotLevel : d.RequiredLevel)
+                .Where(v => v > 0).OrderByDescending(v => v).ToList();
 
+        var assigned = new int[slotLevels.Count];
+        Array.Fill(assigned, -1);
         var used = new bool[hostDecos.Count];
-        var bars = new List<EquipSlotBar>(slotLevels.Count);
-        foreach (int lv in slotLevels)
-        {
-            int hit = -1;
-            for (int i = 0; i < hostDecos.Count; i++)
-                if (!used[i] && hostDecos[i].SlotLevel == lv) { hit = i; break; }
 
+        // ① 已知实际孔位等级时（新存方案 / 求解结果）先按真实孔位精确落位
+        for (int s = 0; s < slotLevels.Count; s++)
+        {
+            int lv = slotLevels[s];
+            for (int i = 0; i < hostDecos.Count; i++)
+            {
+                if (used[i] || hostDecos[i].HostSlotLevel != lv) continue;
+                used[i] = true;
+                assigned[s] = i;
+                break;
+            }
+        }
+
+        // ② 旧方案只记了珠子需求等级：1 级珠可以插进 2/3/4 级孔，
+        //    按需求从高到低放进能容纳它的最小空孔，避免高需求珠子被低需求珠子挤掉。
+        var leftovers = Enumerable.Range(0, hostDecos.Count)
+            .Where(i => !used[i])
+            .OrderByDescending(i => hostDecos[i].RequiredLevel)
+            .ThenBy(i => i)
+            .ToList();
+        foreach (int di in leftovers)
+        {
+            int need = hostDecos[di].RequiredLevel;
+            int best = -1;
+            for (int s = 0; s < slotLevels.Count; s++)
+            {
+                if (assigned[s] >= 0 || slotLevels[s] < need) continue;
+                if (best < 0 || slotLevels[s] < slotLevels[best]) best = s;
+            }
+            if (best >= 0) assigned[best] = di;
+        }
+
+        var bars = new List<EquipSlotBar>(slotLevels.Count);
+        for (int s = 0; s < slotLevels.Count; s++)
+        {
+            int lv = slotLevels[s];
+            int hit = assigned[s];
             if (hit >= 0)
             {
-                used[hit] = true;
                 var d = hostDecos[hit];
                 bars.Add(new EquipSlotBar
                 {
@@ -1893,8 +1941,13 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
 
         var decosByHost = r.Decorations
             .GroupBy(d => d.HostName, StringComparer.Ordinal)
-            .ToDictionary(g => g.Key, g => g.Select(d => new EquipDecoData(
-                d.SlotLevel, d.DecoName, d.GainText, d.DecoName, DecorationCatalog.LookupName(d.DecoName))).ToList(),
+            .ToDictionary(g => g.Key, g => g.Select(d =>
+            {
+                var info = DecorationCatalog.LookupName(d.DecoName);
+                return new EquipDecoData(
+                    d.SlotLevel, info?.Slot ?? d.SlotLevel,
+                    d.DecoName, d.GainText, d.DecoName, info);
+            }).ToList(),
                 StringComparer.Ordinal);
 
         var equipRows = new List<EquipRow>();
@@ -1950,6 +2003,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
                 HostName = PartLabelOf(d.HostName),
                 Text = string.IsNullOrEmpty(d.GainText) ? d.DecoName : $"{d.DecoName} · {d.GainText}",
                 IconName = d.DecoName,
+                SlotLevel = d.SlotLevel,
                 Info = DecorationCatalog.LookupName(d.DecoName),
             }).ToList(),
             EquipRows = equipRows,
@@ -1995,6 +2049,9 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
 
     /// <summary>保存下来的装备方案，可存多套。</summary>
     public ObservableCollection<SavedBuild> Builds { get; } = new();
+
+    /// <summary>已存方案库弹窗里直接展示的完整方案卡（每条快照转成与结果区相同的卡片模型）。</summary>
+    public ObservableCollection<SavedBuildPreview> BuildPreviews { get; } = new();
 
     private LoadoutPreset? _selectedPreset;
     /// <summary>选中即应用（现代配置下拉的做法：换一个就直接生效，不用再点「载入」）。</summary>
@@ -2199,11 +2256,25 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
 
     public void OpenBuildsLibrary()
     {
+        RebuildBuildPreviews();
         OnPropertyChanged(nameof(SavedBuildsLabel));
         IsBuildsDialogOpen = true;
     }
 
     public void CloseBuildsLibrary() => IsBuildsDialogOpen = false;
+
+    private void RebuildBuildPreviews()
+    {
+        BuildPreviews.Clear();
+        for (int i = 0; i < Builds.Count; i++)
+        {
+            BuildPreviews.Add(new SavedBuildPreview
+            {
+                Build = Builds[i],
+                Card = ToCard(Builds[i], i + 1, forLibrary: true),
+            });
+        }
+    }
 
     /// <summary>在已存方案库里点「查看」：摆回右边结果区并收起弹窗。</summary>
     public void ViewSavedBuild(SavedBuild? b)
@@ -2490,7 +2561,10 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
             {
                 Part = p.PartCn, Name = p.Name, Slot = p.SlotText, Skill = p.SkillText, SetTag = p.SetTag,
             }).ToList(),
-            Decos = card.Decos.Select(d => new SavedDeco { Host = d.HostName, Text = d.Text, IconName = d.IconName }).ToList(),
+            Decos = card.Decos.Select(d => new SavedDeco
+            {
+                Host = d.HostName, Text = d.Text, IconName = d.IconName, SlotLevel = d.SlotLevel,
+            }).ToList(),
             SkillSnapshots = card.SkillRows.Select(s => new SavedSkill
             {
                 Name = s.Name, Level = s.Level, MaxLevel = s.MaxLevel, Target = s.Target,
@@ -2565,6 +2639,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(BuildsHint));
         OnPropertyChanged(nameof(BuildsPlaceholder));
         OnPropertyChanged(nameof(SavedBuildsLabel));
+        if (IsBuildsDialogOpen) RebuildBuildPreviews();
         SummaryText = $"已删除方案「{b.Name}」";
     }
 
@@ -2590,8 +2665,9 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         int sep = d.Text.IndexOf(" · ", StringComparison.Ordinal);
         string label = sep >= 0 ? d.Text.Substring(0, sep).Trim() : d.Text.Trim();
         string gain = sep >= 0 ? d.Text.Substring(sep + 3).Trim() : "";
-        int slot = info?.Slot ?? ParseSlotLevelFromText(d.Text);
-        return new EquipDecoData(slot, label, gain, icon, info);
+        int slot = d.SlotLevel > 0 ? d.SlotLevel : 0;
+        int required = info?.Slot ?? ParseSlotLevelFromText(d.Text);
+        return new EquipDecoData(slot, required, label, gain, icon, info);
     }
 
     private static IReadOnlyList<EquipRow> BuildSavedEquipRows(SavedBuild b)
@@ -2754,45 +2830,51 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         return rows;
     }
 
-    private static LoadoutCard ToCard(SavedBuild b, int rank = 1) => new()
+    private static LoadoutCard ToCard(SavedBuild b, int rank = 1, bool forLibrary = false)
     {
-        RankText = $"#{rank}",
-        BadgeText = b.Badge,
-        FullyMet = b.FullyMet,
-        TopMet = b.FullyMet,
-        MetaText = b.Meta,
-        CharmText = b.Charm,
-        WeaponName = b.Weapon ?? "",
-        CharmName = ParseSavedCharmName(b),
-        Pieces = b.Pieces.Select(p => new PieceRow
+        var equipRows = BuildSavedEquipRows(b);
+        return new LoadoutCard
         {
-            PartCn = p.Part, Name = p.Name, SlotText = p.Slot, SkillText = p.Skill, SetTag = p.SetTag,
-            Piece = FindPiece(p.Name),
-        }).ToList(),
-        Decos = b.Decos.Select(d =>
-        {
-            // 新存档直接记了珠子本名；旧存档没有这个字段，从 Text「珠子名 · 加成」里取前半段
-            string iconName = string.IsNullOrEmpty(d.IconName) ? d.Text.Split(" · ")[0] : d.IconName;
-            return new DecoLine
+            RankText = forLibrary ? b.Name : $"#{rank}",
+            ShowSaveButton = !forLibrary,
+            BadgeText = b.Badge,
+            FullyMet = b.FullyMet,
+            TopMet = b.FullyMet,
+            MetaText = b.Meta,
+            CharmText = b.Charm,
+            WeaponName = b.Weapon ?? "",
+            CharmName = ParseSavedCharmName(b),
+            Pieces = b.Pieces.Select(p => new PieceRow
             {
-                HostName = d.Host, Text = d.Text,
-                IconName = iconName,
-                Info = DecorationCatalog.LookupName(iconName),
-            };
-        }).ToList(),
-        EquipRows = BuildSavedEquipRows(b),
-        SkillRows = BuildSavedSkillRows(b),
-        GearPills = b.GearPills.Select(ToPill).ToList(),
-        DecoPills = b.DecoPills.Select(ToPill).ToList(),
-        MissPills = b.MissPills.Select(ToPill).ToList(),
-        ExtraPills = b.ExtraPills.Select(ToPill).ToList(),
-        BonusText = b.Bonus,
-        SlotText = b.Slot,
-        EmptySlotText = b.EmptySlot,
-        HasEmptySlot = !string.IsNullOrEmpty(b.EmptySlot),
-        SourceText = b.Source,
-        CapText = b.Cap,
-    };
+                PartCn = p.Part, Name = p.Name, SlotText = p.Slot, SkillText = p.Skill, SetTag = p.SetTag,
+                Piece = FindPiece(p.Name),
+            }).ToList(),
+            Decos = b.Decos.Select(d =>
+            {
+                // 新存档直接记了珠子本名；旧存档没有这个字段，从 Text「珠子名 · 加成」里取前半段
+                string iconName = string.IsNullOrEmpty(d.IconName) ? d.Text.Split(" · ")[0] : d.IconName;
+                return new DecoLine
+                {
+                    HostName = d.Host, Text = d.Text,
+                    IconName = iconName,
+                    SlotLevel = d.SlotLevel,
+                    Info = DecorationCatalog.LookupName(iconName),
+                };
+            }).ToList(),
+            EquipRows = equipRows,
+            SkillRows = BuildSavedSkillRows(b),
+            GearPills = b.GearPills.Select(ToPill).ToList(),
+            DecoPills = b.DecoPills.Select(ToPill).ToList(),
+            MissPills = b.MissPills.Select(ToPill).ToList(),
+            ExtraPills = b.ExtraPills.Select(ToPill).ToList(),
+            BonusText = b.Bonus,
+            SlotText = b.Slot,
+            EmptySlotText = b.EmptySlot,
+            HasEmptySlot = equipRows.Any(r => r.Slots.Any(s => s.IsEmpty)),
+            SourceText = b.Source,
+            CapText = b.Cap,
+        };
+    }
 
     private static SkillPill ToPill(SavedPill p) => new()
     {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -23,8 +24,45 @@ public sealed class LiveMonsterSnapshot
     public bool IsCapturableNow => CanCapture && HpPercent <= CapturePercent;
     /// <summary>是否是玩家当前锁定的目标。</summary>
     public bool IsTarget { get; init; }
+    /// <summary>部位血量与破坏计数；只对当前锁定的怪物读取，其他怪物为空。</summary>
+    public IReadOnlyList<LiveMonsterPartSnapshot> Parts { get; init; } = Array.Empty<LiveMonsterPartSnapshot>();
     /// <summary>动作资源名（排查用，可能是空串）。</summary>
     public string ActionRef { get; init; } = "";
+}
+
+/// <summary>怪物某个部位的实时耐久与破坏计数。</summary>
+public sealed class LiveMonsterPartSnapshot
+{
+    public MonsterPartInfo Def { get; init; } = null!;
+    /// <summary>在怪物部位列表里的顺序号，用来稳定复用 UI 行。</summary>
+    public int Ordinal { get; init; }
+    public string Name => Def.Name;
+    public float Hp { get; init; }
+    public float MaxHp { get; init; }
+    public double HpPercent => MaxHp > 0 ? Math.Clamp(Hp / MaxHp * 100.0, 0, 100) : 0;
+    public int BrokenCount { get; init; }
+    public int MaxBreakCount => Def.MaxBreakCount;
+    public bool CanBreak => Def.CanBreak;
+    public bool IsBroken => CanBreak && BrokenCount >= MaxBreakCount;
+}
+
+/// <summary>HUD 轮询的显示项；关闭的项目跳过对应内存读取，节省性能。</summary>
+public sealed class HudReadOptions
+{
+    public bool ReadParts { get; init; } = true;
+    public bool ReadMechanics { get; init; } = true;
+    public bool ReadBuildup { get; init; } = true;
+    public bool ReadTeamDamage { get; init; } = true;
+}
+
+/// <summary>队伍里一名玩家的伤害快照。</summary>
+public sealed class LivePartyMemberSnapshot
+{
+    public string Name { get; init; } = "";
+    public int Damage { get; init; }
+    /// <summary>占队伍总伤害的百分比（0~100）。</summary>
+    public double Percent { get; init; }
+    public bool IsLeader { get; init; }
 }
 
 /// <summary>一次轮询的结果。</summary>
@@ -40,6 +78,8 @@ public sealed class HudPollResult
     public bool MapMatched { get; init; }
     public string Message { get; init; } = "";
     public IReadOnlyList<LiveMonsterSnapshot> Monsters { get; init; } = Array.Empty<LiveMonsterSnapshot>();
+    /// <summary>队伍成员伤害（按伤害从高到低）；关闭队伍伤害显示或未读到数据时为空。</summary>
+    public IReadOnlyList<LivePartyMemberSnapshot> Party { get; init; } = Array.Empty<LivePartyMemberSnapshot>();
 }
 
 /// <summary>
@@ -64,6 +104,18 @@ public sealed class MhwGameReader : IDisposable
     private const int OffsetMonsterGameId = 74368;
     private const int OffsetMonsterHpComponent = 30320;
     private const int OffsetMonsterAction = 25032;
+    // 部位组件（HunterPie Monster.cs GetMonsterPartsInfo）：+0x1D058 指向部位块；
+    // 普通部位从 +0x40 起每 0x1F8 一项；可拆部位（尾巴/角等）从 +0x1FC8 起每 0x78 一项。
+    private const int OffsetMonsterParts = 0x1D058;
+    private const int OffsetNormalParts = 0x40;
+    private const int NormalPartStride = 0x1F8;
+    private const int OffsetRemovableParts = 0x1FC8;
+    private const int RemovablePartStride = 0x78;
+    private const int RemovableScanBytes = 0x120 * 32 + 0x40;
+    private const int PartMaxHealthOffset = 12;   // sMonsterPartData.MaxHealth (+0x0C)
+    private const int PartHealthOffset = 16;      // sMonsterPartData.Health (+0x10)
+    private const int PartCounterOffset = 24;     // sMonsterPartData.Counter (+0x18)
+    private const int RemovableIndexOffset = 108; // sMonsterRemovablePart.unk3.Index (+0x6C)
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr OpenProcess(int dwDesiredAccess, bool bInheritHandle, int dwProcessId);
@@ -88,8 +140,9 @@ public sealed class MhwGameReader : IDisposable
     public bool IsAttached => _handle != IntPtr.Zero && _map != null;
 
     /// <summary>轮询一次。游戏没开/没进地图/切到据点都会返回空列表并带上状态说明。</summary>
-    public HudPollResult Poll()
+    public HudPollResult Poll(HudReadOptions? options = null)
     {
+        options ??= new HudReadOptions();
         Process? proc = FindGameProcess();
         if (proc == null)
         {
@@ -167,9 +220,13 @@ public sealed class MhwGameReader : IDisposable
         var monsters = new List<LiveMonsterSnapshot>(3);
         foreach (long addr in slots)
         {
-            var snap = ReadMonster(addr, selected, pinned);
+            var snap = ReadMonster(addr, selected, pinned, options);
             if (snap != null) monsters.Add(snap);
         }
+
+        var party = options.ReadTeamDamage
+            ? ReadParty(map)
+            : Array.Empty<LivePartyMemberSnapshot>();
 
         return new HudPollResult
         {
@@ -180,7 +237,53 @@ public sealed class MhwGameReader : IDisposable
             MapMatched = matched,
             Message = "已连接游戏",
             Monsters = monsters,
+            Party = party,
         };
+    }
+
+    /// <summary>读取队伍成员姓名与伤害：偏移与 HunterPie Player.cs GetParty 一致，全程只读。</summary>
+    private IReadOnlyList<LivePartyMemberSnapshot> ReadParty(GameMemoryMap map)
+    {
+        if (!map.HasAddress("PARTY_OFFSET") || !map.HasAddress("DAMAGE_OFFSET")) return Array.Empty<LivePartyMemberSnapshot>();
+        try
+        {
+            long partyContainer = ReadMultiLevelPtr(
+                _base + map.GetAddress("PARTY_OFFSET"), map.GetOffsets("PartyOffsets")) - 0x22B7;
+            if (partyContainer < 0x10000) return Array.Empty<LivePartyMemberSnapshot>();
+
+            long damageBase = ReadMultiLevelPtr(
+                _base + map.GetAddress("DAMAGE_OFFSET"), map.GetOffsets("DamageOffsets"));
+
+            var raw = new List<(int Slot, string Name, int Damage)>(4);
+            int total = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                string name = SafeReadString(partyContainer + i * 0x1C0, 32).Trim('\0', ' ', '\t');
+                int damage = damageBase != 0 ? SafeReadInt(damageBase + 0x2A0 * i) : 0;
+                if (damage < 0) damage = 0;
+                if (name.Length == 0 && damage == 0) continue;
+                if (name.Length == 0) name = $"玩家 {i + 1}";
+                raw.Add((i, name, damage));
+                total += damage;
+            }
+            if (raw.Count == 0) return Array.Empty<LivePartyMemberSnapshot>();
+
+            return raw
+                .OrderByDescending(x => x.Damage)
+                .ThenBy(x => x.Slot)
+                .Select(x => new LivePartyMemberSnapshot
+                {
+                    Name = x.Name,
+                    Damage = x.Damage,
+                    Percent = total > 0 ? x.Damage * 100.0 / total : 0,
+                    IsLeader = x.Slot == 0,
+                })
+                .ToList();
+        }
+        catch
+        {
+            return Array.Empty<LivePartyMemberSnapshot>();
+        }
     }
 
     public void Dispose()
@@ -269,7 +372,7 @@ public sealed class MhwGameReader : IDisposable
         return true;
     }
 
-    private LiveMonsterSnapshot? ReadMonster(long addr, long selected, long pinned)
+    private LiveMonsterSnapshot? ReadMonster(long addr, long selected, long pinned, HudReadOptions options)
     {
         if (addr < 0x10000) return null;
 
@@ -302,7 +405,10 @@ public sealed class MhwGameReader : IDisposable
             if (action.Contains("Capture", StringComparison.OrdinalIgnoreCase)) return null;
         }
 
-        bool isTarget = selected != 0 ? selected == addr : (pinned != 0 && pinned == addr);
+        bool isTarget = (selected != 0 && selected == addr) || (pinned != 0 && pinned == addr);
+        IReadOnlyList<LiveMonsterPartSnapshot> parts = Array.Empty<LiveMonsterPartSnapshot>();
+        if (isTarget && (options.ReadParts || options.ReadMechanics || options.ReadBuildup))
+            parts = ReadParts(addr, info, options);
 
         return new LiveMonsterSnapshot
         {
@@ -311,8 +417,101 @@ public sealed class MhwGameReader : IDisposable
             Hp = hp,
             MaxHp = maxHp,
             IsTarget = isTarget,
+            Parts = parts,
             ActionRef = action,
         };
+    }
+
+    /// <summary>读取一只怪物的部位耐久与破坏计数；结构偏移与 HunterPie 一致。关闭的分类直接跳过读取。</summary>
+    private IReadOnlyList<LiveMonsterPartSnapshot> ReadParts(long monsterAddr, MonsterHudInfo info, HudReadOptions options)
+    {
+        if (info.Parts.Count == 0) return Array.Empty<LiveMonsterPartSnapshot>();
+        long partsPtr = SafeReadPtr(monsterAddr + OffsetMonsterParts);
+        if (partsPtr == 0) return Array.Empty<LiveMonsterPartSnapshot>();
+
+        var list = new List<LiveMonsterPartSnapshot>(info.Parts.Count);
+        byte[]? removableBlock = null;
+        bool removableLoaded = false;
+        int normalIndex = 0;
+
+        for (int ordinal = 0; ordinal < info.Parts.Count; ordinal++)
+        {
+            var def = info.Parts[ordinal];
+            bool enabled = def.Kind switch
+            {
+                MonsterPartKind.Mechanic => options.ReadMechanics,
+                MonsterPartKind.Buildup => options.ReadBuildup,
+                _ => options.ReadParts,
+            };
+            if (!def.IsRemovable) normalIndex++;
+            if (!enabled) continue;
+
+            float maxHp = 0, hp = 0;
+            int counter = 0;
+            bool got = false;
+
+            if (def.IsRemovable)
+            {
+                if (!removableLoaded)
+                {
+                    removableLoaded = true;
+                    removableBlock = ReadBytes(partsPtr + OffsetRemovableParts, RemovableScanBytes);
+                }
+                if (removableBlock != null)
+                {
+                    int pos = 0;
+                    int safety = 0;
+                    while (pos >= 0 && pos + RemovablePartStride <= removableBlock.Length && safety++ < 512)
+                    {
+                        // 可拆部位块之间偶尔会多一个 8 字节的小字段（HunterPie 同款跳过规则）
+                        if (BitConverter.ToInt64(removableBlock, pos) <= 0xA0) pos += 8;
+                        if (pos + RemovablePartStride > removableBlock.Length) break;
+
+                        int idx = BitConverter.ToInt32(removableBlock, pos + RemovableIndexOffset);
+                        float m = BitConverter.ToSingle(removableBlock, pos + PartMaxHealthOffset);
+                        if (def.Skip || (idx == def.Index && m > 0))
+                        {
+                            maxHp = m;
+                            hp = BitConverter.ToSingle(removableBlock, pos + PartHealthOffset);
+                            counter = BitConverter.ToInt32(removableBlock, pos + PartCounterOffset);
+                            if (info.GameId == 87 && def.Index == 3)
+                                counter = SafeReadInt(monsterAddr + 0x20920); // 冥赤龙头部爆炸计数特例
+                            got = true;
+                            break;
+                        }
+                        pos += RemovablePartStride;
+                    }
+                }
+            }
+            else
+            {
+                // normalIndex 已在进入循环时统一递增，这里取当前普通部位对应的地址
+                long addr = partsPtr + OffsetNormalParts + (normalIndex - 1) * NormalPartStride;
+                var b = ReadBytes(addr, 64);
+                if (b != null)
+                {
+                    maxHp = BitConverter.ToSingle(b, PartMaxHealthOffset);
+                    hp = BitConverter.ToSingle(b, PartHealthOffset);
+                    counter = BitConverter.ToInt32(b, PartCounterOffset);
+                    if (info.GameId == 87 && def.Index == 3)
+                        counter = SafeReadInt(monsterAddr + 0x20920);
+                    got = true;
+                }
+            }
+
+            if (!got || !(maxHp > 0) || maxHp > 1_000_000) continue;
+            if (float.IsNaN(hp) || float.IsInfinity(hp)) continue;
+            hp = Math.Clamp(hp, 0, maxHp);
+            list.Add(new LiveMonsterPartSnapshot
+            {
+                Def = def,
+                Ordinal = ordinal,
+                Hp = hp,
+                MaxHp = maxHp,
+                BrokenCount = Math.Max(0, counter),
+            });
+        }
+        return list;
     }
 
     private string SafeReadActionRef(long addr)

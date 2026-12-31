@@ -46,12 +46,131 @@ public sealed class WeaknessChip
     }
 }
 
-/// <summary>任务目标下拉里的一只怪物。</summary>
-public sealed class MonsterOption
+/// <summary>锁定怪物卡片里的一行部位耐久 / 破坏计数。</summary>
+public sealed class LivePartRow : INotifyPropertyChanged
 {
-    public MonsterHudInfo Info { get; init; } = null!;
-    public string Name => Info.Name;
-    public override string ToString() => Name;
+    private static readonly Brush BarFill = Frozen("#5BB9A0");
+    private static readonly Brush MechanicBrush = Frozen("#E8A33D");
+    private static readonly Brush BuildupBrush = Frozen("#A78BFA");
+    private static readonly Brush BreakNormal = Frozen("#B8C7DC");
+    private static readonly Brush BreakDone = Frozen("#F2C94C");
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public int Ordinal { get; }
+    public MonsterPartInfo Def { get; }
+    public string Name => Def.Name;
+
+    private float _hp;
+    private float _maxHp;
+    private int _broken;
+
+    public LivePartRow(LiveMonsterPartSnapshot s)
+    {
+        Ordinal = s.Ordinal;
+        Def = s.Def;
+        Apply(s);
+    }
+
+    public double HpPercent => _maxHp > 0 ? Math.Clamp(_hp / _maxHp * 100.0, 0, 100) : 0;
+    public string HpText => $"{_hp:0} / {_maxHp:0}";
+    public Brush BarBrush => Def.Kind switch
+    {
+        MonsterPartKind.Mechanic => MechanicBrush,
+        MonsterPartKind.Buildup => BuildupBrush,
+        _ => BarFill,
+    };
+    public Brush BreakBrush => Def.Kind switch
+    {
+        MonsterPartKind.Mechanic => MechanicBrush,
+        MonsterPartKind.Buildup => BuildupBrush,
+        _ when Def.CanBreak && _broken >= Def.MaxBreakCount => BreakDone,
+        _ => BreakNormal,
+    };
+    public string BreakText => Def.Kind switch
+    {
+        MonsterPartKind.Mechanic => "机制状态",
+        MonsterPartKind.Buildup => "特殊积蓄",
+        _ => Def.CanBreak ? $"破坏 {_broken}/{Def.MaxBreakCount}" : "不可破坏",
+    };
+
+    public void Apply(LiveMonsterPartSnapshot s)
+    {
+        bool hpChanged = Math.Abs(_hp - s.Hp) >= 0.5f || Math.Abs(_maxHp - s.MaxHp) >= 0.5f;
+        bool brChanged = _broken != s.BrokenCount;
+        _hp = s.Hp;
+        _maxHp = s.MaxHp;
+        _broken = s.BrokenCount;
+        if (hpChanged)
+        {
+            Raise(nameof(HpPercent));
+            Raise(nameof(HpText));
+        }
+        if (brChanged)
+        {
+            Raise(nameof(BreakText));
+            Raise(nameof(BreakBrush));
+        }
+    }
+
+    private void Raise(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+    private static Brush Frozen(string hex)
+    {
+        var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        b.Freeze();
+        return b;
+    }
+}
+
+/// <summary>队伍伤害列表里的一行队员。</summary>
+public sealed class PartyMemberRow : INotifyPropertyChanged
+{
+    private static readonly Brush BarFill = Frozen("#E8A33D");
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public string Name { get; }
+    public bool IsLeader { get; }
+    public Brush BarBrush => BarFill;
+    private int _damage;
+    private double _percent;
+
+    public PartyMemberRow(LivePartyMemberSnapshot s)
+    {
+        Name = s.Name;
+        IsLeader = s.IsLeader;
+        Apply(s);
+    }
+
+    public int Damage => _damage;
+    public double Percent => _percent;
+    public double BarPercent => _percent;
+    public string NameText => Name;
+    public string DamageText => _damage.ToString("N0");
+    public string PercentText => $"{_percent:0.0}%";
+
+    public void Apply(LivePartyMemberSnapshot s)
+    {
+        bool changed = _damage != s.Damage || Math.Abs(_percent - s.Percent) >= 0.05;
+        _damage = s.Damage;
+        _percent = s.Percent;
+        if (changed)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Damage)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DamageText)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Percent)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PercentText)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(BarPercent)));
+        }
+    }
+
+    private static Brush Frozen(string hex)
+    {
+        var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+        b.Freeze();
+        return b;
+    }
 }
 
 /// <summary>地图内一只大怪的实时行（同一只怪的地址不变，只更新数值，避免整表重建闪烁）。</summary>
@@ -73,6 +192,23 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
     public bool CanCapture => Info.CanCapture;
     public bool HasCaptureLine => CanCapture;
     public double CapturePercent => Info.CapturePercent;
+    /// <summary>只对当前锁定怪物展开部位详情。</summary>
+    public ObservableCollection<LivePartRow> Parts { get; } = new();
+    public bool ShowParts => IsTarget && Parts.Count > 0;
+
+    private bool _compactParts;
+    private LiveMonsterSnapshot? _lastSnapshot;
+    /// <summary>精简模式：普通部位仅在剩余血量低于 50% 时显示，隐藏项不占用布局。</summary>
+    public bool CompactParts
+    {
+        get => _compactParts;
+        set
+        {
+            if (_compactParts == value) return;
+            _compactParts = value;
+            if (_lastSnapshot != null) ApplyParts(_lastSnapshot);
+        }
+    }
 
     private double _hpPercent;
     private float _hp;
@@ -131,6 +267,7 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
             if (_isTarget == value) return;
             _isTarget = value;
             Raise(nameof(IsTarget));
+            Raise(nameof(ShowParts));
         }
     }
 
@@ -166,11 +303,55 @@ public sealed class LiveMonsterRow : INotifyPropertyChanged
 
     public void Apply(LiveMonsterSnapshot s)
     {
+        _lastSnapshot = s;
         MaxHp = s.MaxHp;
         HpPercent = s.HpPercent;
         Hp = s.Hp;
         IsTarget = s.IsTarget;
         IsCapturableNow = s.IsCapturableNow;
+        ApplyParts(s);
+    }
+
+    private void ApplyParts(LiveMonsterSnapshot s)
+    {
+        if (!s.IsTarget)
+        {
+            if (Parts.Count > 0)
+            {
+                Parts.Clear();
+                Raise(nameof(ShowParts));
+            }
+            return;
+        }
+
+        var snaps = s.Parts
+            .Where(p => !_compactParts || p.Def.Kind != MonsterPartKind.Part || p.HpPercent < 50.0)
+            .OrderBy(p => (int)p.Def.Kind)
+            .ThenBy(p => p.Ordinal)
+            .ToList();
+        bool rebuild = Parts.Count != snaps.Count;
+        if (!rebuild)
+        {
+            for (int i = 0; i < snaps.Count; i++)
+            {
+                if (Parts[i].Ordinal != snaps[i].Ordinal || !ReferenceEquals(Parts[i].Def, snaps[i].Def))
+                {
+                    rebuild = true;
+                    break;
+                }
+            }
+        }
+
+        if (rebuild)
+        {
+            Parts.Clear();
+            foreach (var p in snaps) Parts.Add(new LivePartRow(p));
+            Raise(nameof(ShowParts));
+        }
+        else
+        {
+            for (int i = 0; i < snaps.Count; i++) Parts[i].Apply(snaps[i]);
+        }
     }
 
     private void Raise(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
@@ -200,7 +381,7 @@ internal static class HudWeakness
 
 /// <summary>
 /// 怪物 HUD 页：定时只读轮询游戏进程的内存，显示地图内大型怪物实时血量 / 可捕捉线 / 弱点属性，
-/// 并提供「接取任务 · 目标弱点」查询区（选一只怪看五属性弱点星级与可捕捉阈值）。
+/// 并提供 HUD 显示项设置与队伍伤害列表。
 /// </summary>
 public sealed class MonsterHudViewModel : INotifyPropertyChanged
 {
@@ -238,10 +419,17 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
 
     public void ToggleOverlay() => SetOverlayOpen(!_overlayOpen);
 
+    /// <summary>启动时按上次保存的开关状态恢复悬浮窗显示。</summary>
+    public void RestoreOverlayOpenState()
+    {
+        if (AppSettingsStore.HudOverlayOpen && !_overlayOpen) SetOverlayOpen(true);
+    }
+
     public void SetOverlayOpen(bool open)
     {
         if (_overlayOpen == open) return;
         _overlayOpen = open;
+        AppSettingsStore.HudOverlayOpen = open;
         if (!open) IsOverlayEditing = false;
         Raise(nameof(IsOverlayOpen));
         Raise(nameof(OverlayButtonText));
@@ -258,15 +446,102 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
     }
 
     public ObservableCollection<LiveMonsterRow> Monsters { get; } = new();
-    public ObservableCollection<MonsterOption> MonsterOptions { get; } = new();
+    public ObservableCollection<PartyMemberRow> PartyMembers { get; } = new();
 
-    public MonsterHudViewModel()
+    // ───────── HUD 显示项（持久化到 settings.json） ─────────
+    private bool _showPartInfo = AppSettingsStore.HudShowParts;
+    public bool ShowPartInfo
     {
-        foreach (var m in MonsterHudCatalog.All.OrderBy(x => x.GameId == 0 ? 1 : 0).ThenBy(x => x.Name, StringComparer.Ordinal))
-            MonsterOptions.Add(new MonsterOption { Info = m });
+        get => _showPartInfo;
+        set
+        {
+            if (_showPartInfo == value) return;
+            _showPartInfo = value;
+            AppSettingsStore.HudShowParts = value;
+            Raise(nameof(ShowPartInfo));
+            OnDisplayOptionsChanged();
+        }
+    }
 
-        // 默认选中「火龙」，没有就取第一只
-        SelectedMonster = MonsterOptions.FirstOrDefault(o => o.Name == "火龙") ?? MonsterOptions.FirstOrDefault();
+    private bool _compactPartInfo = AppSettingsStore.HudCompactParts;
+    /// <summary>部位精简模式：仅显示剩余血量低于 50% 的普通部位；高于等于 50% 的部位不占布局。</summary>
+    public bool CompactPartInfo
+    {
+        get => _compactPartInfo;
+        set
+        {
+            if (_compactPartInfo == value) return;
+            _compactPartInfo = value;
+            AppSettingsStore.HudCompactParts = value;
+            Raise(nameof(CompactPartInfo));
+            foreach (var row in Monsters) row.CompactParts = value;
+            OnDisplayOptionsChanged();
+        }
+    }
+
+    private bool _showMechanicState = AppSettingsStore.HudShowMechanics;
+    public bool ShowMechanicState
+    {
+        get => _showMechanicState;
+        set
+        {
+            if (_showMechanicState == value) return;
+            _showMechanicState = value;
+            AppSettingsStore.HudShowMechanics = value;
+            Raise(nameof(ShowMechanicState));
+            OnDisplayOptionsChanged();
+        }
+    }
+
+    private bool _showBuildupState = AppSettingsStore.HudShowBuildups;
+    public bool ShowBuildupState
+    {
+        get => _showBuildupState;
+        set
+        {
+            if (_showBuildupState == value) return;
+            _showBuildupState = value;
+            AppSettingsStore.HudShowBuildups = value;
+            Raise(nameof(ShowBuildupState));
+            OnDisplayOptionsChanged();
+        }
+    }
+
+    private bool _showTeamDamage = AppSettingsStore.HudShowTeamDamage;
+    public bool ShowTeamDamage
+    {
+        get => _showTeamDamage;
+        set
+        {
+            if (_showTeamDamage == value) return;
+            _showTeamDamage = value;
+            AppSettingsStore.HudShowTeamDamage = value;
+            Raise(nameof(ShowTeamDamage));
+            Raise(nameof(ShowPartySection));
+            Raise(nameof(ShowPartyEmptyHint));
+            OnDisplayOptionsChanged();
+        }
+    }
+
+    public bool ShowPartySection => ShowTeamDamage && PartyMembers.Count > 0;
+    public bool ShowPartyEmptyHint => ShowTeamDamage && PartyMembers.Count == 0;
+    /// <summary>有怪物但还没锁定目标时，提示用户部位/机制/积蓄只对锁定怪物展开。</summary>
+    public bool ShowNoTargetHint => HasMonsters && !Monsters.Any(m => m.IsTarget)
+        && (ShowPartInfo || ShowMechanicState || ShowBuildupState);
+
+    private string _partyTotalText = "";
+    public string PartyTotalText { get => _partyTotalText; private set { if (_partyTotalText == value) return; _partyTotalText = value; Raise(); } }
+
+    private void OnDisplayOptionsChanged()
+    {
+        if (!ShowTeamDamage) ClearParty();
+        Raise(nameof(ShowNoTargetHint));
+        if (_demoMode) return;
+        if (_pageActive || _overlayOpen)
+        {
+            _firstPoll = true;
+            OnTick(this, EventArgs.Empty);
+        }
     }
 
     // ───────── 状态条 ─────────
@@ -287,53 +562,6 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
     public bool HasMonsters => Monsters.Count > 0;
     public bool ShowEmptyState => Monsters.Count == 0;
     public bool ShowCaptureLegend => HasMonsters;
-
-    // ───────── 接取任务 · 目标弱点 ─────────
-    private MonsterOption? _selectedMonster;
-    public MonsterOption? SelectedMonster
-    {
-        get => _selectedMonster;
-        set
-        {
-            if (ReferenceEquals(_selectedMonster, value)) return;
-            _selectedMonster = value;
-            Raise();
-            RefreshTarget();
-        }
-    }
-
-    private string _targetName = "—";
-    public string TargetName { get => _targetName; private set { if (_targetName == value) return; _targetName = value; Raise(); } }
-
-    private string _targetCaptureText = "";
-    public string TargetCaptureText { get => _targetCaptureText; private set { if (_targetCaptureText == value) return; _targetCaptureText = value; Raise(); } }
-
-    private BitmapSource? _targetIcon;
-    public BitmapSource? TargetIcon { get => _targetIcon; private set { if (ReferenceEquals(_targetIcon, value)) return; _targetIcon = value; Raise(); Raise(nameof(TargetHasIcon)); } }
-    public bool TargetHasIcon => TargetIcon != null;
-
-    private IReadOnlyList<WeaknessChip> _targetWeaknesses = new List<WeaknessChip>();
-    public IReadOnlyList<WeaknessChip> TargetWeaknesses { get => _targetWeaknesses; private set { _targetWeaknesses = value; Raise(); } }
-
-    private void RefreshTarget()
-    {
-        var info = SelectedMonster?.Info;
-        if (info == null)
-        {
-            TargetName = "—";
-            TargetCaptureText = "";
-            TargetIcon = null;
-            TargetWeaknesses = new List<WeaknessChip>();
-            return;
-        }
-
-        TargetName = info.Name;
-        TargetIcon = IconProvider.GetMonsterIcon(info.Em);
-        TargetCaptureText = info.CanCapture
-            ? $"可捕捉：血量 ≤ {info.CapturePercent:0}% 时可捕获"
-            : "不可捕捉（古龙等），只能讨伐";
-        TargetWeaknesses = HudWeakness.Build(info);
-    }
 
     // ───────── 启停 ─────────
     // 只要「HUD 页在前台」或「悬浮窗开着」任一成立就轮询；两者都不成立才停表清空
@@ -369,6 +597,7 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         _timer?.Stop();
         if (_timer != null) _timer.Tick -= OnTick;
         ClearMonsters();
+        ClearParty();
         StatusBrush = DotOff;
         StatusText = "未检测到游戏";
         StatusDetail = "";
@@ -399,11 +628,34 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
             ("灭尽龙", 45, false),
         };
         long addr = 1;
+        bool hasTarget = specs.Any(s => s.IsTarget);
         foreach (var sp in specs)
         {
+            if (hasTarget && !sp.IsTarget) continue;
             var info = MonsterHudCatalog.ByName(sp.Name);
             if (info == null) continue;
             float max = 1000f;
+            var demoParts = new List<LiveMonsterPartSnapshot>();
+            if (sp.IsTarget)
+            {
+                int count = Math.Min(info.Parts.Count, 6);
+                for (int i = 0; i < count; i++)
+                {
+                    var def = info.Parts[i];
+                    float pmax = 800f + i * 150f;
+                    double pct = i == 0 ? 0.35 : i == 1 ? 0.72 : i == 2 ? 0.15 : i == 3 ? 0.55 : 1.0;
+                    int broken = 0;
+                    if (def.CanBreak) broken = i == 0 ? Math.Min(1, def.MaxBreakCount) : i == 2 ? def.MaxBreakCount : 0;
+                    demoParts.Add(new LiveMonsterPartSnapshot
+                    {
+                        Def = def,
+                        Ordinal = i,
+                        MaxHp = pmax,
+                        Hp = (float)(pmax * pct),
+                        BrokenCount = broken,
+                    });
+                }
+            }
             var snap = new LiveMonsterSnapshot
             {
                 Info = info,
@@ -411,23 +663,48 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
                 MaxHp = max,
                 Hp = (float)(max * sp.HpPercent / 100.0),
                 IsTarget = sp.IsTarget,
+                Parts = demoParts,
             };
-            Monsters.Add(new LiveMonsterRow(snap));
+            Monsters.Add(new LiveMonsterRow(snap) { CompactParts = CompactPartInfo });
         }
         StatusBrush = DotOn;
         StatusText = "已连接游戏（演示数据）";
         StatusDetail = "数据表 421810 精确匹配";
         EmptyText = "";
+        if (ShowTeamDamage)
+        {
+            ApplyParty(new[]
+            {
+                new LivePartyMemberSnapshot { Name = "幸运的叶子", Damage = 18420, Percent = 58.2, IsLeader = true },
+                new LivePartyMemberSnapshot { Name = "Aibo", Damage = 9210, Percent = 29.1 },
+                new LivePartyMemberSnapshot { Name = "猫车王", Damage = 4010, Percent = 12.7 },
+            });
+        }
+        else
+        {
+            ClearParty();
+        }
         Raise(nameof(HasMonsters));
         Raise(nameof(ShowEmptyState));
         Raise(nameof(ShowCaptureLegend));
+        Raise(nameof(ShowNoTargetHint));
     }
 
     private void OnTick(object? sender, EventArgs e)
     {
         if (!(_pageActive || _overlayOpen) || _demoMode) return;
         HudPollResult r;
-        try { r = _reader.Poll(); }
+        try
+        {
+            var options = new HudReadOptions
+            {
+                ReadParts = ShowPartInfo,
+                ReadMechanics = ShowMechanicState,
+                ReadBuildup = ShowBuildupState,
+                ReadTeamDamage = ShowTeamDamage,
+            };
+            r = _reader.Poll(options);
+        }
         catch (Exception ex)
         {
             StatusBrush = DotWarn;
@@ -463,7 +740,9 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         }
 
         // 同步怪物列表：按地址复用行对象，位置按游戏内槽位顺序
-        var snaps = r.Monsters;
+        // 有锁定目标时只展示锁定目标，避免其他怪物挤占悬浮窗空间
+        var targetSnaps = r.Monsters.Where(x => x.IsTarget).ToList();
+        IReadOnlyList<LiveMonsterSnapshot> snaps = targetSnaps.Count > 0 ? targetSnaps : r.Monsters;
         var existing = Monsters.ToDictionary(x => x.Address);
         var keep = new HashSet<long>();
 
@@ -483,7 +762,7 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
             }
             else
             {
-                var nr = new LiveMonsterRow(s);
+                var nr = new LiveMonsterRow(s) { CompactParts = CompactPartInfo };
                 if (i < Monsters.Count) Monsters.Insert(i, nr);
                 else Monsters.Add(nr);
             }
@@ -503,9 +782,64 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         _firstPoll = false;
 
         if (HasMonsters) EmptyText = "";
+        ApplyParty(r.Party);
         Raise(nameof(HasMonsters));
         Raise(nameof(ShowEmptyState));
         Raise(nameof(ShowCaptureLegend));
+        Raise(nameof(ShowNoTargetHint));
+    }
+
+    private void ApplyParty(IReadOnlyList<LivePartyMemberSnapshot> snaps)
+    {
+        if (snaps.Count == 0)
+        {
+            ClearParty();
+            return;
+        }
+
+        int total = snaps.Sum(x => x.Damage);
+        // 非任务场景（据点/探索）仍能读到队伍成员姓名，但任务伤害计数器还未建立，伤害全为 0；
+        // 此时不展示全 0 的成员行，等进入任务造成伤害后再显示。
+        if (total <= 0)
+        {
+            ClearParty();
+            return;
+        }
+        PartyTotalText = $"全队伤害 {total:N0}";
+
+        bool rebuild = PartyMembers.Count != snaps.Count;
+        if (!rebuild)
+        {
+            for (int i = 0; i < snaps.Count; i++)
+            {
+                if (PartyMembers[i].Name != snaps[i].Name || PartyMembers[i].IsLeader != snaps[i].IsLeader)
+                {
+                    rebuild = true;
+                    break;
+                }
+            }
+        }
+
+        if (rebuild)
+        {
+            PartyMembers.Clear();
+            foreach (var m in snaps) PartyMembers.Add(new PartyMemberRow(m));
+        }
+        else
+        {
+            for (int i = 0; i < snaps.Count; i++) PartyMembers[i].Apply(snaps[i]);
+        }
+
+        Raise(nameof(ShowPartySection));
+        Raise(nameof(ShowPartyEmptyHint));
+    }
+
+    private void ClearParty()
+    {
+        if (PartyMembers.Count > 0) PartyMembers.Clear();
+        PartyTotalText = "";
+        Raise(nameof(ShowPartySection));
+        Raise(nameof(ShowPartyEmptyHint));
     }
 
     private void ClearMonsters()
@@ -514,6 +848,7 @@ public sealed class MonsterHudViewModel : INotifyPropertyChanged
         Raise(nameof(HasMonsters));
         Raise(nameof(ShowEmptyState));
         Raise(nameof(ShowCaptureLegend));
+        Raise(nameof(ShowNoTargetHint));
     }
 
     private void Raise(string? name = null)

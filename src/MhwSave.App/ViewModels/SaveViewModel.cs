@@ -278,10 +278,17 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             Badge = "未实现"
         }
         );
+        // 百科页数据在第一次进入「百科」时再构建，避免启动时白拼 300+ 张卡片/筛选器
+    }
+    // ───────── 导航 ─────────
+    private bool _dbLoaded;
+    private void EnsureDbLoaded()
+    {
+        if (_dbLoaded) return;
+        _dbLoaded = true;
         RebuildDbFilters();
         RefreshDatabase();
     }
-    // ───────── 导航 ─────────
     private string _page = "save";
     public string Page
     {
@@ -297,6 +304,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             OnPropertyChanged(nameof(IsLoadoutPage));
             OnPropertyChanged(nameof(IsHudPage));
             OnPropertyChanged(nameof(IsPlaceholder));
+            if (value == "db") EnsureDbLoaded();
             Hud.SetActive(value == "hud");
             OnPropertyChanged(nameof(PageTitle));
             OnPropertyChanged(nameof(PageSubtitle));
@@ -873,6 +881,11 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     = new();
     /// <summary>当前筛选/排序后的套装卡（窗口尺寸变化时只重新分块，不重建卡片）。</summary>
     private List<ArmorSetCard> _armorSetCards = new();
+    /// <summary>卡片对象按 DTO 缓存：搜索/切筛选只重新挑子集与分块，不重新拼每张卡里的图标和词条。</summary>
+    private readonly Dictionary<ArmorSetDto, ArmorSetCard> _armorSetCardCache = new();
+    private readonly Dictionary<ArmorPieceDto, ArmorPieceCard> _armorPieceCardCache = new();
+    private readonly Dictionary<SkillDto, DbSkillCard> _dbSkillCardCache = new();
+    private readonly Dictionary<MonsterDto, DbMonsterCard> _dbMonsterCardCache = new();
     private int _armorCardPerRow = 3;
     private double _armorCardWidth = 308;
     /// <summary>窗口尺寸变化后按新的列数与卡宽重新排布套装卡（宽度差太小就不折腾）。</summary>
@@ -919,8 +932,6 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         get;
     }
     = new();
-    /// <summary>百科·珠子页的卡片版（与珠子库存页同一套 DecoRow，卡面一样）。</summary>
-    public BulkObservableCollection<DecoRow> DbDecoCards { get; } = new();
     public BulkObservableCollection<DbDecoRow> DbDecos
     {
         get;
@@ -1381,8 +1392,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderByDescending(s => s.Rarity).ThenBy(s => s.Name),
             }
             ;
-            DbArmors.ReplaceAll(rows);
-            _armorSetCards = ArmorSetCardBuilder.BuildCards(rows, db);
+            var list = rows.ToList();
+            DbArmors.ReplaceAll(list);
+            _armorSetCards = list.Select(s => GetArmorSetCard(s, db)).ToList();
             DbArmorSetCards.ReplaceAll(ArmorSetCardBuilder.Chunk(_armorSetCards, _armorCardPerRow, _armorCardWidth));
         }
         // ── 防具单件 ──
@@ -1398,8 +1410,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderByDescending(p => p.Rarity).ThenByDescending(p => p.Defense).ThenBy(p => p.Name),
             }
             ;
-            DbArmorPieces.ReplaceAll(rows);
-            _armorPieceCards = ArmorPieceCardBuilder.BuildCards(rows);
+            var list = rows.ToList();
+            DbArmorPieces.ReplaceAll(list);
+            _armorPieceCards = list.Select(GetArmorPieceCard).ToList();
             DbArmorPieceCards.ReplaceAll(ArmorPieceCardBuilder.Chunk(_armorPieceCards, _pieceCardPerRow, _pieceCardWidth));
         }
         // ── 武器 ──
@@ -1432,8 +1445,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderByDescending(c => c.Rarity).ThenBy(c => c.Name),
             }
             ;
-            DbCharms.ReplaceAll(rows);
-            DbCharmCards.ReplaceAll(BuildDbCharmCards(rows, db));
+            var list = rows.ToList();
+            DbCharms.ReplaceAll(list);
+            SetDbCharmCards(BuildDbCharmCards(list, db));
         }
         // ── 珠子 ──
         if (DbTabIndex == 4)
@@ -1449,8 +1463,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             }
             ;
             // 卡片版：和珠子库存页同一套卡面（图标 + 名字 + 右上孔位 + 词条 + 稀有/ID）
-            DbDecoCards.ReplaceAll(rows.Select(BuildDbDecoCard).ToList());
-            DbDecos.ReplaceAll(rows.Select(d => new DbDecoRow
+            var list = rows.ToList();
+            SetDbDecoCards(list.Select(BuildDbDecoCard).ToList());
+            DbDecos.ReplaceAll(list.Select(d => new DbDecoRow
             {
                 Name = d.NameCn,
                 SlotText = d.Slot == 0 ? "—" : $"【{d.Slot}】",
@@ -1482,7 +1497,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderByDescending(i => i.Rarity).ThenBy(i => i.Name, StringComparer.Ordinal),
             }
             ;
-            DbItems.ReplaceAll(rows);
+            var list = rows.ToList();
+            DbItems.ReplaceAll(list);
+            SetDbItemCards(list);
         }
         // ── 词条 ──
         if (DbTabIndex == 6)
@@ -1496,8 +1513,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderBy(s => s.Id),
             }
             ;
-            DbSkills.ReplaceAll(rows);
-            DbSkillCards.ReplaceAll(rows.Select(s => DbSkillCard.Build(s)).ToList());
+            var list = rows.ToList();
+            DbSkills.ReplaceAll(list);
+            SetDbSkillCards(list.Select(GetDbSkillCard).ToList());
         }
         // ── 怪物 ──
         if (DbTabIndex == 7)
@@ -1511,8 +1529,9 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 _ => rows.OrderBy(m => m.Size == "large" ? 0 : m.Size == "guiding" ? 1 : 2).ThenBy(m => m.Id),
             }
             ;
-            DbMonsters.ReplaceAll(rows);
-            DbMonsterCards.ReplaceAll(rows.Select(m => DbMonsterCard.Build(m)).ToList());
+            var list = rows.ToList();
+            DbMonsters.ReplaceAll(list);
+            SetDbMonsterCards(list.Select(GetDbMonsterCard).ToList());
         }
         // ── 地区 ──
         if (DbTabIndex == 8)
@@ -1562,6 +1581,46 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         DbSourceText = db.LoadError.Length > 0 ? "百科加载失败：" + db.LoadError : "";
         sw.Stop();
         LastRefreshInfo = $"Tab {DbTabIndex} · {count} 行 · {sw.Elapsed.TotalMilliseconds:F1} ms";
+    }
+
+    private ArmorSetCard GetArmorSetCard(ArmorSetDto s, MhwDatabase db)
+    {
+        if (!_armorSetCardCache.TryGetValue(s, out var card))
+        {
+            card = ArmorSetCardBuilder.BuildCard(s, db);
+            _armorSetCardCache[s] = card;
+        }
+        return card;
+    }
+
+    private ArmorPieceCard GetArmorPieceCard(ArmorPieceDto p)
+    {
+        if (!_armorPieceCardCache.TryGetValue(p, out var card))
+        {
+            card = ArmorPieceCardBuilder.Build(p);
+            _armorPieceCardCache[p] = card;
+        }
+        return card;
+    }
+
+    private DbSkillCard GetDbSkillCard(SkillDto s)
+    {
+        if (!_dbSkillCardCache.TryGetValue(s, out var card))
+        {
+            card = DbSkillCard.Build(s);
+            _dbSkillCardCache[s] = card;
+        }
+        return card;
+    }
+
+    private DbMonsterCard GetDbMonsterCard(MonsterDto m)
+    {
+        if (!_dbMonsterCardCache.TryGetValue(m, out var card))
+        {
+            card = DbMonsterCard.Build(m);
+            _dbMonsterCardCache[m] = card;
+        }
+        return card;
     }
     /// <summary>最近一次数据库刷新的耗时描述（启动参数 --diag 时写进诊断文件）。</summary>
     public string LastRefreshInfo

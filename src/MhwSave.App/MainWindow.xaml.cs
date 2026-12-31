@@ -28,6 +28,7 @@ public partial class MainWindow : Window
 
         // 怪物 HUD 悬浮窗：开关由页面按钮 / 启动参数触发，窗口本体的位置跟随与鼠标穿透在 HudOverlayWindow 里
         _vm.Hud.OverlayRequested += OnHudOverlayRequested;
+        Loaded += (_, _) => _vm.Hud.RestoreOverlayOpenState();
 
         // 窗口关闭时一并关掉悬浮窗并释放怪物 HUD 对游戏进程的只读句柄
         Closed += (_, _) =>
@@ -431,6 +432,8 @@ public partial class MainWindow : Window
         try { File.Delete(path); } catch { }
 
         await System.Threading.Tasks.Task.Delay(1500);
+        _vm.Navigate("db");
+        await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
 
         Emit($"containers={CountItemContainers(this)}");
         Emit($"refresh={_vm.LastRefreshInfo}");
@@ -440,9 +443,12 @@ public partial class MainWindow : Window
         {
             var sw = Stopwatch.StartNew();
             _vm.DbTabIndex = tab;
+            double setMs = sw.Elapsed.TotalMilliseconds;
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
             sw.Stop();
-            Emit($"tab{tab} 渲染往返 {sw.Elapsed.TotalMilliseconds,7:F1} ms · {_vm.LastRefreshInfo}");
+            var liveBox = FindAll<ListBox>(this).FirstOrDefault(lb => lb.IsVisible && lb.Items.Count > 20);
+            var boxInfo = liveBox is null ? "" : $" · lb {liveBox.Items.Count} 行/容器 {CountItemContainers(liveBox)}";
+            Emit($"tab{tab} 设置 {setMs,6:F1} ms / 渲染 {sw.Elapsed.TotalMilliseconds - setMs,6:F1} ms · {_vm.LastRefreshInfo}{boxInfo}");
         }
 
         // 再来一轮：容器都建过了，衡量「再次切同一个 Tab」还要付多少
@@ -452,6 +458,23 @@ public partial class MainWindow : Window
             _vm.DbTabIndex = tab;
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
             Emit($"revisit tab{tab} {sw.Elapsed.TotalMilliseconds,7:F1} ms");
+        }
+
+        // 搜索一次（输入关键字 + 清空）在已初始化页签上的耗时
+        for (int tab = 0; tab <= 8; tab++)
+        {
+            _vm.DbTabIndex = tab;
+            await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
+            var sw = Stopwatch.StartNew();
+            _vm.DbKeyword = "龙";
+            double setMs = sw.Elapsed.TotalMilliseconds;
+            await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
+            double hitMs = sw.Elapsed.TotalMilliseconds - setMs;
+            sw.Restart();
+            _vm.DbKeyword = "";
+            double clearSetMs = sw.Elapsed.TotalMilliseconds;
+            await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Render);
+            Emit($"search tab{tab} 输入 设置 {setMs,5:F1}+渲染 {hitMs,5:F1} ms / 清空 设置 {clearSetMs,5:F1}+渲染 {sw.Elapsed.TotalMilliseconds - clearSetMs,5:F1} ms");
         }
 
         // 只重建筛选条（不动 Tab、不动集合）：看 ComboBox 重建占多少
@@ -510,7 +533,7 @@ public partial class MainWindow : Window
 
     private static int CountItemContainers(DependencyObject root)
     {
-        int n = root is ListViewItem ? 1 : 0;
+        int n = root is ListViewItem or ListBoxItem ? 1 : 0;
         int kids = VisualTreeHelper.GetChildrenCount(root);
         for (int i = 0; i < kids; i++)
             n += CountItemContainers(VisualTreeHelper.GetChild(root, i));
@@ -602,13 +625,9 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnDbDecoAreaSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        double avail = e.NewSize.Width - 20;   // 留出纵向滚动条和边距，不然第 5 张正好被挤到下一行
-        if (avail < 200) return;
-        const double gap = 9;
-        const double minCard = 176;
-        int perRow = Math.Clamp((int)Math.Floor((avail + gap) / (minCard + gap)), 2, 9);
-        double cardW = Math.Floor((avail + gap) / perRow) - gap;
-        _vm.DbDecoCardWidth = Math.Clamp(cardW, minCard, 250);
+        double avail = e.NewSize.Width - 20;   // 留出纵向滚动条和边距，不然最后一张正好被挤到下一行
+        if (avail < 220) return;
+        _vm.ResizeDbCards(4, avail);
     }
 
     /// <summary>百科·珠子卡片 → 打开这颗珠子的二级菜单（和珠子库存页点卡同一个面板）。</summary>
