@@ -290,6 +290,8 @@ public sealed class SkillPill
 public sealed class LoadoutCard
 {
     public string RankText { get; init; } = "";
+    /// <summary>结果区卡片显示「保存方案」；已存方案库里的预览卡不需要再保存一次。</summary>
+    public bool ShowSaveButton { get; init; } = true;
     public string BadgeText { get; init; } = "";
     public bool FullyMet { get; init; }
     /// <summary>最优先目标是否达成（未全达成时用来区分「差在哪一层」）。</summary>
@@ -348,6 +350,13 @@ public sealed class LoadoutCard
     /// <summary>上限解锁（极意）说明，一行一项；空 = 这套方案没涉及极意目标。</summary>
     public string CapText { get; init; } = "";
     public bool HasCap => !string.IsNullOrEmpty(CapText);
+}
+
+/// <summary>已存方案库弹窗里的一条：外层存显示名/时间，内层复用结果区完整方案卡。</summary>
+public sealed class SavedBuildPreview
+{
+    public SavedBuild Build { get; init; } = new();
+    public LoadoutCard Card { get; init; } = new();
 }
 
 /// <summary>
@@ -2041,6 +2050,9 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
     /// <summary>保存下来的装备方案，可存多套。</summary>
     public ObservableCollection<SavedBuild> Builds { get; } = new();
 
+    /// <summary>已存方案库弹窗里直接展示的完整方案卡（每条快照转成与结果区相同的卡片模型）。</summary>
+    public ObservableCollection<SavedBuildPreview> BuildPreviews { get; } = new();
+
     private LoadoutPreset? _selectedPreset;
     /// <summary>选中即应用（现代配置下拉的做法：换一个就直接生效，不用再点「载入」）。</summary>
     public LoadoutPreset? SelectedPreset
@@ -2244,11 +2256,25 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
 
     public void OpenBuildsLibrary()
     {
+        RebuildBuildPreviews();
         OnPropertyChanged(nameof(SavedBuildsLabel));
         IsBuildsDialogOpen = true;
     }
 
     public void CloseBuildsLibrary() => IsBuildsDialogOpen = false;
+
+    private void RebuildBuildPreviews()
+    {
+        BuildPreviews.Clear();
+        for (int i = 0; i < Builds.Count; i++)
+        {
+            BuildPreviews.Add(new SavedBuildPreview
+            {
+                Build = Builds[i],
+                Card = ToCard(Builds[i], i + 1, forLibrary: true),
+            });
+        }
+    }
 
     /// <summary>在已存方案库里点「查看」：摆回右边结果区并收起弹窗。</summary>
     public void ViewSavedBuild(SavedBuild? b)
@@ -2613,6 +2639,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(BuildsHint));
         OnPropertyChanged(nameof(BuildsPlaceholder));
         OnPropertyChanged(nameof(SavedBuildsLabel));
+        if (IsBuildsDialogOpen) RebuildBuildPreviews();
         SummaryText = $"已删除方案「{b.Name}」";
     }
 
@@ -2803,12 +2830,13 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         return rows;
     }
 
-    private static LoadoutCard ToCard(SavedBuild b, int rank = 1)
+    private static LoadoutCard ToCard(SavedBuild b, int rank = 1, bool forLibrary = false)
     {
         var equipRows = BuildSavedEquipRows(b);
         return new LoadoutCard
         {
-            RankText = $"#{rank}",
+            RankText = forLibrary ? b.Name : $"#{rank}",
+            ShowSaveButton = !forLibrary,
             BadgeText = b.Badge,
             FullyMet = b.FullyMet,
             TopMet = b.FullyMet,
