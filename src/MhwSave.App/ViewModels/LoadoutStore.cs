@@ -113,6 +113,8 @@ public sealed class SavedBuild
     public string Name { get; set; } = "";
     public string SavedText { get; set; } = "";
     public string Badge { get; set; } = "";
+    /// <summary>备选方案标签（如「低槽位浪费」）；旧存档为空。</summary>
+    public string AltTag { get; set; } = "";
     public bool FullyMet { get; set; }
     public string Meta { get; set; } = "";
     public string Charm { get; set; } = "";

@@ -293,6 +293,9 @@ public sealed class LoadoutCard
     /// <summary>结果区卡片显示「保存方案」；已存方案库里的预览卡不需要再保存一次。</summary>
     public bool ShowSaveButton { get; init; } = true;
     public string BadgeText { get; init; } = "";
+    /// <summary>备选方案标签（如「低槽位浪费」）；普通方案为空。</summary>
+    public string AltTag { get; init; } = "";
+    public bool HasAltTag => !string.IsNullOrEmpty(AltTag);
     public bool FullyMet { get; init; }
     /// <summary>最优先目标是否达成（未全达成时用来区分「差在哪一层」）。</summary>
     public bool TopMet { get; init; }
@@ -1792,13 +1795,16 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
             if (hit >= 0)
             {
                 var d = hostDecos[hit];
+                int req = d.RequiredLevel > 0 ? d.RequiredLevel : lv;
+                string reqText = req == lv ? $"{lv} 级槽" : $"{lv} 级槽（珠子需 {req} 级孔）";
                 bars.Add(new EquipSlotBar
                 {
                     SlotLevel = lv,
                     IsEmpty = false,
                     Label = string.IsNullOrEmpty(d.DecoName) ? $"珠子【{lv}】" : d.DecoName,
                     GainText = d.GainText,
-                    ToolTipText = $"点击查看珠子详情：{d.DecoName}" + (string.IsNullOrEmpty(d.GainText) ? "" : $"（{d.GainText}）"),
+                    ToolTipText = $"点击查看珠子详情：{d.DecoName} · {reqText}" +
+                                  (string.IsNullOrEmpty(d.GainText) ? "" : $"（{d.GainText}）"),
                     IconImage = IconProvider.Get("decos", d.IconName),
                     Info = d.Info,
                 });
@@ -1979,6 +1985,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         {
             RankText = $"#{rank}",
             BadgeText = r.BadgeText,
+            AltTag = r.AltTag,
             FullyMet = r.FullyMet,
             TopMet = r.MustOk,
             MetaText = $"防御 {r.Defense}",
@@ -2552,6 +2559,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
             Name = name,
             SavedText = DateTime.Now.ToString("MM-dd HH:mm"),
             Badge = card.BadgeText,
+            AltTag = card.AltTag,
             FullyMet = card.FullyMet,
             Meta = card.MetaText,
             Charm = card.CharmText,
@@ -2838,6 +2846,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
             RankText = forLibrary ? b.Name : $"#{rank}",
             ShowSaveButton = !forLibrary,
             BadgeText = b.Badge,
+            AltTag = b.AltTag,
             FullyMet = b.FullyMet,
             TopMet = b.FullyMet,
             MetaText = b.Meta,

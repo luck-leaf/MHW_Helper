@@ -169,12 +169,14 @@ public sealed class DecoAssignment
     /// <summary>装在哪件装备上（防具名 / 武器名）。</summary>
     public string HostName { get; init; } = "";
     public int SlotLevel { get; init; }
+    /// <summary>这颗珠子自身要求的孔位等级（≤ SlotLevel；高孔插低珠时会产生槽位浪费）。</summary>
+    public int DecoSlotLevel { get; init; }
     public string DecoName { get; init; } = "";
     public string GainText { get; init; } = "";
     /// <summary>true = 库存里没有这颗（仅「不限库存」模式下可能出现）。</summary>
     public bool Missing { get; init; }
 
-    public string Line => $"【{SlotLevel}】{DecoName}";
+    public string Line => $"【槽{SlotLevel}】{DecoName}";
 }
 
 /// <summary>某个目标技能的最终达成情况。</summary>
@@ -254,6 +256,15 @@ public sealed class LoadoutResult
     /// 孔位有限，同样达成的方案里这个越小越好。
     /// </summary>
     public int DecoWaste { get; init; }
+
+    /// <summary>
+    /// 槽位浪费：高等级孔插了低等级珠时，孔位等级 − 珠子需求等级 的累计值。
+    /// 例如 3 级槽插一颗【1】珠记 2，2 级槽插【1】珠记 1。空孔另由 EmptySlots 统计。
+    /// </summary>
+    public int SlotWaste { get; init; }
+
+    /// <summary>主列表里作为「低槽位浪费」备选方案展示时的标签；普通方案为空。</summary>
+    public string AltTag { get; set; } = "";
 
     /// <summary>按处理顺序排列的达成等级（必须档 → 尽量档 → 加分档）。</summary>
     public IReadOnlyList<int> PriorityLevels { get; init; } = Array.Empty<int>();
@@ -388,6 +399,28 @@ public sealed class LoadoutResult
     /// </summary>
     public static int Compare(LoadoutResult a, LoadoutResult b)
     {
+        int c = CompareMust(a, b);
+        if (c != 0) return c;
+        return CompareRemaining(a, b);
+    }
+
+    /// <summary>
+    /// 「低槽位浪费」备选排序：必须档与溢出仍优先，其次直接比槽位浪费（小→大），
+    /// 浪费相同时再按普通排序。用于在结果里保留一套不浪费高级槽的方案，
+    /// 同时不挤掉按目标顺序严格排出的原方案。
+    /// </summary>
+    public static int CompareSlotFit(LoadoutResult a, LoadoutResult b)
+    {
+        int c = CompareMust(a, b);
+        if (c != 0) return c;
+        c = a.SlotWaste.CompareTo(b.SlotWaste);
+        if (c != 0) return c;
+        return CompareRemaining(a, b);
+    }
+
+    /// <summary>必须档与溢出前缀：做任何取舍前都不能牺牲的硬条件。</summary>
+    static int CompareMust(LoadoutResult a, LoadoutResult b)
+    {
         // ① 必须档：达不到的项数少的优先（正常为 0，因为求解器已过滤）
         int c = a.MustUnmet.CompareTo(b.MustUnmet);
         if (c != 0) return c;
@@ -403,23 +436,30 @@ public sealed class LoadoutResult
         // ④ 溢出就是白堆的等级：目标 Lv5 配到 Lv7、或未解锁上限时堆到 Lv4 被截回 Lv3，
         // 都等于占着部位和珠子没换到别的东西。放在尽量档之前，避免为了凑一项尽量目标
         // 去选明显浪费装备的组合（宁可把这项尽量降一级，也不穿废件）。
-        c = a.Overflow.CompareTo(b.Overflow);
-        if (c != 0) return c;
+        return a.Overflow.CompareTo(b.Overflow);
+    }
 
+    /// <summary>必须档之后按普通排序口径比较剩余项。</summary>
+    static int CompareRemaining(LoadoutResult a, LoadoutResult b)
+    {
         // ⑤ 尽量档逐项：档内顺序就是「先凑谁」
-        c = CompareTier(a.WantLevels, a.WantTargets, b.WantLevels, b.WantTargets);
+        int c = CompareTier(a.WantLevels, a.WantTargets, b.WantLevels, b.WantTargets);
         if (c != 0) return c;
 
         // ⑥ 加分档：拿到的等级总和，多者优先
         c = b.BonusAchieved.CompareTo(a.BonusAchieved);
         if (c != 0) return c;
 
-        // ⑥ 珠子插得干净：白占孔位的等级（补过头 + 目标外词条）少的优先。
+        // ⑦ 珠子插得干净：白占孔位的等级（补过头 + 目标外词条）少的优先。
         // 排在防御之前 —— 「用两颗半浪费的珠凑出同样技能」不该比「一颗双命中珠」更优。
         c = a.DecoWaste.CompareTo(b.DecoWaste);
         if (c != 0) return c;
 
-        // ⑦ 珠子优先时，先把「技能靠珠子凑」这条落实：珠子贡献的等级多的方案优先，
+        // 同样达成下，高槽插低珠的等级差越少越好
+        c = a.SlotWaste.CompareTo(b.SlotWaste);
+        if (c != 0) return c;
+
+        // ⑧ 珠子优先时，先把「技能靠珠子凑」这条落实：珠子贡献的等级多的方案优先，
         // 珠子贡献一样多，再挑装备白带的词条少的（别为了一点孔位穿满昏厥耐性）。
         // 放在防御之前，否则永远是防御最高的那套赢，词条浪费多大都轮不到它说话。
         if (a.Mode == LoadoutMode.DecoFirst || b.Mode == LoadoutMode.DecoFirst)

@@ -71,6 +71,7 @@ static int RunLoadout(string[] a)
     bool verbose = false;
     var mode = LoadoutMode.GearFirst;
     string exclude = "";
+    string excludePieces = "";
     int budget = 5000;                  // 毫秒；0 = 不限（一路穷举求最优）
 
     for (int i = 0; i < a.Length; i++)
@@ -81,6 +82,7 @@ static int RunLoadout(string[] a)
             case "--weapon": weapon = a[++i]; break;
             case "--charm": charm = a[++i]; break;
             case "--exclude": exclude = a[++i]; break;
+            case "--exclude-piece": excludePieces = a[++i]; break;
             case "--any-deco": anyDeco = true; break;
             case "--budget": budget = int.Parse(a[++i]); break;
             case "--max": max = int.Parse(a[++i]); break;
@@ -155,6 +157,11 @@ static int RunLoadout(string[] a)
                                 .Select(x => x.Trim())
                                 .Where(x => x.Length > 0)
                                 .ToHashSet(StringComparer.Ordinal),
+        ExcludedPieces = excludePieces.Split(new[] { ',', '，', '、', ';', '；' },
+                                             StringSplitOptions.RemoveEmptyEntries)
+                                      .Select(x => x.Trim())
+                                      .Where(x => x.Length > 0)
+                                      .ToHashSet(StringComparer.Ordinal),
         WeaponName = weapon,
         CharmName = charm,
         UseOnlyOwnedDecorations = !anyDeco,
@@ -178,7 +185,7 @@ static int RunLoadout(string[] a)
     int rank = 1;
     foreach (var r in report.Results)
     {
-        Console.WriteLine($"[{rank++}] {r.Headline}");
+        Console.WriteLine($"[{rank++}] {(string.IsNullOrEmpty(r.AltTag) ? "" : $"[{r.AltTag}] ")}{r.Headline}  (槽位浪费 {r.SlotWaste})");
         Console.WriteLine($"     武器：{r.WeaponName}   护石：{r.CharmName}");
         foreach (var p in r.Pieces)
             Console.WriteLine($"     {p.PartCn}  {p.Name,-20} 槽 {p.SlotText,-8} {p.SkillText}");

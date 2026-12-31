@@ -1838,6 +1838,12 @@
                                                                                             </TextBlock.Style>
                                                                                         </TextBlock>
                                                                                     </Border>
+                                                                                    <Border CornerRadius="4" Padding="7,2" Margin="6,0,0,0"
+                                                                                            Background="#1C3A34"
+                                                                                            Visibility="{Binding HasAltTag, Converter={StaticResource B2V}}"
+                                                                                            VerticalAlignment="Center">
+                                                                                        <TextBlock Text="{Binding AltTag}" FontSize="13" Foreground="#7FD3C2"/>
+                                                                                    </Border>
                                                                                     <Button DockPanel.Dock="Right" Content="保存方案" Click="OnSaveBuildClick" Visibility="{Binding ShowSaveButton, Converter={StaticResource B2V}}"
                                                                                             Style="{StaticResource SoftButton}" Padding="10,3"
                                                                                             Margin="12,0,0,0" VerticalAlignment="Center"
@@ -1936,9 +1942,28 @@
                                                                                                                         <Grid Margin="8,0,8,0">
                                                                                                                             <Grid.ColumnDefinitions>
                                                                                                                                 <ColumnDefinition Width="Auto"/>
+                                                                                                                                <ColumnDefinition Width="Auto"/>
                                                                                                                                 <ColumnDefinition Width="*"/>
                                                                                                                             </Grid.ColumnDefinitions>
-                                                                                                                            <Image Width="18" Height="18" Margin="0,0,7,0"
+                                                                                                                            <!-- 实际占用的槽位等级：与珠子名里的【n】（珠子自身需求等级）区分开 -->
+                                                                                                                            <Border Grid.Column="0" CornerRadius="3" Padding="4,1" Margin="0,0,6,0"
+                                                                                                                                    Background="#20384C" BorderBrush="#355D7C" BorderThickness="1"
+                                                                                                                                    VerticalAlignment="Center">
+                                                                                                                                <Border.Style>
+                                                                                                                                    <Style TargetType="Border">
+                                                                                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                                                                                        <Style.Triggers>
+                                                                                                                                            <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                                                                                                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                                                                            </DataTrigger>
+                                                                                                                                        </Style.Triggers>
+                                                                                                                                    </Style>
+                                                                                                                                </Border.Style>
+                                                                                                                                <TextBlock Text="{Binding SlotLevel, StringFormat='槽{0}'}"
+                                                                                                                                           FontSize="12" FontWeight="SemiBold"
+                                                                                                                                           Foreground="#A9D2F2" VerticalAlignment="Center"/>
+                                                                                                                            </Border>
+                                                                                                                            <Image Grid.Column="1" Width="18" Height="18" Margin="0,0,7,0"
                                                                                                                                    VerticalAlignment="Center" HorizontalAlignment="Center"
                                                                                                                                    RenderOptions.BitmapScalingMode="HighQuality"
                                                                                                                                    Source="{Binding IconImage}">
@@ -1952,7 +1977,7 @@
                                                                                                                                     </Style>
                                                                                                                                 </Image.Style>
                                                                                                                             </Image>
-                                                                                                                            <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="14"
+                                                                                                                            <TextBlock Grid.Column="2" Text="{Binding Label}" FontSize="14"
                                                                                                                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
                                                                                                                                 <TextBlock.Style>
                                                                                                                                     <Style TargetType="TextBlock">

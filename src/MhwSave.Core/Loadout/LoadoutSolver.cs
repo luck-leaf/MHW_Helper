@@ -35,6 +35,10 @@ public static class LoadoutSolver
     static readonly IComparer<LoadoutResult> ResultCmp =
         Comparer<LoadoutResult>.Create(LoadoutResult.Compare);
 
+    /// <summary>按「低槽位浪费」排名比较，给备用结果池用。</summary>
+    static readonly IComparer<LoadoutResult> SlotFitCmp =
+        Comparer<LoadoutResult>.Create(LoadoutResult.CompareSlotFit);
+
     /// <summary>求解入口。</summary>
     /// <param name="shouldStop">可选：每 16k 个节点问一次，返回 true 立刻收工（界面「停止计算」）。</param>
     /// <param name="onProgress">可选：进度回调（节点数 / 已找到 / 已用时），用于加载动画。</param>
@@ -369,6 +373,8 @@ public static class LoadoutSolver
         log?.Kv("展开策略", "五部位防具组合枚举；自动护石最后补位，指定护石先扣等级");
 
         var ordered = new List<LoadoutResult>();
+        var fitOrdered = new List<LoadoutResult>();
+        var fitted = new List<LoadoutResult>();
         bool relaxed = false;
         bool floorRelaxed = false;
 
@@ -381,6 +387,7 @@ public static class LoadoutSolver
             ctx.TimedOut = false;
 
             var results = new List<LoadoutResult>();
+            var fitResults = new List<LoadoutResult>();
             for (int pass = 0; pass < passes; pass++)
             {
                 ctx.Converged = false;      // 每遍独立判定收敛（第一遍收敛不代表放开版也收敛）
@@ -396,7 +403,8 @@ public static class LoadoutSolver
                 // 护石不再逐个跑一遍完整搜索：它是最后一步的补位，五件和珠子定完才知道缺什么。
                 results.AddRange(Search(db, gctx, idx, weapon, weaponSlots, weaponName, weaponDef,
                                         charmPool, decos, opt, passBudget, requireCap, ctx,
-                                        floor, pass, shouldStop, onProgress, log));
+                                        out var passFit, floor, pass, shouldStop, onProgress, log));
+                fitResults.AddRange(passFit);
 
                 // 用户按了停止 / 撞上时间与节点上限：别再跑第二遍
                 if (ctx.Cancelled || ctx.TimedOut) break;
@@ -411,14 +419,26 @@ public static class LoadoutSolver
                 .Select(g => g.OrderBy(x => x, Comparer<LoadoutResult>.Create(LoadoutResult.Compare)).First())
                 .ToList();
             ordered.Sort(LoadoutResult.Compare);
+            fitOrdered = fitResults
+                .GroupBy(r => r.PieceLine + "|" + r.CharmName)
+                .Select(g => g.OrderBy(x => x, SlotFitCmp).First())
+                .OrderBy(x => x, SlotFitCmp)
+                .ToList();
 
             // 「必须达成」是硬约束：达不到的整套丢掉，不然用户会看到一堆必须档缺口的方案。
             // 一套都达不到时才放宽（否则界面全空、更没法用），并在提示里说清楚。
             relaxed = false;
+            fitted = fitOrdered.Where(r => r.MustOk).ToList();
             if (mustCount > 0)
             {
                 var qualified = ordered.Where(r => r.MustOk).ToList();
-                if (qualified.Count > 0) ordered = qualified;
+                if (qualified.Count > 0)
+                {
+                    ordered = qualified;
+                    // 备用池没攒到时，从合规池里补挑一套槽位最贴合的，保证备选不缺席
+                    if (fitted.Count == 0)
+                        fitted = qualified.OrderBy(x => x, SlotFitCmp).Take(40).ToList();
+                }
                 else relaxed = ordered.Count > 0;
             }
 
@@ -451,6 +471,32 @@ public static class LoadoutSolver
                 if (top.Count >= want) break;
                 if (top.Contains(r)) continue;
                 top.Add(r);
+            }
+        }
+
+        // 同档位取舍备选：严格按目标顺序排出的主方案照旧保留，
+        // 另外保证列表里有一套槽位最贴合（高槽不插低珠）的方案。
+        // 两套并存，用户能同时看到「先满足目标顺序」和「少浪费孔位」的做法。
+        if (!relaxed && want >= 3 && fitted.Count > 0)
+        {
+            var alt = fitted[0];
+            var existing = top.FirstOrDefault(t => t.SlotWaste <= alt.SlotWaste);
+            if (existing != null)
+            {
+                existing.AltTag = "低槽位浪费";
+                int at = top.IndexOf(existing);
+                if (at > 2)
+                {
+                    top.RemoveAt(at);
+                    top.Insert(2, existing);
+                }
+            }
+            else
+            {
+                top.RemoveAll(t => t.PieceLine == alt.PieceLine && t.CharmName == alt.CharmName);
+                if (top.Count >= want) top.RemoveAt(top.Count - 1);
+                alt.AltTag = "低槽位浪费";
+                top.Insert(Math.Min(2, top.Count), alt);
             }
         }
 
@@ -1171,7 +1217,7 @@ public static class LoadoutSolver
         MhwDatabase db, GoalCtx gctx, Dictionary<string, int> idx,
         WeaponDto? weapon, int[] weaponSlots, string weaponName, int weaponDef,
         List<CharmDto> charmPool, List<DecoOpt> decos, LoadoutOptions opt,
-        int budgetMs, bool requireCap, SearchCtx ctx,
+        int budgetMs, bool requireCap, SearchCtx ctx, out List<LoadoutResult> fitOut,
         int minRarity = 1,
         int pass = 0, Func<bool>? shouldStop = null, Action<LoadoutProgress>? onProgress = null,
         LoadoutSolveLog? log = null)
@@ -1181,6 +1227,8 @@ public static class LoadoutSolver
         var sw = Stopwatch.StartNew();
         var outList = new List<LoadoutResult>();
         var outLoose = new List<LoadoutResult>();   // 必须档没达成的组合，只在没有合格方案时才拿来展示
+        var fitList = new List<LoadoutResult>();    // 按槽位最贴合排的备选池，主列表外单独保留
+        fitOut = fitList;
 
         // 护石的两种口径：
         //   ① 指定了护石 —— 那就是前提，它的等级先从目标里扣掉，装备和珠子围着剩下那部分配；
@@ -1431,6 +1479,7 @@ public static class LoadoutSolver
         // 结果就是这个候选池里真正最好的那些。
         const int okLimit = 400;
         const int looseLimit = 200;
+        const int fitLimit = 120;
 
         var gate = new object();
         var decosBySlot = BucketBySlot(decos);
@@ -1454,6 +1503,22 @@ public static class LoadoutSolver
             return true;
         }
 
+        static bool PushBestFit(List<LoadoutResult> pool, int keep, LoadoutResult r)
+        {
+            if (pool.Count >= keep)
+            {
+                var worst = pool[^1];
+                if (r.SlotWaste > worst.SlotWaste) return false;
+                if (r.SlotWaste == worst.SlotWaste &&
+                    LoadoutResult.Compare(r, worst) >= 0) return false;
+            }
+            int at = pool.BinarySearch(r, SlotFitCmp);
+            if (at < 0) at = ~at;
+            pool.Insert(at, r);
+            if (pool.Count > keep) pool.RemoveAt(pool.Count - 1);
+            return true;
+        }
+
         // 一个头部件的整棵子树。头部件固定后，五种部位的组合就互不相干了，
         // 按头部件切成几十份并行跑 —— 这是取消时间预算以后唯一能把上亿叶子压进可等范围的办法。
         void RunBranch(int first)
@@ -1461,6 +1526,7 @@ public static class LoadoutSolver
             var picked = new Cand[Parts.Length];
             var setCounts = new int[Math.Max(1, bonusOrder.Count)];
             var myOk = new List<LoadoutResult>();
+            var myFit = new List<LoadoutResult>();
             var myLoose = new List<LoadoutResult>();
             long nodes = 0;
             // 本分支上一次「找到更好的方案」的节点位置。候选按贡献排过序，好的组合在前头，
@@ -1524,9 +1590,12 @@ public static class LoadoutSolver
 
                     var r = TryBuild(gctx, picked, charmPool, weaponName, weaponDef,
                                      weaponSlots, decos, decosBySlot, opt, setCounts, bonusOrder, ctx);
-                    if (r == null) return;                    if (r.MustOk)
+                    if (r == null) return;
+                    if (r.MustOk)
                     {
                         if (PushBest(myOk, okLimit, r)) lastNice = local;
+                        if (myFit.Count < fitLimit || r.SlotWaste <= myFit[^1].SlotWaste)
+                            PushBestFit(myFit, fitLimit, r);
                     }
                     // 缺口池只是兜底展示，粗筛一下：比池里最差的那套还差就别算了（Compare 不便宜）
                     else if (myOk.Count == 0 &&
@@ -1595,10 +1664,11 @@ public static class LoadoutSolver
             // 节点数按「每 16k 报一次 + 收尾补余数」累计，进度里的数字够用且不用原子操作每个节点
             Interlocked.Add(ref ctx.Nodes, (int)(nodes & 0x3FFF));
 
-            // 汇总到全局池：只在锁里做 400 级别的二分插入，不占搜索热路径
+            // 汇总到全局池：只在锁里做几百级别的二分插入，不占搜索热路径
             lock (gate)
             {
                 foreach (var r in myOk) PushBest(outList, okLimit, r);
+                foreach (var r in myFit) PushBestFit(fitList, fitLimit, r);
                 foreach (var r in myLoose) PushBest(outLoose, looseLimit, r);
             }
         }
@@ -1758,6 +1828,7 @@ public static class LoadoutSolver
                 Pack = pack,
                 Rem = rem,
                 Off = SumOffGoal(acc),
+                SlotGap = SlotGapOf(levels, acc),
             };
 
             int charmWasteCand = Math.Max(0, c.Skills.Sum(s => s.Level) - SkillSum(cp, n));
@@ -1909,12 +1980,16 @@ public static class LoadoutSolver
 
         // 即使没补满也返回（让用户看到差在哪）
         var decoList = new List<DecoAssignment>(plan.FinalAcc.Length);
+        int slotWaste = 0;
         foreach (var (si, d, gainText) in plan.FinalAcc)
         {
+            int gap = Math.Max(0, levels[si] - d.Slot);
+            slotWaste += gap;
             decoList.Add(new DecoAssignment
             {
                 HostName = hosts[si],
                 SlotLevel = levels[si],
+                DecoSlotLevel = d.Slot,
                 DecoName = d.Name,
                 GainText = gainText,
                 Missing = false,
@@ -2100,6 +2175,7 @@ public static class LoadoutSolver
             DecoLevelSum = decoLevelSum,
             GearWaste = gearWaste,
             DecoWaste = decoWaste,
+            SlotWaste = slotWaste,
             Overflow = overflow,
             // goals 已按档位 + 优先级排序，索引即处理顺序
             PriorityLevels = skills.Select(s => s.Level).ToArray(),
@@ -2164,10 +2240,10 @@ public static class LoadoutSolver
     static void LogResult(LoadoutSolveLog log, int rank, LoadoutResult r)
     {
         log.Line();
-        log.Line($"■ 方案 #{rank}  【{r.BadgeText}】 {r.Headline}");
+        log.Line($"■ 方案 #{rank}  【{r.BadgeText}】{(string.IsNullOrEmpty(r.AltTag) ? "" : $" [备选:{r.AltTag}]")} {r.Headline}");
         log.Kv("排序摘要",
                $"模式={r.Mode} 必须未达成={r.MustUnmet} 尽量未达成={r.WantUnmet} 全部达成={r.FullyMet} " +
-               $"防御={r.Defense} 装备浪费={r.GearWaste} 珠子浪费={r.DecoWaste} 溢出={r.Overflow} " +
+               $"防御={r.Defense} 装备浪费={r.GearWaste} 珠子浪费={r.DecoWaste} 槽位浪费={r.SlotWaste} 溢出={r.Overflow} " +
                $"空孔等级和={r.EmptySlotLevels} 极意截断={r.CapLocked} 珠子数={r.DecoCount} 来源={r.SourceLine}");
         log.Kv("武器", r.WeaponName);
         log.Kv("护石", $"{r.CharmName}（补目标 {r.CharmGain} 级）");
@@ -2178,7 +2254,7 @@ public static class LoadoutSolver
             $"{p.PartCn} {p.Name} | 套装={p.SetName}" +
             $"{(p.BonusName.Length > 0 ? $"({p.BonusName})" : "")} | 防御={p.Defense} | 槽=[{p.SlotText}] | 技能=[{p.SkillText}]"));
         log.Items("装饰品", r.Decorations.Select(d =>
-            $"【{d.SlotLevel}】{d.DecoName} → {d.HostName} 增益=[{d.GainText}]{(d.Missing ? "（库存缺失）" : "")}"));
+            $"【槽{d.SlotLevel}】{d.DecoName}（需{d.DecoSlotLevel}级孔） → {d.HostName} 增益=[{d.GainText}]{(d.Missing ? "（库存缺失）" : "")}"));
         log.Items("目标达成", r.Skills.Select(s =>
             $"{s.Name} Lv{s.Level}/{s.Target} 档={s.Tier} 达标={s.Met} 装备侧={s.GearLevel} 珠子侧={s.DecoLevel} 套装技能={s.IsSetBonus}"));
         if (r.CapNotes.Count > 0)
@@ -2369,6 +2445,19 @@ public static class LoadoutSolver
         public int[] Pack = Array.Empty<int>();
         public int[] Rem = Array.Empty<int>();
         public int Off;
+        public int SlotGap;
+    }
+
+    /// <summary>累计高等级孔插低等级珠产生的等级差（3 级槽插 1 级珠记 2）。</summary>
+    static int SlotGapOf(int[] levels, List<(int SlotIdx, DecoOpt Deco)> acc)
+    {
+        int gap = 0;
+        foreach (var (si, d) in acc)
+        {
+            if (si < 0 || si >= levels.Length) continue;
+            gap += Math.Max(0, levels[si] - d.Slot);
+        }
+        return gap;
     }
 
     static int SumOffGoal(List<(int, DecoOpt)> acc)
@@ -2388,12 +2477,13 @@ public static class LoadoutSolver
         public readonly int OverNonBonus;
         public readonly int BonusCover;
         public readonly int DecoWaste;
+        public readonly int SlotGap;
         public readonly int DecoCount;
         public readonly int CharmWaste;
 
         public PlanMetrics(int mustUnmetLv, long mustCoverW, long wantCoverW,
                            int rawOverNonBonus, int overNonBonus, int bonusCover,
-                           int decoWaste, int decoCount, int charmWaste)
+                           int decoWaste, int slotGap, int decoCount, int charmWaste)
         {
             MustUnmetLv = mustUnmetLv;
             MustCoverW = mustCoverW;
@@ -2402,6 +2492,7 @@ public static class LoadoutSolver
             OverNonBonus = overNonBonus;
             BonusCover = bonusCover;
             DecoWaste = decoWaste;
+            SlotGap = slotGap;
             DecoCount = decoCount;
             CharmWaste = charmWaste;
         }
@@ -2447,6 +2538,7 @@ public static class LoadoutSolver
         return new PlanMetrics(mustUnmet, mustCoverW, wantCoverW,
                                rawOverNonBonus, overNonBonus, bonusCover,
                                DecoWasteOf(fill.Acc, fill.Pack, need, n),
+                               fill.SlotGap,
                                fill.Acc.Count, charmWaste);
     }
 
@@ -2468,6 +2560,8 @@ public static class LoadoutSolver
         c = b.BonusCover.CompareTo(a.BonusCover);
         if (c != 0) return c;
         c = a.DecoWaste.CompareTo(b.DecoWaste);
+        if (c != 0) return c;
+        c = a.SlotGap.CompareTo(b.SlotGap);
         if (c != 0) return c;
         // 同样技能结果下珠子越少越好：护石能顶 5 级看破，就不该再让珠子去顶那 5 级
         c = a.DecoCount.CompareTo(b.DecoCount);
@@ -2511,8 +2605,8 @@ public static class LoadoutSolver
     /// 然后才比溢出、添头、目标外词条与珠子颗数。
     /// 同一档里按「总收益」比，而不是把排在前面的目标逐项压倒后面的目标。
     /// </summary>
-    static int CompareFill(int[] remA, int[] packA, int offA, int countA,
-                           int[] remB, int[] packB, int offB, int countB,
+    static int CompareFill(int[] remA, int[] packA, int offA, int countA, int gapA,
+                           int[] remB, int[] packB, int offB, int countB, int gapB,
                            int[] need, GoalCtx gctx, int[] weight, int n)
     {
         int mustRemA = 0, mustRemB = 0;
@@ -2554,6 +2648,9 @@ public static class LoadoutSolver
         c = offA.CompareTo(offB);
         if (c != 0) return c;
 
+        c = gapA.CompareTo(gapB);
+        if (c != 0) return c;
+
         c = countA.CompareTo(countB);
         if (c != 0) return c;
 
@@ -2577,17 +2674,19 @@ public static class LoadoutSolver
         return suffix;
     }
 
-    static void ConsiderFill(int[] rem, int[] pack, List<(int, DecoOpt)> acc,
+    static void ConsiderFill(int[] levels, int[] rem, int[] pack, List<(int, DecoOpt)> acc,
                              int[] need, GoalCtx gctx, int n, FillResult best)
     {
         int off = SumOffGoal(acc);
-        if (CompareFill(rem, pack, off, acc.Count,
-                        best.Rem, best.Pack, best.Off, best.Acc.Count,
+        int gap = SlotGapOf(levels, acc);
+        if (CompareFill(rem, pack, off, acc.Count, gap,
+                        best.Rem, best.Pack, best.Off, best.Acc.Count, best.SlotGap,
                         need, gctx, gctx.Weight, n) >= 0) return;
         best.Acc = new List<(int, DecoOpt)>(acc);
         best.Pack = (int[])pack.Clone();
         best.Rem = (int[])rem.Clone();
         best.Off = off;
+        best.SlotGap = gap;
     }
 
     /// <summary>DFS 候选排序：和贪心同一套评级，覆盖高 → 少带目标外词条 → 少溢出 → 槽位贴合。</summary>
@@ -2617,7 +2716,7 @@ public static class LoadoutSolver
         for (int g = 0; g < n; g++) if (rem[g] > 0) { allMet = false; break; }
         if (allMet || si >= levels.Length)
         {
-            ConsiderFill(rem, pack, acc, need, gctx, n, best);
+            ConsiderFill(levels, rem, pack, acc, need, gctx, n, best);
             return;
         }
 
