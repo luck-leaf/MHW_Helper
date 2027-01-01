@@ -1,10 +1,10 @@
 {
-  "source": "规则来自 setbonus.json 各套装技能 desc 里的「〈技能〉·极意 解放上限」；基础上限 = skills.json maxLevel − 2（极意统一抬 2 级）",
-  "generated": "2026-12-26",
+  "source": "规则来自 setbonus.json 各套装技能 desc 里的「〈技能〉·极意 解放上限」；desc 的 LvN 按穿 N 件匹配 ranks 档位，记录档位等级与件数；基础上限 = skills.json maxLevel − 2（极意统一抬 2 级）",
+  "generated": "2027-01-01",
   "unlockAll": [
     {
       "bonus": "黑龙的传说",
-      "level": 2,
+      "level": 1,
       "pieces": 2
     }
   ],
@@ -15,13 +15,13 @@
       "finalMax": 5,
       "unlocks": [
         {
-          "bonus": "冰牙龙的绝技",
-          "level": 3,
+          "bonus": "角龙的霸气",
+          "level": 1,
           "pieces": 3
         },
         {
-          "bonus": "角龙的霸气",
-          "level": 3,
+          "bonus": "冰牙龙的绝技",
+          "level": 2,
           "pieces": 3
         }
       ]
@@ -33,7 +33,7 @@
       "unlocks": [
         {
           "bonus": "雷狼龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         }
       ]
@@ -45,7 +45,7 @@
       "unlocks": [
         {
           "bonus": "恐暴龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         }
       ]
@@ -57,7 +57,7 @@
       "unlocks": [
         {
           "bonus": "银火龙的真髓",
-          "level": 2,
+          "level": 1,
           "pieces": 2
         }
       ]
@@ -69,17 +69,17 @@
       "unlocks": [
         {
           "bonus": "碎龙之斗志",
-          "level": 2,
-          "pieces": 4
+          "level": 1,
+          "pieces": 2
         },
         {
           "bonus": "碎龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         },
         {
           "bonus": "生还者",
-          "level": 4,
+          "level": 2,
           "pieces": 4
         }
       ]
@@ -91,7 +91,7 @@
       "unlocks": [
         {
           "bonus": "炎妃龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         }
       ]
@@ -103,12 +103,12 @@
       "unlocks": [
         {
           "bonus": "轰龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         },
         {
           "bonus": "绚辉龙的真髓",
-          "level": 4,
+          "level": 2,
           "pieces": 4
         }
       ]
@@ -120,7 +120,7 @@
       "unlocks": [
         {
           "bonus": "金狮子之斗志",
-          "level": 4,
+          "level": 2,
           "pieces": 4
         }
       ]
@@ -132,13 +132,13 @@
       "unlocks": [
         {
           "bonus": "熔山龙的真髓",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         },
         {
           "bonus": "碎龙之斗志",
-          "level": 4,
-          "pieces": 2
+          "level": 2,
+          "pieces": 4
         }
       ]
     },
@@ -149,7 +149,7 @@
       "unlocks": [
         {
           "bonus": "调查团的炼金术",
-          "level": 3,
+          "level": 1,
           "pieces": 3
         }
       ]
@@ -161,7 +161,7 @@
       "unlocks": [
         {
           "bonus": "金火龙的真髓",
-          "level": 2,
+          "level": 1,
           "pieces": 2
         }
       ]
@@ -172,14 +172,14 @@
       "finalMax": 5,
       "unlocks": [
         {
-          "bonus": "金狮子之斗志",
-          "level": 2,
-          "pieces": 2
+          "bonus": "斩龙的真髓",
+          "level": 1,
+          "pieces": 3
         },
         {
-          "bonus": "斩龙的真髓",
-          "level": 3,
-          "pieces": 3
+          "bonus": "金狮子之斗志",
+          "level": 1,
+          "pieces": 2
         }
       ]
     }
