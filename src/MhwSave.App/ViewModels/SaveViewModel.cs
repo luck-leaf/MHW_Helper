@@ -72,13 +72,12 @@ public sealed class DecoRow
     public string SlotText { get; init; } = "";
     public string SkillsText { get; init; } = "";
     public string QtyText { get; init; } = "";
-    /// <summary>珠子图标（iconmap.decos）。</summary>
-    public System.Windows.Media.Imaging.BitmapSource? Icon { get; init; }
+    /// <summary>珠子图标键（IconProvider.Key("decos", 名称)），由 AsyncIcon 后台解码。</summary>
+    public string IconKey { get; init; } = "";
     /// <summary>名字去掉「【N】」后缀：槽位已用孔位图标表达，不再重复。</summary>
     public string DisplayName { get; init; } = "";
-    /// <summary>镶嵌孔位图标（1–4 级，游戏解包图）；无槽为空。</summary>
-    public IReadOnlyList<System.Windows.Media.Imaging.BitmapSource> SlotIcons { get; init; }
-        = Array.Empty<System.Windows.Media.Imaging.BitmapSource>();
+    /// <summary>镶嵌孔位图标键（1–4 级）；无槽为空。</summary>
+    public IReadOnlyList<string> SlotIcons { get; init; } = Array.Empty<string>();
     public bool HasSlots => SlotIcons.Count > 0;
     public bool NoSlots => SlotIcons.Count == 0;
     /// <summary>词条（带配色六边形图标）。</summary>
@@ -167,7 +166,7 @@ public sealed class DecoSkillChip
 {
     public string Name { get; init; } = "";
     public string LvText { get; init; } = "";
-    public System.Windows.Media.Imaging.BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
 }
 /// <summary>数据库页的珠子行（与库存页区分：这里展示全部珠子）。</summary>
 public sealed class DbDecoRow
@@ -197,11 +196,46 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         get;
     }
     = new();
-    public ObservableCollection<DecoRow> DecoRows
+    /// <summary>过滤后的珠子（数据层；界面用的是按行分块的 <see cref="DecoCardRows"/>）。</summary>
+    public BulkObservableCollection<DecoRow> DecoRows
     {
         get;
     }
     = new();
+    /// <summary>珠子库存页的虚拟化行集合（每行若干张卡，外层 ListBox 只实例化可见行）。</summary>
+    public BulkObservableCollection<DbCardRow<DecoRow>> DecoCardRows
+    {
+        get;
+    }
+    = new();
+    private readonly List<DecoRow> _decoFilteredRows = new();
+    private int _decoInventoryPerRow = 5;
+    private double _decoCardWidth = 176;
+    public double DecoCardWidth
+    {
+        get => _decoCardWidth;
+        private set
+        {
+            if (Math.Abs(value - _decoCardWidth) < 0.5) return;
+            _decoCardWidth = value;
+            OnPropertyChanged(nameof(DecoCardWidth));
+            OnPropertyChanged(nameof(DecoCardHeight));
+        }
+    }
+    public double DecoCardHeight => Math.Round(DecoCardWidth * 112.0 / 176.0);
+    /// <summary>窗口宽度变化时按可用宽度决定每行几张、卡宽多少，并只重新分块（不重建卡片）。</summary>
+    public void ResizeDecoInventory(double availWidth)
+    {
+        if (availWidth < 220 || double.IsNaN(availWidth)) return;
+        const double gap = 9;
+        int perRow = Math.Clamp((int)Math.Floor((availWidth + gap) / (176 + gap)), 2, 12);
+        double width = Math.Clamp(Math.Floor((availWidth + gap) / perRow) - gap, 176, 250);
+        bool changed = perRow != _decoInventoryPerRow || Math.Abs(width - DecoCardWidth) >= 0.5;
+        _decoInventoryPerRow = perRow;
+        DecoCardWidth = width;
+        if (changed && _decoFilteredRows.Count > 0)
+            DecoCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_decoFilteredRows, _decoInventoryPerRow));
+    }
     public ObservableCollection<RegionRow> Regions
     {
         get;
@@ -438,7 +472,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     public bool HasDecoFilters => DecoFilters.Count > 0;
     private bool IsDecoFilterActive => (_decoSlotFilter?.IsActive ?? false) || (_decoSkillCountFilter?.IsActive ?? false) || (_decoSkillNameFilter?.IsActive ?? false);
     /// <summary>列表为空时展示空状态（区分「本来就没有」和「被筛掉了」）。</summary>
-    public bool ShowDecoEmptyState => _allDecoRows.Count > 0 && DecoRows.Count == 0;
+    public bool ShowDecoEmptyState => _allDecoRows.Count > 0 && _decoFilteredRows.Count == 0;
     public string DecoEmptyTitle => HasDecoFilter ? "没有找到匹配的珠子" : "这个角色没有珠子";
     public string DecoEmptyHint => HasDecoFilter ? "换一个槽位 / 词条数 / 词条条件，或点搜索框右侧的 ✕ 清空全部筛选" : "换一个角色槽看看，或确认存档是否读的是正确账号";
     /// <summary>清空搜索词 + 三个筛选，回到完整库存。</summary>
@@ -543,7 +577,6 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     }
     private void ApplyDecoFilter()
     {
-        DecoRows.Clear();
         string[] terms = _decoKeyword.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         IEnumerable<DecoRow> src = _allDecoRows;
         if (_decoSlotFilter?.Value is int slot) src = src.Where(r => r.Slot == slot);
@@ -551,12 +584,15 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         if (_decoSkillNameFilter?.Value is string skill) src = src.Where(r => r.SkillNames.Contains(skill));
         if (terms.Length > 0) src = src.Where(r => terms.All(t => MatchDeco(r, t)));
         int hits = 0, pieces = 0;
+        _decoFilteredRows.Clear();
         foreach (var r in src)
         {
-            DecoRows.Add(r);
+            _decoFilteredRows.Add(r);
             hits++;
             pieces += r.Quantity;
         }
+        DecoRows.ReplaceAll(_decoFilteredRows);
+        DecoCardRows.ReplaceAll(DbCardRowBuilder.Chunk(_decoFilteredRows, _decoInventoryPerRow));
         bool filtering = terms.Length > 0 || IsDecoFilterActive;
         if (_allDecoRows.Count == 0 || !filtering)
         {
@@ -724,6 +760,8 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             HasData = false;
             Slots.Clear();
             DecoRows.Clear();
+            DecoCardRows.Clear();
+            _decoFilteredRows.Clear();
             Regions.Clear();
             SelectedSlot = null;
             _saveStamp = default;
@@ -816,6 +854,8 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             HasData = false;
             Slots.Clear();
             DecoRows.Clear();
+            DecoCardRows.Clear();
+            _decoFilteredRows.Clear();
             Regions.Clear();
             SelectedSlot = null;
             _saveStamp = default;
@@ -826,6 +866,8 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     {
         _allDecoRows.Clear();
         DecoRows.Clear();
+        DecoCardRows.Clear();
+        _decoFilteredRows.Clear();
         _decoTotalPieces = 0;
         var slot = _selectedSlot == null || _save == null ? null : _save.Slots.FirstOrDefault(s => s.SlotNumber == _selectedSlot.Number);
         if (slot == null)
@@ -861,20 +903,20 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
                 QtyText = d.Quantity.ToString(),
                 Quantity = (int)d.Quantity,
                 Mapped = info != null,
-                Icon = info == null ? null : IconProvider.Get("decos", info.NameCn),
+                IconKey = info == null ? "" : IconProvider.Key("decos", info.NameCn),
                 DisplayName = info == null
                     ? (d.ItemId >= DecorationCatalog.IdRange.Min - 400 && d.ItemId <= DecorationCatalog.IdRange.Max ? $"未知装饰品 #{d.ItemId}" : $"非装饰品物品 #{d.ItemId}")
                     : System.Text.RegularExpressions.Regex.Replace(info.NameCn, @"【\d+】$", ""),
                 SlotIcons = info == null || info.Slot < 1
-                    ? Array.Empty<System.Windows.Media.Imaging.BitmapSource>()
-                    : new[] { IconProvider.SlotIcon(info.Slot) }.Where(b => b != null).Select(b => b!).ToArray(),
+                    ? Array.Empty<string>()
+                    : new[] { IconProvider.SlotKey(info.Slot) }.Where(k => k.Length > 0).ToArray(),
                 Skills = info == null
                     ? Array.Empty<DecoSkillChip>()
                     : info.Skills.Select(k => new DecoSkillChip
                     {
                         Name = k.Name,
                         LvText = $"Lv{k.Level}",
-                        Icon = IconProvider.SkillIcon(k.Name),
+                        IconKey = IconProvider.SkillKey(k.Name),
                     }).ToArray(),
             }
             );
@@ -1700,3 +1742,4 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         return best;
     }
 }
+

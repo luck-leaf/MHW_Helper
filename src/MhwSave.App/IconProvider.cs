@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
+using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
 namespace MhwSave.App;
@@ -25,7 +27,79 @@ public static class IconProvider
     private static readonly Lazy<Dictionary<string, string>> MonsterEmMap = new(LoadMonsterEm);
     private static readonly Dictionary<(string Kind, string Name), BitmapSource?> Cache = new();
     private static readonly Dictionary<string, BitmapSource?> MonsterCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, Lazy<Task<BitmapSource?>>> AsyncCache = new(StringComparer.Ordinal);
+    private static readonly ConcurrentDictionary<string, BitmapSource?> ReadyCache = new(StringComparer.Ordinal);
     private static readonly object Gate = new();
+
+    // ═════════ 列表/卡片用：可延迟、后台解码的图标键 ═════════
+    // 视图模型只存字符串键，控件先把空位布局出来，再由 AsyncIcon 在后台调用 IconProvider.Resolve
+    // 解码并通过 Freeze 的 BitmapImage 回填到 UI 线程；避免控件模板初始化时在 UI 线程同步解图。
+
+    public static string Key(string kind, string? name)
+        => string.IsNullOrEmpty(name) ? "" : kind + "|" + name;
+
+    public static string MonsterKey(string? em)
+        => string.IsNullOrEmpty(em) ? "" : "@monster|" + em;
+
+    public static string SlotKey(int level)
+        => level is >= 1 and <= 4 ? "@slot|" + level : "";
+
+    public static string SkillKey(string? skillName)
+        => string.IsNullOrEmpty(skillName) ? "" : "@skill|" + skillName;
+
+    public static string SetBonusKey() => "@bonus|";
+
+    public static string ElementKey(string? element)
+    {
+        if (string.IsNullOrEmpty(element)) return "";
+        string key = element.Trim().ToLowerInvariant();
+        return key == "none" ? "" : "@element|" + key;
+    }
+
+    public static string CraftKey() => "@craft|";
+
+    /// <summary>图标键是否已经解析过（包括解析为 null 的缺失图标），供 UI 线程直接复用已冻结位图。</summary>
+    public static bool TryGetLoaded(string? key, out BitmapSource? bitmap)
+    {
+        if (string.IsNullOrEmpty(key))
+        {
+            bitmap = null;
+            return true;
+        }
+        return ReadyCache.TryGetValue(key, out bitmap);
+    }
+
+    /// <summary>把图标键解析成冻结的位图；只在后台线程调用（AsyncIcon 负责调度）。</summary>
+    public static BitmapSource? Resolve(string? key)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+        if (ReadyCache.TryGetValue(key, out var cached)) return cached;
+        int bar = key.IndexOf('|');
+        if (bar <= 0) return null;
+        string kind = key[..bar];
+        string name = key[(bar + 1)..];
+        BitmapSource? bmp = kind switch
+        {
+            "@monster" => GetMonsterIcon(name),
+            "@slot" => int.TryParse(name, out int lv) ? SlotIcon(lv) : null,
+            "@skill" => SkillIcon(name),
+            "@bonus" => SetBonusIcon(),
+            "@element" => ElementIcon(name),
+            "@craft" => CraftMarkIcon(),
+            _ => Get(kind, name),
+        };
+        ReadyCache[key] = bmp;
+        return bmp;
+    }
+
+    /// <summary>同一个图标键只解码一次；调用方 await 后会回到自己的调度线程再使用位图。</summary>
+    public static Task<BitmapSource?> LoadAsync(string? key)
+    {
+        if (string.IsNullOrEmpty(key)) return Task.FromResult<BitmapSource?>(null);
+        if (ReadyCache.TryGetValue(key, out var ready)) return Task.FromResult(ready);
+        return AsyncCache.GetOrAdd(key, k =>
+            new Lazy<Task<BitmapSource?>>(() => Task.Run(() => Resolve(k)))).Value;
+    }
 
     /// <summary>怪物中文名 → em 编号（Data\monster_em.json，取自 mhdatalab 的 monster_index.json）。</summary>
     public static string? MonsterEmByName(string? name)

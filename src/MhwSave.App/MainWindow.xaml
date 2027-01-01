@@ -512,7 +512,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Width="18" Height="18" CornerRadius="3" Background="#353D49"
                                         BorderBrush="#48525F" BorderThickness="1" Margin="0,0,6,0">
-                                    <Image Source="{Binding PartIcon}" Width="13" Height="13" Stretch="Uniform"
+                                    <Image app:AsyncIcon.Key="{Binding PartIconKey}" Width="13" Height="13" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
                                 </Border>
                                 <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="10.5" Foreground="{StaticResource TextMain}"
@@ -526,7 +526,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Image Source="{Binding}" Width="16" Height="16" Margin="0,0,3,0" Stretch="Uniform"
+                                        <Image app:AsyncIcon.Key="{Binding}" Width="16" Height="16" Margin="0,0,3,0" Stretch="Uniform"
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -543,7 +543,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <Image Grid.Column="0" Source="{Binding Icon}" Width="13.5" Height="13.5" Margin="0,0,5,0"
+                                        <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="13.5" Height="13.5" Margin="0,0,5,0"
                                                Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="10" Foreground="#C3CAD4"
                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -599,7 +599,7 @@
                             <StackPanel Grid.Row="1" Margin="0,6,0,0"
                                         Visibility="{Binding HasBonus, Converter={StaticResource B2V}}">
                                 <StackPanel Orientation="Horizontal">
-                                    <Image Source="{Binding BonusIcon}" Width="13" Height="13" Margin="0,0,5,0"
+                                    <Image app:AsyncIcon.Key="{Binding BonusIconKey}" Width="13" Height="13" Margin="0,0,5,0"
                                            Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
                                            VerticalAlignment="Center"/>
                                     <TextBlock Text="{Binding BonusName}" FontSize="13" FontWeight="SemiBold"
@@ -650,7 +650,7 @@
                                 <Border Grid.Column="0" Width="26" Height="26" Background="#1C222B"
                                         BorderBrush="#3A4452" BorderThickness="1" CornerRadius="4"
                                         VerticalAlignment="Top">
-                                    <Image Source="{Binding PartIcon}" Width="18" Height="18" Stretch="Uniform"
+                                    <Image app:AsyncIcon.Key="{Binding PartIconKey}" Width="18" Height="18" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="7,0,6,0">
@@ -662,7 +662,7 @@
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Image Source="{Binding}" Height="15" Stretch="Uniform" Margin="0,0,3,0"
+                                                <Image app:AsyncIcon.Key="{Binding}" Height="15" Stretch="Uniform" Margin="0,0,3,0"
                                                        RenderOptions.BitmapScalingMode="HighQuality"/>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -699,7 +699,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <Image Grid.Column="0" Source="{Binding BonusIcon}" Width="11" Height="11"
+                                <Image Grid.Column="0" app:AsyncIcon.Key="{Binding BonusIconKey}" Width="11" Height="11"
                                        Margin="0,0,4,0" Stretch="Uniform" Opacity="0.7" VerticalAlignment="Center"
                                        RenderOptions.BitmapScalingMode="HighQuality"/>
                                 <TextBlock Grid.Column="1" Text="{Binding SetName}" FontSize="10" Foreground="#9FA8B4"
@@ -723,7 +723,7 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
-                                                <Image Source="{Binding Icon}" Width="12.5" Height="12.5" Margin="0,0,4,0"
+                                                <Image app:AsyncIcon.Key="{Binding IconKey}" Width="12.5" Height="12.5" Margin="0,0,4,0"
                                                        Stretch="Uniform" VerticalAlignment="Center"
                                                        RenderOptions.BitmapScalingMode="HighQuality"/>
                                                 <TextBlock Text="{Binding Name}" FontSize="10" Foreground="#C7CED8"
@@ -768,7 +768,7 @@
                                                             CornerRadius="6" Padding="2">
                                                         <Grid>
                                                             <Border Background="{Binding RarityTint}" Opacity="0.16" CornerRadius="4"/>
-                                                            <Image Source="{Binding IconImage}" Stretch="Uniform"
+                                                            <Image app:AsyncIcon.Key="{Binding IconKey}" Stretch="Uniform"
                                                                    RenderOptions.BitmapScalingMode="HighQuality"/>
                                                         </Grid>
                                                     </Border>
@@ -849,7 +849,7 @@
                                                                             <ColumnDefinition Width="Auto"/>
                                                                             <ColumnDefinition Width="*"/>
                                                                         </Grid.ColumnDefinitions>
-                                                                        <Image Grid.Column="0" Source="{Binding Icon}" Width="15" Height="15"
+                                                                        <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="15" Height="15"
                                                                                Margin="0,0,6,0" Stretch="Uniform" VerticalAlignment="Top"
                                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                                                         <StackPanel Grid.Column="1">
@@ -896,7 +896,7 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <Image Grid.Column="0" Source="{Binding Icon}" Width="22" Height="22"
+                                                        <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="22" Height="22"
                                                                Margin="0,0,6,0" Stretch="Uniform"
                                                                RenderOptions.BitmapScalingMode="HighQuality"
                                                                VerticalAlignment="Center"/>
@@ -911,7 +911,7 @@
                                                             </ItemsControl.ItemsPanel>
                                                             <ItemsControl.ItemTemplate>
                                                                 <DataTemplate>
-                                                                    <Image Source="{Binding}"
+                                                                    <Image app:AsyncIcon.Key="{Binding}"
                                                                            Width="{Binding DataContext.DbDecoSlotIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                                            Height="{Binding DataContext.DbDecoSlotIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                                            Margin="0,0,3,0"
@@ -936,7 +936,7 @@
                                                                         <ColumnDefinition Width="*"/>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                     </Grid.ColumnDefinitions>
-                                                                    <Image Grid.Column="0" Source="{Binding Icon}" Width="14" Height="14"
+                                                                    <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="14" Height="14"
                                                                            Margin="0,0,5,0" Stretch="Uniform"
                                                                            RenderOptions.BitmapScalingMode="HighQuality"
                                                                            VerticalAlignment="Center"/>
@@ -977,7 +977,7 @@
                                                         Width="{Binding DataContext.DbItemIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding DataContext.DbItemIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                         Background="#1B2129" BorderBrush="#2A323D"
                                                         BorderThickness="1" CornerRadius="6" Padding="3">
-                                                    <Image Source="{Binding Name, Converter={StaticResource Icon}, ConverterParameter=items}"
+                                                    <Image app:AsyncIcon.Key="{Binding Name, Converter={StaticResource Icon}, ConverterParameter=items}"
                                                            Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                 </Border>
 
@@ -1029,7 +1029,7 @@
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top"
                                                                 Width="{Binding DataContext.SkillBodyWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                                 Margin="{Binding DataContext.SkillHeadMargin, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                        <Image Source="{Binding Icon}"
+                                                        <Image app:AsyncIcon.Key="{Binding IconKey}"
                                                                Width="{Binding DataContext.DbSkillIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding DataContext.DbSkillIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                                Margin="0,0,6,0" Stretch="Uniform" VerticalAlignment="Center"
                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -1114,7 +1114,7 @@
                                                             Width="{Binding DataContext.DbMonsterIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding DataContext.DbMonsterIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             Background="#1B2129" BorderBrush="#2A323D"
                                                             BorderThickness="1" CornerRadius="6" Padding="2">
-                                                        <Image Source="{Binding Icon}" Stretch="Uniform"
+                                                        <Image app:AsyncIcon.Key="{Binding IconKey}" Stretch="Uniform"
                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                                     </Border>
 
@@ -1151,7 +1151,7 @@
                                                                     <Border Background="#1B2129" BorderBrush="#2A323D" BorderThickness="1"
                                                                             CornerRadius="4" Padding="5,1" Margin="0,0,4,3">
                                                                         <StackPanel Orientation="Horizontal">
-                                                                            <Image Source="{Binding Icon}" Width="13" Height="13" Margin="0,0,3,0"
+                                                                            <Image app:AsyncIcon.Key="{Binding IconKey}" Width="13" Height="13" Margin="0,0,3,0"
                                                                                    Stretch="Uniform" VerticalAlignment="Center"
                                                                                    RenderOptions.BitmapScalingMode="HighQuality"/>
                                                                             <TextBlock Text="{Binding Text}" FontSize="10" Foreground="{StaticResource Gold}"
@@ -1893,7 +1893,7 @@
                                                                                                                         BorderBrush="#2C3745" BorderThickness="1" CornerRadius="7">
                                                                                                                     <Image Width="26" Height="26" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                                                                            RenderOptions.BitmapScalingMode="HighQuality"
-                                                                                                                           Source="{Binding IconImage}"/>
+                                                                                                                           app:AsyncIcon.Key="{Binding IconKey}"/>
                                                                                                                 </Border>
                                                                                                                 <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"
                                                                                                                            Margin="10,0,4,0" VerticalAlignment="Center"
@@ -1966,7 +1966,7 @@
                                                                                                                             <Image Grid.Column="1" Width="18" Height="18" Margin="0,0,7,0"
                                                                                                                                    VerticalAlignment="Center" HorizontalAlignment="Center"
                                                                                                                                    RenderOptions.BitmapScalingMode="HighQuality"
-                                                                                                                                   Source="{Binding IconImage}">
+                                                                                                                                   app:AsyncIcon.Key="{Binding IconKey}">
                                                                                                                                 <Image.Style>
                                                                                                                                     <Style TargetType="Image">
                                                                                                                                         <Style.Triggers>
@@ -2665,115 +2665,129 @@
                                            TextAlignment="Center" LineHeight="18"/>
                             </StackPanel>
 
-                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <ItemsControl ItemsSource="{Binding DecoRows}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <WrapPanel Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Width="176" Height="112" Margin="0,0,9,9"
-                                                    Background="#14181E" BorderBrush="#252C37"
-                                                    BorderThickness="1" CornerRadius="8" Padding="10,9,10,8">
-                                                <Grid>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto"/>
-                                                        <RowDefinition Height="*"/>
-                                                        <RowDefinition Height="Auto"/>
-                                                    </Grid.RowDefinitions>
+                            <ListBox x:Name="DecoCardList" ItemsSource="{Binding DecoCardRows}" Background="Transparent" BorderThickness="0"
+                                     Padding="0" ItemContainerStyle="{StaticResource ArmorCardRowStyle}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                     VirtualizingPanel.ScrollUnit="Pixel" app:SmoothScroll.Enabled="True"
+                                     SizeChanged="OnDecoInventorySizeChanged">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ItemsControl ItemsSource="{Binding Cards}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border Width="{Binding DataContext.DecoCardWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                                Height="{Binding DataContext.DecoCardHeight, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                                Margin="0,0,9,9" Background="#14181E" BorderBrush="#252C37"
+                                                                BorderThickness="1" CornerRadius="8" Padding="10,9,10,8">
+                                                            <Grid>
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="Auto"/>
+                                                                    <RowDefinition Height="*"/>
+                                                                    <RowDefinition Height="Auto"/>
+                                                                </Grid.RowDefinitions>
 
-                                                    <!-- 第一行：珠子图标 + 名字（放大），孔位图贴在右上角 -->
-                                                    <Grid Grid.Row="0">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="Auto"/>
-                                                            <ColumnDefinition Width="*"/>
-                                                            <ColumnDefinition Width="Auto"/>
-                                                        </Grid.ColumnDefinitions>
-                                                        <Image Grid.Column="0" Source="{Binding Icon}" Width="22" Height="22"
-                                                               Margin="0,0,6,0" Stretch="Uniform"
-                                                               RenderOptions.BitmapScalingMode="HighQuality"
-                                                               VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontSize="15.5"
-                                                                   FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                                                                   VerticalAlignment="Center">
-                                                            <TextBlock.Style>
-                                                                <Style TargetType="TextBlock">
-                                                                    <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding Mapped}" Value="False">
-                                                                            <Setter Property="Foreground" Value="#5C636D"/>
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </TextBlock.Style>
-                                                        </TextBlock>
-                                                        <ItemsControl Grid.Column="2" ItemsSource="{Binding SlotIcons}"
-                                                                      VerticalAlignment="Top" Margin="6,1,0,0"
-                                                                      Visibility="{Binding HasSlots, Converter={StaticResource B2V}}">
-                                                            <ItemsControl.ItemsPanel>
-                                                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
-                                                            </ItemsControl.ItemsPanel>
-                                                            <ItemsControl.ItemTemplate>
-                                                                <DataTemplate>
-                                                                    <Image Source="{Binding}" Width="20" Height="20" Margin="0,0,3,0"
-                                                                           Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                                                </DataTemplate>
-                                                            </ItemsControl.ItemTemplate>
-                                                        </ItemsControl>
-                                                        <TextBlock Grid.Column="2" Text="—" FontSize="11" Foreground="#5C6470"
-                                                                   Margin="6,0,0,0" VerticalAlignment="Top"
-                                                                   Visibility="{Binding NoSlots, Converter={StaticResource B2V}}"/>
-                                                    </Grid>
-
-                                                    <!-- 词条：配色六边形 + 名 + 等级 -->
-                                                    <ItemsControl Grid.Row="1" ItemsSource="{Binding Skills}" Margin="0,6,0,0"
-                                                                  VerticalAlignment="Top"
-                                                                  Visibility="{Binding HasSkills, Converter={StaticResource B2V}}">
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <Grid Height="16">
+                                                                <!-- 第一行：珠子图标 + 名字，孔位图贴在右上角 -->
+                                                                <Grid Grid.Row="0">
                                                                     <Grid.ColumnDefinitions>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                         <ColumnDefinition Width="*"/>
                                                                         <ColumnDefinition Width="Auto"/>
                                                                     </Grid.ColumnDefinitions>
-                                                                    <Image Grid.Column="0" Source="{Binding Icon}" Width="14" Height="14"
-                                                                           Margin="0,0,5,0" Stretch="Uniform"
+                                                                    <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="22" Height="22"
+                                                                           Margin="0,0,6,0" Stretch="Uniform"
                                                                            RenderOptions.BitmapScalingMode="HighQuality"
                                                                            VerticalAlignment="Center"/>
-                                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11"
-                                                                               Foreground="#A9B2BE" VerticalAlignment="Center"
-                                                                               TextTrimming="CharacterEllipsis"/>
-                                                                    <TextBlock Grid.Column="2" Text="{Binding LvText}" FontSize="10"
-                                                                               Foreground="#77808D" Margin="5,0,0,0"
-                                                                               VerticalAlignment="Center"/>
+                                                                    <TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontSize="15.5"
+                                                                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                                               VerticalAlignment="Center">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding Mapped}" Value="False">
+                                                                                        <Setter Property="Foreground" Value="#5C636D"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                    <ItemsControl Grid.Column="2" ItemsSource="{Binding SlotIcons}"
+                                                                                  VerticalAlignment="Top" Margin="6,1,0,0"
+                                                                                  Visibility="{Binding HasSlots, Converter={StaticResource B2V}}">
+                                                                        <ItemsControl.ItemsPanel>
+                                                                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                                                        </ItemsControl.ItemsPanel>
+                                                                        <ItemsControl.ItemTemplate>
+                                                                            <DataTemplate>
+                                                                                <Image app:AsyncIcon.Key="{Binding}" Width="20" Height="20" Margin="0,0,3,0"
+                                                                                       Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                                            </DataTemplate>
+                                                                        </ItemsControl.ItemTemplate>
+                                                                    </ItemsControl>
+                                                                    <TextBlock Grid.Column="2" Text="—" FontSize="11" Foreground="#5C6470"
+                                                                               Margin="6,0,0,0" VerticalAlignment="Top"
+                                                                               Visibility="{Binding NoSlots, Converter={StaticResource B2V}}"/>
                                                                 </Grid>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
 
-                                                    <StackPanel Grid.Row="2">
-                                                        <Border Height="1" Background="#20262F" Margin="0,0,0,5"/>
-                                                        <DockPanel>
-                                                            <TextBlock DockPanel.Dock="Right" FontSize="10"
-                                                                       Foreground="#6D7684"><Run Text="ID "/><Run Text="{Binding IdText}"/></TextBlock>
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <TextBlock Text="数量" FontSize="10" Foreground="#6D7684"/>
-                                                                <TextBlock Text="{Binding QtyText}" FontSize="12"
-                                                                           FontWeight="SemiBold"
-                                                                           Foreground="{StaticResource TextMain}"
-                                                                           Margin="6,0,0,0"/>
-                                                            </StackPanel>
-                                                        </DockPanel>
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
+                                                                <!-- 词条：配色六边形 + 名 + 等级 -->
+                                                                <ItemsControl Grid.Row="1" ItemsSource="{Binding Skills}" Margin="0,6,0,0"
+                                                                              VerticalAlignment="Top"
+                                                                              Visibility="{Binding HasSkills, Converter={StaticResource B2V}}">
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <Grid Height="16">
+                                                                                <Grid.ColumnDefinitions>
+                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                    <ColumnDefinition Width="*"/>
+                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                </Grid.ColumnDefinitions>
+                                                                                <Image Grid.Column="0" app:AsyncIcon.Key="{Binding IconKey}" Width="14" Height="14"
+                                                                                       Margin="0,0,5,0" Stretch="Uniform"
+                                                                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                                                                       VerticalAlignment="Center"/>
+                                                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11"
+                                                                                           Foreground="#A9B2BE" VerticalAlignment="Center"
+                                                                                           TextTrimming="CharacterEllipsis"/>
+                                                                                <TextBlock Grid.Column="2" Text="{Binding LvText}" FontSize="10"
+                                                                                           Foreground="#77808D" Margin="5,0,0,0"
+                                                                                           VerticalAlignment="Center"/>
+                                                                            </Grid>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+
+                                                                <StackPanel Grid.Row="2">
+                                                                    <Border Height="1" Background="#20262F" Margin="0,0,0,5"/>
+                                                                    <DockPanel>
+                                                                        <TextBlock DockPanel.Dock="Right" FontSize="10"
+                                                                                   Foreground="#6D7684"><Run Text="ID "/><Run Text="{Binding IdText}"/></TextBlock>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <TextBlock Text="数量" FontSize="10" Foreground="#6D7684"/>
+                                                                            <TextBlock Text="{Binding QtyText}" FontSize="12"
+                                                                                       FontWeight="SemiBold"
+                                                                                       Foreground="{StaticResource TextMain}"
+                                                                                       Margin="6,0,0,0"/>
+                                                                        </StackPanel>
+                                                                    </DockPanel>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
                         </Grid>
                     </Border>
                 </Grid>
@@ -3089,16 +3103,16 @@
                                                                     <Grid Width="{Binding Size}" Height="{Binding Size}">
                                                                         <Border Background="#1F2937" BorderBrush="{Binding RarityBrush}"
                                                                                 BorderThickness="1" CornerRadius="2"/>
-                                                                        <Image Source="{Binding Icon}" Margin="1" Stretch="Uniform"
+                                                                        <Image app:AsyncIcon.Key="{Binding IconKey}" Margin="1" Stretch="Uniform"
                                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                                                         <!-- 属性角标：左下角（放大并允许压出边框） -->
-                                                                        <Image Source="{Binding ElementIcon}"
+                                                                        <Image app:AsyncIcon.Key="{Binding ElementIconKey}"
                                                                                Width="{Binding ElementSize}" Height="{Binding ElementSize}"
                                                                                HorizontalAlignment="Left" VerticalAlignment="Bottom"
                                                                                Margin="-3,0,0,-3" Stretch="Uniform"
                                                                                RenderOptions.BitmapScalingMode="HighQuality"/>
                                                                         <!-- 可制作锤子：左上角（原版素材，和属性角标同尺寸） -->
-                                                                        <Image Source="{Binding HammerIcon}"
+                                                                        <Image app:AsyncIcon.Key="{Binding HammerIconKey}"
                                                                                Width="{Binding ElementSize}" Height="{Binding ElementSize}"
                                                                                HorizontalAlignment="Left" VerticalAlignment="Top"
                                                                                Margin="-6,-6,0,0" Stretch="Uniform"
@@ -5231,4 +5245,7 @@
         </Grid>
     </Grid>
 </Window>
+
+
+
 

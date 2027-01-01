@@ -57,15 +57,15 @@ public sealed partial class SaveViewModel
             QtyText = "",
             Quantity = 0,
             Mapped = true,
-            Icon = IconProvider.Get("decos", d.NameCn),
+            IconKey = IconProvider.Key("decos", d.NameCn),
             SlotIcons = d.Slot < 1
-                ? Array.Empty<BitmapSource>()
-                : new[] { IconProvider.SlotIcon(d.Slot) }.Where(b => b != null).Select(b => b!).ToArray(),
+                ? Array.Empty<string>()
+                : new[] { IconProvider.SlotKey(d.Slot) }.Where(k => k.Length > 0).ToArray(),
             Skills = d.Skills.Select(k => new DecoSkillChip
             {
                 Name = k.Name,
                 LvText = $"Lv{k.Level}",
-                Icon = IconProvider.SkillIcon(k.Name),
+                IconKey = IconProvider.SkillKey(k.Name),
             }).ToArray(),
         };
     }

@@ -13,7 +13,8 @@ public sealed class ArmorSkillChip
 {
     public string Name { get; init; } = "";
     public string LvText { get; init; } = "";
-    public BitmapSource? Icon { get; init; }
+    /// <summary>图标键（IconProvider.SkillKey），由 AsyncIcon 在后台解码。</summary>
+    public string IconKey { get; init; } = "";
 }
 
 /// <summary>套装技能的一档：穿够几件 → 什么效果（卡片上按行显示）。</summary>
@@ -47,8 +48,9 @@ public sealed class ArmorPieceRow : INotifyPropertyChanged
     public string Name { get; init; } = "";
     public string FullName { get; init; } = "";
     public string PartCn { get; init; } = "";
-    public BitmapSource? PartIcon { get; init; }
-    public IReadOnlyList<BitmapSource> SlotIcons { get; init; } = Array.Empty<BitmapSource>();
+    public string PartIconKey { get; init; } = "";
+    /// <summary>孔位图标键（1~4 级，按槽位顺序）。</summary>
+    public IReadOnlyList<string> SlotIcons { get; init; } = Array.Empty<string>();
     public bool HasSlots => SlotIcons.Count > 0;
     public bool NoSlots => SlotIcons.Count == 0;
     public IReadOnlyList<ArmorSkillChip> Skills { get; init; } = Array.Empty<ArmorSkillChip>();
@@ -71,7 +73,7 @@ public sealed class ArmorSetCard : INotifyPropertyChanged
     public string DefText { get; init; } = "";
     public string BonusName { get; init; } = "";
     public bool HasBonus => BonusName.Length > 0;
-    public BitmapSource? BonusIcon { get; init; }
+    public string BonusIconKey { get; init; } = "";
 
     /// <summary>套装技能按「件数 → 效果」一档一行。</summary>
     public IReadOnlyList<ArmorBonusTier> BonusLines { get; init; } = Array.Empty<ArmorBonusTier>();
@@ -167,7 +169,7 @@ public static class ArmorSetCardBuilder
             RarityText = $"RARE {s.Rarity}",
             DefText = $"防 {s.DefenseSum}",
             BonusName = bonusName,
-            BonusIcon = IconProvider.SetBonusIcon(),
+            BonusIconKey = IconProvider.SetBonusKey(),
             BonusLines = tiers,
             Pieces = s.Pieces.Select(p => BuildPiece(p)).ToList(),
         };
@@ -189,14 +191,14 @@ public static class ArmorSetCardBuilder
         Name = StripRank(p.Name),
         FullName = p.Name,
         PartCn = p.PartCn,
-        PartIcon = IconProvider.Get("armors", p.Name),
-        SlotIcons = p.Slots.Where(l => l >= 1).Select(l => IconProvider.SlotIcon(l))
-            .Where(b => b != null).Select(b => b!).ToList(),
+        PartIconKey = IconProvider.Key("armors", p.Name),
+        SlotIcons = p.Slots.Where(l => l >= 1).Select(l => IconProvider.SlotKey(l))
+            .Where(k => k.Length > 0).ToList(),
         Skills = p.Skills.Select(k => new ArmorSkillChip
         {
             Name = k.Name,
             LvText = $"Lv{k.Level}",
-            Icon = IconProvider.SkillIcon(k.Name),
+            IconKey = IconProvider.SkillKey(k.Name),
         }).ToList(),
     };
 }

@@ -689,6 +689,15 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
+    /// <summary>珠子库存页卡片区尺寸变化：按可用宽度重算每行张数与卡宽（虚拟化列表只重新分块）。</summary>
+    private void OnDecoInventorySizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_vm is null) return;
+        double avail = e.NewSize.Width - 18;   // 给纵向滚动条留位置
+        if (avail < 220) return;
+        _vm.ResizeDecoInventory(avail);
+    }
+
     /// <summary>
     /// 百科珠子卡片区尺寸变化：先按最小卡宽算能放几列，再把这一行的宽度平均分给卡片，
     /// 窗口越大卡越大（图、字都跟着变大），不会只是一排小卡里多塞几张。
@@ -1391,13 +1400,13 @@ public sealed class FractionWidthConverter : System.Windows.Data.IMultiValueConv
 }
 
 /// <summary>
-/// 名称 → 物品图标（Image.Source）。ConverterParameter 是类别：weapons / armors / charms / decos / items。
-/// 查不到图标时返回 null，Image 留空位。
+/// 名称 → 图标键（AsyncIcon.Key）。ConverterParameter 是类别：weapons / armors / charms / decos / items。
+/// 只拼字符串键，不在这里解码图片。
 /// </summary>
 public sealed class IconConverter : System.Windows.Data.IValueConverter
 {
     public object? Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
-        => value is string name && parameter is string kind ? IconProvider.Get(kind, name) : null;
+        => value is string name && parameter is string kind ? IconProvider.Key(kind, name) : "";
 
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         => throw new NotSupportedException();
@@ -1426,3 +1435,4 @@ public sealed class RarityBrushConverter : System.Windows.Data.IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         => throw new NotSupportedException();
 }
+

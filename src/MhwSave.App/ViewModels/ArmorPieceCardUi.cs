@@ -25,10 +25,10 @@ public sealed class ArmorPieceCard : INotifyPropertyChanged
     /// <summary>「防 170」。</summary>
     public string DefText { get; init; } = "";
 
-    public BitmapSource? PartIcon { get; init; }
+    public string PartIconKey { get; init; } = "";
 
-    /// <summary>镶嵌孔位（1~4 级真图标，按槽位顺序）。</summary>
-    public IReadOnlyList<BitmapSource> SlotIcons { get; init; } = Array.Empty<BitmapSource>();
+    /// <summary>镶嵌孔位图标键（1~4 级，按槽位顺序）。</summary>
+    public IReadOnlyList<string> SlotIcons { get; init; } = Array.Empty<string>();
 
     public bool NoSlots => SlotIcons.Count == 0;
 
@@ -43,7 +43,7 @@ public sealed class ArmorPieceCard : INotifyPropertyChanged
     public bool NoBonus => BonusName.Length == 0;
 
     /// <summary>套装效果的小六边形图标（与套装卡同一枚）。</summary>
-    public BitmapSource? BonusIcon { get; init; }
+    public string BonusIconKey { get; init; } = "";
 
     /// <summary>自带技能：并排一行显示。</summary>
     public IReadOnlyList<ArmorSkillChip> Skills { get; init; } = Array.Empty<ArmorSkillChip>();
@@ -126,17 +126,17 @@ public static class ArmorPieceCardBuilder
         Name = p.Name,
         RarityText = $"RARE {p.Rarity}",
         DefText = $"防 {p.Defense}",
-        PartIcon = IconProvider.Get("armors", p.Name),
-        SlotIcons = p.Slots.Where(l => l >= 1).Select(l => IconProvider.SlotIcon(l))
-            .Where(b => b != null).Select(b => b!).ToList(),
+        PartIconKey = IconProvider.Key("armors", p.Name),
+        SlotIcons = p.Slots.Where(l => l >= 1).Select(l => IconProvider.SlotKey(l))
+            .Where(k => k.Length > 0).ToList(),
         SetName = p.SetName,
         BonusName = p.BonusName,
-        BonusIcon = IconProvider.SetBonusIcon(),
+        BonusIconKey = IconProvider.SetBonusKey(),
         Skills = p.Skills.Select(k => new ArmorSkillChip
         {
             Name = k.Name,
             LvText = $"Lv{k.Level}",
-            Icon = IconProvider.SkillIcon(k.Name),
+            IconKey = IconProvider.SkillKey(k.Name),
         }).ToList(),
     };
 }

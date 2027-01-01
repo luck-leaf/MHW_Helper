@@ -15,7 +15,7 @@ namespace MhwSave.App.ViewModels;
 /// <summary>一「行」带图标的文字（技能行 / 每级效果行 / 弱点行通用）。</summary>
 public sealed class DbIconLine
 {
-    public BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string Text { get; init; } = "";
     public string Tail { get; init; } = "";
     public int Stars { get; init; }
@@ -24,15 +24,15 @@ public sealed class DbIconLine
 /// <summary>带图标的小芯片（护石的素材 / 解锁条件，怪物的弱点 / 栖息地都复用）。</summary>
 public sealed class DbIconChip
 {
-    public BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string Text { get; init; } = "";
-    public bool HasIcon => Icon != null;
+    public bool HasIcon => IconKey.Length > 0;
 }
 
 /// <summary>护石卡里「当前等级带的技能」块：六边形图标 + 名字 + Lv + 该级效果描述。</summary>
 public sealed class CharmSkillBlock
 {
-    public BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string Name { get; init; } = "";
     public string LevelText { get; init; } = "";
     public string Desc { get; init; } = "";
@@ -88,7 +88,7 @@ public sealed class DbCharmCard : INotifyPropertyChanged
 
     public string GroupName { get; init; } = "";
     public string Icon { get; init; } = "";
-    public BitmapSource? IconImage { get; init; }
+    public string IconKey { get; init; } = "";
     public IReadOnlyList<DbCharmLevel> LevelChips { get; private set; } = Array.Empty<DbCharmLevel>();
     public ObservableCollection<DbIconLine> SkillLines { get; } = new();
     public ObservableCollection<CharmSkillBlock> SkillBlocks { get; } = new();
@@ -110,7 +110,7 @@ public sealed class DbCharmCard : INotifyPropertyChanged
         GroupName = groupName;
         var list = members.ToList();
         Icon = list.Count > 0 ? list[0].Name : groupName;
-        IconImage = IconProvider.Get("charms", Icon);
+        IconKey = IconProvider.Key("charms", Icon);
 
         var chips = new List<DbCharmLevel>();
         foreach (var c in list)
@@ -153,16 +153,16 @@ public sealed class DbCharmCard : INotifyPropertyChanged
         SkillBlocks.Clear();
         foreach (var s in d.Skills)
         {
-            var ic = IconProvider.SkillIcon(s.Name);
+            var ic = IconProvider.SkillKey(s.Name);
             SkillLines.Add(new DbIconLine
             {
-                Icon = ic,
+                IconKey = ic,
                 Text = s.Name,
                 Tail = "Lv" + s.Level,
             });
             SkillBlocks.Add(new CharmSkillBlock
             {
-                Icon = ic,
+                IconKey = ic,
                 Name = s.Name,
                 LevelText = "Lv" + s.Level,
                 Desc = _descOf?.Invoke(s.Name, s.Level) ?? "",
@@ -175,7 +175,7 @@ public sealed class DbCharmCard : INotifyPropertyChanged
         foreach (var m in mats.Take(shown))
             MaterialChips.Add(new DbIconChip
             {
-                Icon = IconProvider.Get("items", m.Name),
+                IconKey = IconProvider.Key("items", m.Name),
                 Text = m.Qty > 0 ? m.Name + " ×" + m.Qty : m.Name,
             });
         if (mats.Count > shown)
@@ -183,7 +183,7 @@ public sealed class DbCharmCard : INotifyPropertyChanged
 
         UnlockChips.Clear();
         foreach (var name in d.UnlockMaterials)
-            UnlockChips.Add(new DbIconChip { Icon = IconProvider.Get("items", name), Text = name });
+            UnlockChips.Add(new DbIconChip { IconKey = IconProvider.Key("items", name), Text = name });
 
         Raise(nameof(SelectedLevel));
         Raise(nameof(RarityText));
@@ -238,7 +238,7 @@ public sealed class DbSkillCard
 {
     public SkillDto? Dto { get; init; }
     public string Name { get; init; } = "";
-    public BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string MaxText { get; init; } = "";
     public string Desc { get; init; } = "";
     public string SeriesTag { get; init; } = "";
@@ -255,7 +255,7 @@ public sealed class DbSkillCard
             .OrderBy(r => r.Level).ThenBy(r => r.Pieces)
             .Select(r => new DbIconLine
             {
-                Icon = null,
+                IconKey = "",
                 Text = s.IsSeries && r.Pieces > 0 ? $"{r.Pieces}件 Lv{r.Level}" : r.LevelText,
                 Tail = string.IsNullOrWhiteSpace(r.Text) ? "—" : r.Text,
             })
@@ -266,7 +266,7 @@ public sealed class DbSkillCard
         {
             Dto = s,
             Name = s.Name,
-            Icon = IconProvider.SkillIcon(s.Name),
+            IconKey = IconProvider.SkillKey(s.Name),
             MaxText = s.MaxLevel > 0 ? (s.IsSeries ? "套装最高 Lv" + s.MaxLevel : "最上级 MAX Lv" + s.MaxLevel) : "—",
             Desc = s.EffectText,
             IsSeries = s.IsSeries,
@@ -287,7 +287,7 @@ public sealed class DbMonsterCard
     };
 
     public string Name { get; init; } = "";
-    public BitmapSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string SpeciesText { get; init; } = "";
     public IReadOnlyList<DbIconLine> WeakLines { get; init; } = Array.Empty<DbIconLine>();
     public string HabitatText { get; init; } = "";
@@ -308,7 +308,7 @@ public sealed class DbMonsterCard
             if (stars <= 0) continue;
             weak.Add(new DbIconLine
             {
-                Icon = IconProvider.ElementIcon(e.Key),
+                IconKey = IconProvider.ElementKey(e.Key),
                 Text = e.Cn,
                 Tail = stars + "★",
                 Stars = stars,
@@ -324,12 +324,12 @@ public sealed class DbMonsterCard
         {
             Dto = m,
             Name = m.Name,
-            Icon = IconProvider.GetMonsterIcon(em),
+            IconKey = IconProvider.MonsterKey(em),
             SpeciesText = species,
             WeakLines = weak,
             WeakChips = weak.Take(2).Select(w => new DbIconChip
             {
-                Icon = w.Icon,
+                IconKey = w.IconKey,
                 Text = new string('★', Math.Clamp(w.Stars, 1, 3)),
             }).ToList(),
             HabitatChips = m.HabitatText

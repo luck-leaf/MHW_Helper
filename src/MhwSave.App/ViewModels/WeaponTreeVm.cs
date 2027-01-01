@@ -26,16 +26,16 @@ public sealed class WeaponTreeNode
     /// <summary>节点边框色 = 稀有度色（原版节点就是靠边框颜色区分稀有度）。</summary>
     public Brush RarityBrush { get; init; } = Brushes.Gray;
 
-    public ImageSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
 
-    /// <summary>属性图标（左下角），无属性为 null。</summary>
-    public ImageSource? ElementIcon { get; init; }
+    /// <summary>属性图标键（左下角），无属性为空。</summary>
+    public string ElementIconKey { get; init; } = "";
 
     /// <summary>属性图标边长：跟着节点放大，允许压出节点边框（原版就是标在角上）。</summary>
     public double ElementSize { get; init; } = 16;
 
-    /// <summary>可制作锤子（左上角），升级获得的武器为 null。</summary>
-    public ImageSource? HammerIcon { get; init; }
+    /// <summary>可制作锤子键（左上角），升级获得的武器为空。</summary>
+    public string HammerIconKey { get; init; } = "";
 
     /// <summary>false = 不满足当前筛选，压暗显示。</summary>
     public bool Matched { get; init; } = true;
@@ -66,7 +66,7 @@ public sealed class WeaponTreeRowLabel
 public sealed class WeaponTypeChip
 {
     public string Cn { get; init; } = "";
-    public ImageSource? Icon { get; init; }
+    public string IconKey { get; init; } = "";
     public string CountText { get; init; } = "";
 }
 
@@ -136,7 +136,7 @@ public static class WeaponTreeVm
             list.Add(new WeaponTypeChip
             {
                 Cn = cn,
-                Icon = first == null ? null : IconProvider.Get("weapons", first.Name),
+                IconKey = first == null ? "" : IconProvider.Key("weapons", first.Name),
                 CountText = ws.Count == 0 ? "" : ws.Count.ToString(),
             });
         }
@@ -208,10 +208,10 @@ public static class WeaponTreeVm
                 Column = col,
                 RarityText = w == null || w.Rarity <= 0 ? "" : "R" + w.Rarity,
                 RarityBrush = RarityBrushOf(w?.Rarity ?? 1),
-                Icon = IconProvider.Get("weapons", name),
-                ElementIcon = w == null ? null : IconProvider.ElementIcon(w.Element),
+                IconKey = IconProvider.Key("weapons", name),
+                ElementIconKey = w == null ? "" : IconProvider.ElementKey(w.Element),
                 ElementSize = Math.Round(node * 0.54 * 2) / 2,   // 和可打造锤子同尺寸：节点 30 时约 16，全屏节点 48 时约 26
-                HammerIcon = craft ? IconProvider.CraftMarkIcon() : null,
+                HammerIconKey = craft ? IconProvider.CraftKey() : "",
                 Matched = vis == null || vis.Contains(name),
                 Tip = BuildTip(name, w, cell),
             });

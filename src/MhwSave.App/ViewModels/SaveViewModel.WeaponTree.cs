@@ -12,6 +12,7 @@ namespace MhwSave.App.ViewModels;
 public sealed partial class SaveViewModel
 {
     private WeaponTreeBoard? _dbWeaponBoard;
+    private string? _dbWeaponBoardType;
     private int _dbWeaponTypeIndex = 1;   // 默认「太刀」，游戏里大多数人也是从太刀看起
     private double _dbWeaponScale = 1.0;
     private HashSet<string>? _dbWeaponVisible;
@@ -79,6 +80,7 @@ public sealed partial class SaveViewModel
             if (_dbWeaponBoard == null)
             {
                 var cn = ResolveWeaponType();
+                _dbWeaponBoardType = cn;
                 _dbWeaponBoard = WeaponTreeVm.Build(cn, _dbWeaponScale,
                     _dbWeaponVisible == null ? null : new List<string>(_dbWeaponVisible));
             }
@@ -107,6 +109,7 @@ public sealed partial class SaveViewModel
     private void ResetWeaponBoard()
     {
         _dbWeaponBoard = null;
+        _dbWeaponBoardType = null;
         OnPropertyChanged(nameof(DbWeaponBoard));
         OnPropertyChanged(nameof(DbWeaponTreeWidth));
         OnPropertyChanged(nameof(DbWeaponTreeHeight));
@@ -119,7 +122,13 @@ public sealed partial class SaveViewModel
     /// </summary>
     public void ApplyWeaponFilter(IEnumerable<string>? names)
     {
-        _dbWeaponVisible = names == null ? null : new HashSet<string>(names, StringComparer.Ordinal);
-        if (DbWeaponTypeIndex >= 0) ResetWeaponBoard();
+        string? cn = ResolveWeaponType();
+        var next = names == null ? null : new HashSet<string>(names, StringComparer.Ordinal);
+        bool sameVisible = (_dbWeaponVisible == null && next == null)
+            || (_dbWeaponVisible != null && next != null && _dbWeaponVisible.SetEquals(next));
+        _dbWeaponVisible = next;
+        // 筛选结果和当前画布类型都没变时保留已建好的派生树，来回切页签不必每次重建两百多个节点
+        bool sameBoard = sameVisible && _dbWeaponBoard != null && _dbWeaponBoardType == cn;
+        if (!sameBoard) ResetWeaponBoard();
     }
 }

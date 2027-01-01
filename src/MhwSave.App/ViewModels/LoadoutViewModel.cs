@@ -228,7 +228,7 @@ public sealed class EquipSlotBar
     public string Label { get; init; } = "";
     public string GainText { get; init; } = "";
     public string ToolTipText { get; init; } = "";
-    public BitmapSource? IconImage { get; init; }
+    public string IconKey { get; init; } = "";
     public DecorationCatalog.DecoInfo? Info { get; init; }
     public bool CanOpen => Info != null;
     public bool HasGain => !IsEmpty && !string.IsNullOrEmpty(GainText);
@@ -241,7 +241,7 @@ public sealed class EquipRow
     public string Name { get; init; } = "";
     public string IconKind { get; init; } = "armors";
     public string IconName { get; init; } = "";
-    public BitmapSource? IconImage { get; init; }
+    public string IconKey { get; init; } = "";
     public IReadOnlyList<EquipSlotBar> Slots { get; init; } = Array.Empty<EquipSlotBar>();
     public bool HasSlots => Slots.Count > 0;
     public string ToolTipText { get; init; } = "";
@@ -1813,7 +1813,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
                     GainText = d.GainText,
                     ToolTipText = $"点击查看珠子详情：{d.DecoName} · {reqText}" +
                                   (string.IsNullOrEmpty(d.GainText) ? "" : $"（{d.GainText}）"),
-                    IconImage = IconProvider.Get("decos", d.IconName),
+                    IconKey = IconProvider.Key("decos", d.IconName),
                     Info = d.Info,
                 });
             }
@@ -1842,7 +1842,7 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
             Name = name,
             IconKind = iconKind,
             IconName = iconName,
-            IconImage = IconProvider.Get(iconKind, iconName),
+            IconKey = IconProvider.Key(iconKind, iconName),
             Slots = bars,
             ToolTipText = tip,
             Piece = piece,
