@@ -252,11 +252,11 @@ public sealed class DbSkillCard
     public static DbSkillCard Build(SkillDto s, int maxRankLines = 3)
     {
         var ranks = s.Ranks
-            .OrderBy(r => r.Level)
+            .OrderBy(r => r.Level).ThenBy(r => r.Pieces)
             .Select(r => new DbIconLine
             {
                 Icon = null,
-                Text = r.LevelText,
+                Text = s.IsSeries && r.Pieces > 0 ? $"{r.Pieces}件 Lv{r.Level}" : r.LevelText,
                 Tail = string.IsNullOrWhiteSpace(r.Text) ? "—" : r.Text,
             })
             .ToList();
@@ -267,12 +267,12 @@ public sealed class DbSkillCard
             Dto = s,
             Name = s.Name,
             Icon = IconProvider.SkillIcon(s.Name),
-            MaxText = s.MaxLevel > 0 ? "最上级 MAX Lv" + s.MaxLevel : "—",
+            MaxText = s.MaxLevel > 0 ? (s.IsSeries ? "套装最高 Lv" + s.MaxLevel : "最上级 MAX Lv" + s.MaxLevel) : "—",
             Desc = s.EffectText,
             IsSeries = s.IsSeries,
             SeriesTag = s.IsSeries ? "套装" : "",
             Ranks = shown,
-            RankMore = ranks.Count > maxRankLines ? $"…等 {ranks.Count} 级" : "",
+            RankMore = ranks.Count > maxRankLines ? $"…等 {ranks.Count} {(s.IsSeries ? "档" : "级")}" : "",
         };
     }
 }

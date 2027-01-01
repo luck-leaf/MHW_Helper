@@ -540,20 +540,34 @@ public sealed class DetailViewModel : INotifyPropertyChanged
 
     public void OpenSkill(SkillDto s)
     {
+        var db = MhwDatabase.Current;
         Begin(s.Name, s.IsSeries ? "套装词条" : "词条", s.LevelText, s.Desc, "");
         Chips.Add(new DetailChip { Label = "上限", Value = s.LevelText });
         Chips.Add(new DetailChip { Label = "类型", Value = s.IsSeries ? "系列（按件数触发）" : "常规" });
         Chips.Add(new DetailChip { Label = "分级", Value = s.Ranks.Count.ToString() });
 
-        AddSection(s.IsSeries ? "按装备件数生效" : "每一级效果",
-            s.Ranks.Select(r => new DetailLine
-            {
-                Main = s.IsSeries ? $"{r.Level} 件" : $"Lv{r.Level}",
-                Sub = r.Text,
-            }));
+        IEnumerable<DetailLine> rankLines;
+        if (s.IsSeries)
+        {
+            SetBonusDto? bonus = null;
+            if (!string.IsNullOrEmpty(s.Slug)) db.SetBonuses.TryGetValue(s.Slug, out bonus);
+            if (bonus == null) db.SetBonusByName.TryGetValue(s.Name, out bonus);
+            rankLines = bonus != null && bonus.Ranks.Count > 0
+                ? bonus.Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces).Select(r => new DetailLine
+                {
+                    Main = $"{r.Pieces} 件 · Lv{r.Level}",
+                    Sub = s.Ranks.FirstOrDefault(x => x.Pieces == r.Pieces)?.Text ?? bonus.EffectTextOf(r),
+                })
+                : s.Ranks.Select(r => new DetailLine { Main = $"{r.Pieces} 件", Sub = r.Text });
+        }
+        else
+        {
+            rankLines = s.Ranks.Select(r => new DetailLine { Main = $"Lv{r.Level}", Sub = r.Text });
+        }
+
+        AddSection(s.IsSeries ? "按装备件数生效" : "每一级效果", rankLines);
 
         // 反查：哪些防具单件带这条词条（最多列 12 件，避免面板被长列表淹没）
-        var db = MhwDatabase.Current;
         var pieces = db.AllArmorPieces.Where(p => p.Skills.Any(x => x.Name == s.Name))
             .OrderByDescending(p => p.Rarity).ThenBy(p => p.Name).ToList();
         AddSection("带此词条的防具",

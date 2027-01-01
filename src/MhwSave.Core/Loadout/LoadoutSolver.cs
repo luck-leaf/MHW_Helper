@@ -2103,16 +2103,8 @@ public static class LoadoutSolver
             }
             else if (needsUnlock)
             {
-                // 用户会问「为什么要穿这几件」：数一下其中自带技能与目标无关的件数，
-                // 有就明说是为凑件数，没有就只陈述解锁来源 —— 别硬套「无关」这顶帽子。
-                int dull = 0;
-                for (int i = 0; i < picked.Length; i++)
-                    if (picked[i].BonusName == hit.Bonus && picked[i].Waste > 0) dull++;
-
-                string tail = dull > 0
-                    ? $"；其中 {dull} 件自带的条目跟目标无关，是纯为凑件数才穿的（极意只能靠同系列件数触发）"
-                    : "";
-                capNotes.Add($"{goals[g].Skill}：上限 +{gain} 靠 {hit.Bonus} 凑够 {hit.Pieces} 件解锁{tail}");
+                // 达成时只说清「哪个套装技能解锁了上限、解锁了多少级」，不再展开件数或凑件说明。
+                capNotes.Add($"{goals[g].Skill}：{hit.Bonus} 解锁上限 +{gain}");
             }
         }
 

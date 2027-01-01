@@ -473,9 +473,11 @@ public sealed class CharmDto
 public sealed class SkillRankLevelDto
 {
     public int Level { get; set; }
+    /// <summary>套装词条这一档需要穿几件；常规词条为 0。</summary>
+    public int Pieces { get; set; }
     public string Text { get; set; } = "";
 
-    /// <summary>等级徽章文本：常规词条是第几级；套装词条这个数字是「需要的件数」。</summary>
+    /// <summary>等级徽章文本。</summary>
     public string LevelText => $"Lv{Level}";
 }
 
@@ -638,6 +640,38 @@ public sealed class SetBonusDto
 
     /// <summary>例如「3件 / 4件」。</summary>
     public string RankText => Ranks.Count == 0 ? "—" : string.Join(" / ", Ranks.Select(r => $"{r.Pieces}件"));
+
+    /// <summary>
+    /// 面向界面的说明：写明每档「几件 → Lv几」，不再直接使用原始 desc 里的 LvN
+    /// （原始 desc 的 LvN 实际是件数，而且段落的先后顺序也不一定和档位一致）。
+    /// </summary>
+    public string DisplayDesc
+    {
+        get
+        {
+            if (Ranks.Count == 0) return Desc;
+            return string.Join(" / ", Ranks
+                .OrderBy(r => r.Level).ThenBy(r => r.Pieces)
+                .Select(r => $"{r.Pieces}件 Lv{r.Level}：{EffectTextOf(r)}"));
+        }
+    }
+
+    /// <summary>取某一档的中文效果文本：先按件数匹配原始 desc 段，再按等级兜底（如星辰的祝福）。</summary>
+    public string EffectTextOf(SetBonusRankDto rank)
+    {
+        var segs = new Dictionary<int, string>();
+        foreach (var raw in (Desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(raw.Trim(), @"^Lv(\d+)\s+(.*)$");
+            if (!m.Success) continue;
+            int n = int.Parse(m.Groups[1].Value);
+            string text = m.Groups[2].Value.Trim();
+            if (text.Length > 0 && !segs.ContainsKey(n)) segs[n] = text;
+        }
+        if (segs.TryGetValue(rank.Pieces, out var byPiece)) return byPiece;
+        if (segs.TryGetValue(rank.Level, out var byLevel)) return byLevel;
+        return rank.Effect;
+    }
 
     /// <summary>穿 <paramref name="pieces"/> 件时得到的等级，未达最低档返回 0。</summary>
     public int LevelFor(int pieces)
@@ -810,6 +844,30 @@ public sealed class MhwDatabase
                         s.Ranks = r2;
                     }
                 }
+            }
+
+            // 套装词条统一校准为「档位等级 + 件数 + 中文效果」：
+            // skills.json / skillranks.json 里系列词条的 LvN 其实是件数，直接显示会把
+            // 碎龙之斗志的「2 件 Lv1」误显示成「Lv2」、「4 件 Lv2」误显示成「Lv4」。
+            foreach (var s in skills)
+            {
+                if (!s.IsSeries) continue;
+                SetBonusDto? bonus = null;
+                if (!string.IsNullOrEmpty(s.Slug) && bonusBySlug.TryGetValue(s.Slug, out var bs)) bonus = bs;
+                else if (!bonusByName.TryGetValue(s.Name, out bonus)) bonus = null;
+                if (bonus == null || bonus.Ranks.Count == 0) continue;
+
+                s.MaxLevel = bonus.Ranks.Max(r => r.Level);
+                s.Desc = bonus.DisplayDesc;
+                s.Ranks = bonus.Ranks
+                    .OrderBy(r => r.Level).ThenBy(r => r.Pieces)
+                    .Select(r => new SkillRankLevelDto
+                    {
+                        Level = r.Level,
+                        Pieces = r.Pieces,
+                        Text = bonus.EffectTextOf(r),
+                    })
+                    .ToList();
             }
 
             // 素材详情（kiranico 抓取）：紧凑数组格式，用 ItemCatalog 手工解析
