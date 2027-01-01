@@ -1302,27 +1302,56 @@ public static class LoadoutSolver
         var bonusIdxOf = new Dictionary<string, int>(StringComparer.Ordinal);
 
         // ── 结构性要求先定下来：套装技能目标 / 极意来源 = 「某系列至少穿几件」 ──
-        // 这类目标不靠珠子和单件技能，只靠同系列件数，必须是硬前置，而且要在筛候选、规划珠子之前
-        // 就落下来（珠子优先模式也一样）：先认下「要穿 4 件雪崩」，搜索范围立刻缩到这几套系列里，
-        // 剩下的部位和孔位才拿去谈珠子。否则等于让 DFS 在 46^5 里自己撞够件数。
+        // 这类目标不靠珠子和单件技能，只靠同系列件数，要在筛候选、规划珠子之前落下来
+        // （珠子优先模式也一样），搜索范围立刻缩到这几套系列里，剩下的部位和孔位才拿去谈珠子。
+        //
+        // 但「尽量档」的套装目标本质是软目标：多个套装目标可能互相冲突（例如两个都要 3 件，
+        // 五个部位根本装不下）。以前把它们全部当成硬件数前置，结果整轮搜索一个叶子都产不出来，
+        // 界面显示「没有找到可行组合」。现在按优先级贪心挑选能同时放下的件数要求：
+        // 先拿极意前置（当前这一遍需要的话）和必须档套装，再依次拿尽量档套装；
+        // 放不下的尽量档不再硬凑，留给排序正常参与取舍，绝不因此清空结果。
         var reqBySlug = new Dictionary<string, int>(StringComparer.Ordinal);
-        void Require(string slug, int need)
+        var skippedReqs = new List<string>();
+        int usedPieces = 0;
+        void RequireIfFits(string slug, int need, string label)
         {
             if (string.IsNullOrEmpty(slug) || need <= 0) return;
-            reqBySlug[slug] = Math.Max(reqBySlug.TryGetValue(slug, out int had) ? had : 0, need);
+            int had = reqBySlug.TryGetValue(slug, out int old) ? old : 0;
+            int next = Math.Max(had, need);
+            if (usedPieces - had + next > Parts.Length)
+            {
+                skippedReqs.Add($"{label}(需{need}件)");
+                return;
+            }
+            if (next != had)
+            {
+                reqBySlug[slug] = next;
+                usedPieces += next - had;
+            }
         }
         if (requireCap)
-            foreach (var (slug, need) in gctx.CapReqs) Require(slug, need);
+            foreach (var (slug, need) in gctx.CapReqs) RequireIfFits(slug, need, "极意前置:" + slug);
         for (int g = 0; g < n; g++)
         {
-            if (!gctx.IsSetBonus[g] || goals[g].Tier == GoalTier.Bonus) continue;   // 添头档不必强凑
+            if (!gctx.IsSetBonus[g] || goals[g].Tier != GoalTier.Must) continue;
             string slug = gctx.GoalBonusSlug[g];
             if (string.IsNullOrEmpty(slug) || !gctx.SetBonusBySlug.TryGetValue(slug, out var bto)) continue;
             int needPieces = 0;
             foreach (var r in bto.Ranks)
                 if (r.Level >= goals[g].Level && (needPieces == 0 || r.Pieces < needPieces))
                     needPieces = r.Pieces;
-            Require(slug, needPieces);
+            RequireIfFits(slug, needPieces, "必须:" + goals[g].Skill);
+        }
+        for (int g = 0; g < n; g++)
+        {
+            if (!gctx.IsSetBonus[g] || goals[g].Tier != GoalTier.Want) continue;
+            string slug = gctx.GoalBonusSlug[g];
+            if (string.IsNullOrEmpty(slug) || !gctx.SetBonusBySlug.TryGetValue(slug, out var bto)) continue;
+            int needPieces = 0;
+            foreach (var r in bto.Ranks)
+                if (r.Level >= goals[g].Level && (needPieces == 0 || r.Pieces < needPieces))
+                    needPieces = r.Pieces;
+            RequireIfFits(slug, needPieces, "尽量:" + goals[g].Skill);
         }
 
         // 目标里的套装技能 / 极意来源 → 候选排序要优先放进它对应的件
@@ -1384,6 +1413,9 @@ public static class LoadoutSolver
                        ? "(无)"
                        : string.Join(", ", reqBySlug.Select(kv => $"{kv.Key}>={kv.Value}")));
         }
+        if (log != null && skippedReqs.Count > 0)
+            log.Kv($"R{minRarity} 第{pass + 1}遍 结构性要求取舍",
+                   "五个部位放不下，改为软目标参与排序: " + string.Join("、", skippedReqs));
 
         var cands = BuildCandidates(db, idx, n, opt.MaxPiecesPerPart, opt.MaxArmorRarity, minRarity,
                                     bonusOrder, bonusIdxOf, goalBonusSlugs, opt.Mode, slotNeed, slotQuota, effGoal,
