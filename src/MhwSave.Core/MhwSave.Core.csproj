@@ -18,6 +18,8 @@
     <EmbeddedResource Include="Data\monsters.json" LogicalName="MhwSave.Core.Data.monsters.json" />
     <EmbeddedResource Include="Data\locations.json" LogicalName="MhwSave.Core.Data.locations.json" />
     <EmbeddedResource Include="Data\layered.json" LogicalName="MhwSave.Core.Data.layered.json" />
+    <!-- 装备幻化：外观 ID / 中文名 / 可替换部位掩码（来源 MHW Costume Armor 的 ArmorData） -->
+    <EmbeddedResource Include="Data\costumes.json" LogicalName="MhwSave.Core.Data.costumes.json" />
     <!-- 素材详情（来源 mhworld.kiranico.com，由 tools/kiranico_items.ps1 抓取） -->
     <EmbeddedResource Include="Data\materials.json" LogicalName="MhwSave.Core.Data.materials.json" />
     <!-- 游戏道具 id → 中文名（素材箱里的 id 靠它翻译成名字，只覆盖素材段） -->

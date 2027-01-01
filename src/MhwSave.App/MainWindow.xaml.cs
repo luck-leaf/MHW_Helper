@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using MhwSave.App.ViewModels;
 using MhwSave.Core;
+using MhwSave.Core.Costume;
 using MhwSave.Core.Loadout;
 using Microsoft.Win32;
 
@@ -36,6 +37,7 @@ public partial class MainWindow : Window
             _hudOverlay?.Close();
             _hudOverlay = null;
             _vm.Hud.Dispose();
+            _vm.Costume.Dispose();
         };
 
         // 详情面板：滑入动画 + 打开即回到顶部 + Esc 收起
@@ -1114,6 +1116,54 @@ public partial class MainWindow : Window
     {
         if (sender is System.Windows.Controls.ListBox lb && lb.SelectedItem is NavItem item)
             _vm.Navigate(item.Key);
+    }
+
+    // ───────── 装备幻化页 ─────────
+    private async void OnCostumeReadClick(object sender, RoutedEventArgs e)
+    {
+        await _vm.Costume.ReadCurrentAsync();
+    }
+
+    private async void OnCostumeApplyClick(object sender, RoutedEventArgs e)
+    {
+        await _vm.Costume.ApplyToGameAsync(_lastPath);
+    }
+
+    private void OnCostumeApplyPartClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is CostumeOption option)
+            _vm.Costume.ApplyOptionToActive(option);
+    }
+
+    private void OnCostumeApplySetClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is CostumeOption option)
+            _vm.Costume.ApplyFullSet(option);
+    }
+
+    private void OnCostumeClearClick(object sender, RoutedEventArgs e)
+    {
+        _vm.Costume.SetAllNothing();
+    }
+
+    private void OnCostumeSavePresetClick(object sender, RoutedEventArgs e)
+    {
+        _vm.Costume.SaveCurrentPreset();
+    }
+
+    private void OnCostumeLoadPresetClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is CostumePresetVm preset)
+        {
+            _vm.Costume.SelectedPreset = preset;
+            _vm.Costume.LoadSelectedPreset();
+        }
+    }
+
+    private void OnCostumeDeletePresetClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement fe && fe.Tag is CostumePresetVm preset)
+            _vm.Costume.DeletePreset(preset);
     }
 
     /// <summary>角色卡上的「选用这个角色」：显式的选中动作（点卡片本身也等效）。</summary>

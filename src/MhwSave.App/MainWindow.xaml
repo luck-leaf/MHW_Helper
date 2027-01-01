@@ -4403,6 +4403,324 @@
                     </Grid>
                 </Grid>
 
+                <!-- ───── 装备幻化 ───── -->
+                <Grid Visibility="{Binding IsCostumePage, Converter={StaticResource B2V}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 连接与状态条 -->
+                    <Border Grid.Row="0" Style="{StaticResource Card}" Padding="16,12" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="34" Height="34" CornerRadius="8" Background="#202838"
+                                        BorderBrush="#33415A" BorderThickness="1" Margin="0,0,12,0">
+                                    <TextBlock Text="✨" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Costume.SlotSummary}" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextMain}"/>
+                                    <TextBlock Text="{Binding Costume.StatusText}" FontSize="14" Margin="0,3,0,0"
+                                               TextWrapping="Wrap" MaxWidth="760" HorizontalAlignment="Left">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Costume.StatusKind}" Value="1">
+                                                        <Setter Property="Foreground" Value="{StaticResource Gold}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Costume.StatusKind}" Value="2">
+                                                        <Setter Property="Foreground" Value="#8FDCB0"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Costume.StatusKind}" Value="3">
+                                                        <Setter Property="Foreground" Value="#E08A8A"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{Binding Costume.ReadButtonText}"
+                                    Style="{StaticResource ToolButton}" Click="OnCostumeReadClick"
+                                    IsEnabled="{Binding Costume.CanInteract}"
+                                    VerticalAlignment="Center" Margin="12,0,0,0"
+                                    ToolTip="从运行中的游戏读取当前角色五个部位的幻化外观"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="360"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 左列：五个部位 + 我的搭配 -->
+                        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <Border Style="{StaticResource Card}" Padding="14,12">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="五个部位" Style="{StaticResource SectionTitle}"/>
+                                            <TextBlock Grid.Column="1" Text="先选部位，再选右侧外观"
+                                                       Foreground="{StaticResource TextDim}" FontSize="12.5"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <ListBox ItemsSource="{Binding Costume.Parts}"
+                                                 SelectedItem="{Binding Costume.ActivePart, Mode=TwoWay}"
+                                                 Style="{StaticResource SlotListV}">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="34"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Width="28" Height="28" CornerRadius="7"
+                                                                Background="#242D3A" BorderBrush="#344155"
+                                                                BorderThickness="1" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding ShortLabel}" FontSize="13"
+                                                                       FontWeight="SemiBold" Foreground="#B9C8DB"
+                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding FullName}" FontSize="12"
+                                                                       Foreground="#7D8795"/>
+                                                            <TextBlock Text="{Binding Name}" FontSize="14.5"
+                                                                       Margin="0,1,0,0" TextWrapping="Wrap"
+                                                                       ToolTip="{Binding Name}">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+                                                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsNothing}" Value="True">
+                                                                                <Setter Property="Foreground" Value="#8A919C"/>
+                                                                                <Setter Property="FontWeight" Value="Normal"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="2" Text="›" FontSize="18"
+                                                                   Foreground="#5D6878" VerticalAlignment="Center"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}" Padding="14,12" Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="我的搭配" Style="{StaticResource SectionTitle}"/>
+                                            <Button Grid.Column="1" Content="保存当前" Style="{StaticResource SoftButton}"
+                                                    Click="OnCostumeSavePresetClick"
+                                                    IsEnabled="{Binding Costume.CanInteract}"
+                                                    ToolTip="把当前五个部位的选择保存成一条搭配，下次可一键载入"/>
+                                        </Grid>
+                                        <Grid>
+                                            <ListBox ItemsSource="{Binding Costume.Presets}"
+                                                     SelectedItem="{Binding Costume.SelectedPreset, Mode=TwoWay}"
+                                                     Style="{StaticResource PickList}" MaxHeight="150"
+                                                     Visibility="{Binding Costume.HasPresets, Converter={StaticResource B2V}}">
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Name}" ToolTip="{Binding Summary}"
+                                                                       Foreground="{StaticResource TextMain}" FontSize="14"
+                                                                       VerticalAlignment="Center"
+                                                                       TextTrimming="CharacterEllipsis"/>
+                                                            <Button Grid.Column="1" Content="载入" Style="{StaticResource SoftButton}"
+                                                                    Padding="9,3" Margin="6,0,4,0" Click="OnCostumeLoadPresetClick"
+                                                                    Tag="{Binding}" ToolTip="把这条搭配载入到上方编辑区"/>
+                                                            <Button Grid.Column="2" Content="✕" Style="{StaticResource MiniButton}"
+                                                                    Click="OnCostumeDeletePresetClick" Tag="{Binding}"
+                                                                    ToolTip="删除这条搭配"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                            <TextBlock Text="还没有保存的搭配，调好五个部位后点右上角「保存当前」。"
+                                                       Foreground="{StaticResource TextDim}" FontSize="13"
+                                                       TextWrapping="Wrap" Margin="0,2,0,2"
+                                                       Visibility="{Binding Costume.HasNoPresets, Converter={StaticResource B2V}}"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- 右侧：外观库 -->
+                        <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14,12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="外观库" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock Text="{Binding Costume.ActivePartTitle}"
+                                                   Foreground="{StaticResource Gold}" FontSize="13"
+                                                   Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Costume.OptionsCountText}"
+                                               Foreground="{StaticResource TextDim}" FontSize="13"
+                                               VerticalAlignment="Bottom"/>
+                                </Grid>
+
+                                <Grid Grid.Row="1" Margin="0,10,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource SearchBox}" MaxWidth="420" HorizontalAlignment="Left">
+                                        <Grid>
+                                            <TextBlock Text="搜索外观：例如 火龙 / 旅团 / 精英…"
+                                                       Foreground="#5F6874" FontSize="14"
+                                                       VerticalAlignment="Center" IsHitTestVisible="False">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text, ElementName=CostumeSearchBox}" Value="">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBox x:Name="CostumeSearchBox"
+                                                     Text="{Binding Costume.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                     Background="Transparent" BorderThickness="0"
+                                                     Foreground="{StaticResource TextMain}"
+                                                     CaretBrush="{StaticResource TextMain}"
+                                                     FontSize="14" VerticalContentAlignment="Center" Padding="0"/>
+                                        </Grid>
+                                    </Border>
+                                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                              Content="只看整套" IsChecked="{Binding Costume.OnlyFullSets}"
+                                              VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                </Grid>
+
+                                <Grid Grid.Row="2">
+                                    <ListBox ItemsSource="{Binding Costume.Options}"
+                                             Style="{StaticResource PickList}"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="4,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}"
+                                                               Foreground="{StaticResource TextMain}" FontSize="14"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                    <Border Grid.Column="1" CornerRadius="4" Padding="7,2"
+                                                            Margin="8,0,8,0" BorderThickness="1" VerticalAlignment="Center">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="#1B2533"/>
+                                                                <Setter Property="BorderBrush" Value="#2E4562"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsFullSet}" Value="True">
+                                                                        <Setter Property="Background" Value="#2A2418"/>
+                                                                        <Setter Property="BorderBrush" Value="#4A3E26"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock Text="{Binding KindText}" FontSize="12">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="#92B6E4"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsFullSet}" Value="True">
+                                                                            <Setter Property="Foreground" Value="#DCC489"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Button Content="当前部位" Style="{StaticResource SoftButton}"
+                                                                Padding="9,3" Margin="0,0,6,0"
+                                                                Click="OnCostumeApplyPartClick" Tag="{Binding}"
+                                                                ToolTip="只替换左侧当前选中的部位"/>
+                                                        <Button Content="整套" Style="{StaticResource SoftButton}"
+                                                                Padding="9,3" Click="OnCostumeApplySetClick" Tag="{Binding}"
+                                                                Visibility="{Binding IsFullSet, Converter={StaticResource B2V}}"
+                                                                ToolTip="五个部位全部换成这一套外观"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock Text="没有匹配的外观，换个关键词或关掉「只看整套」再试。"
+                                               Foreground="{StaticResource TextDim}" FontSize="14"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Visibility="{Binding Costume.HasNoOptions, Converter={StaticResource B2V}}"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- 底部操作条 -->
+                    <Grid Grid.Row="2" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="全部设为实际装备" Style="{StaticResource ToolButton}"
+                                    Click="OnCostumeClearClick" IsEnabled="{Binding Costume.CanInteract}"
+                                    Margin="0,0,12,0"
+                                    ToolTip="五个部位都不幻化，显示当前实际穿着的装备（还需点「应用到游戏」）"/>
+                            <TextBlock Text="只写游戏进程内存，不直接改存档文件；写入前自动备份存档。"
+                                       Foreground="{StaticResource TextDim}" FontSize="12.5"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="应用到游戏" Style="{StaticResource PrimaryButton}"
+                                Width="200" Click="OnCostumeApplyClick"
+                                IsEnabled="{Binding Costume.CanInteract}"/>
+                    </Grid>
+                </Grid>
+
                 <!-- ───── 未实现功能的占位页 ───── -->
                 <Border Visibility="{Binding IsPlaceholder, Converter={StaticResource B2V}}"
                         Style="{StaticResource Card}" HorizontalAlignment="Center"

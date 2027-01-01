@@ -219,6 +219,12 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         get;
     }
     = new();
+    /// <summary>装备幻化页（独立 VM：读写游戏进程里的 5 个外观值，不写存档文件）。</summary>
+    public CostumeArmorViewModel Costume
+    {
+        get;
+    }
+    = new();
     private MhwSaveFile? _save;
     public SaveViewModel()
     {
@@ -264,6 +270,14 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         );
         Nav.Add(new NavItem
         {
+            Key = "costume",
+            Title = "装备幻化",
+            Icon = "✨",
+            IsReady = true
+        }
+        );
+        Nav.Add(new NavItem
+        {
             Key = "mods",
             Title = "Mod 管理",
             Icon = "📦",
@@ -303,6 +317,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             OnPropertyChanged(nameof(IsDbPage));
             OnPropertyChanged(nameof(IsLoadoutPage));
             OnPropertyChanged(nameof(IsHudPage));
+            OnPropertyChanged(nameof(IsCostumePage));
             OnPropertyChanged(nameof(IsPlaceholder));
             if (value == "db") EnsureDbLoaded();
             Hud.SetActive(value == "hud");
@@ -315,6 +330,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
     public bool IsDbPage => Page == "db";
     public bool IsLoadoutPage => Page == "loadout";
     public bool IsHudPage => Page == "hud";
+    public bool IsCostumePage => Page == "costume";
     public bool IsPlaceholder => Page is "mods" or "settings";
     public string PageTitle => Page switch
     {
@@ -323,6 +339,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         "db" => "百科",
         "loadout" => "配装计算",
         "hud" => "怪物 HUD",
+        "costume" => "装备幻化",
         "mods" => "Mod 管理",
         "settings" => "设置",
         _ => "",
@@ -335,6 +352,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
         "db" => "装备 / 珠子 / 词条 / 怪物 / 地区 的离线全量数据",
         "loadout" => "根据珠子与素材，反推能做的最佳配装",
         "hud" => "只读读取游戏进程，实时显示地图内大型怪物血量、可捕捉线与弱点属性",
+        "costume" => "给头、胸、腕、腰、腿换外观：搜索选择后写入游戏内存，不改存档文件",
         "mods" => "mod 安装、启用、冲突检测与回滚",
         "settings" => "渲染模式、存档路径、数据源",
         _ => "",
@@ -361,6 +379,7 @@ public sealed partial class SaveViewModel : INotifyPropertyChanged, IDbSortHost
             OnPropertyChanged(nameof(CurrentTargetRank));
             OnPropertyChanged(nameof(CurrentTargetDetail));
             Loadout.SetContext(_save, _selectedSlot?.Number ?? -1);
+            Costume.SetCharacter(_selectedSlot?.Number ?? 0, _selectedSlot?.Name ?? "");
         }
     }
     public bool HasSelected => _selectedSlot != null;
