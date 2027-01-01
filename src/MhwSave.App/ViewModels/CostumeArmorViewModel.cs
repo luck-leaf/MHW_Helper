@@ -281,7 +281,7 @@ public sealed class CostumeArmorViewModel : INotifyPropertyChanged, IDisposable
         {
             uint[] ids = Parts.Select(p => p.Id).ToArray();
             string backupNote = "";
-            string? backup = TryBackupSave(savePath);
+            string? backup = await Task.Run(() => TryBackupSave(savePath));
             if (!string.IsNullOrEmpty(backup))
             {
                 string rel = Path.GetRelativePath(AppContext.BaseDirectory, backup);

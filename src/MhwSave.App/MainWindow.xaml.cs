@@ -18,27 +18,76 @@ namespace MhwSave.App;
 
 public partial class MainWindow : Window
 {
-    private readonly SaveViewModel _vm = new();
+    private SaveViewModel _vm = null!;
     private string? _lastPath;
     private HudOverlayWindow? _hudOverlay;
+    private bool _startupStarted;
+    private bool _windowClosed;
+    private readonly List<Action> _pendingAfterStartup = new();
 
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = _vm;
+        Loaded += OnWindowLoaded;
+        Closed += OnWindowClosed;
+    }
+
+    private async void OnWindowLoaded(object sender, RoutedEventArgs e)
+    {
+        if (_startupStarted) return;
+        _startupStarted = true;
+        await InitializeStartupAsync();
+    }
+
+    /// <summary>
+    /// 窗口先显示 loading 遮罩，VM 构造（数据库/图标/配装模型）与存档解析都放到后台线程，
+    /// 完成后再回到 UI 线程绑定 DataContext，避免启动时整段同步阻塞 UI。
+    /// </summary>
+    private async System.Threading.Tasks.Task InitializeStartupAsync()
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        // 忽略 --soft / --hard 之类开关，取第一个非开关参数作为存档路径
+        string? argPath = args.Skip(1)
+            .FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal));
+
+        SaveViewModel vm;
+        string? path;
+        try
+        {
+            StartupStatusText.Text = "正在加载装备库、图标与配置…";
+            vm = await System.Threading.Tasks.Task.Run(() => new SaveViewModel());
+
+            StartupStatusText.Text = "正在读取存档并整理库存…";
+            path = await System.Threading.Tasks.Task.Run(() =>
+            {
+                string? p = !string.IsNullOrWhiteSpace(argPath)
+                    ? argPath
+                    : SaveViewModel.FindDefaultSave();
+                if (!string.IsNullOrEmpty(p) && File.Exists(p))
+                    vm.Load(p);
+                else
+                    vm.Load(""); // 触发一次失败提示，避免空表格
+                return p;
+            });
+        }
+        catch (Exception ex)
+        {
+            StartupStatusText.Text = "启动初始化失败：" + ex.Message;
+            return;
+        }
+
+        if (_windowClosed)   // 加载期间用户已经关掉窗口：只清理后台建好的模型
+        {
+            vm.Hud.Dispose();
+            vm.Costume.Dispose();
+            return;
+        }
+
+        _vm = vm;
+        _lastPath = !string.IsNullOrEmpty(path) && File.Exists(path) ? path : null;
 
         // 怪物 HUD 悬浮窗：开关由页面按钮 / 启动参数触发，窗口本体的位置跟随与鼠标穿透在 HudOverlayWindow 里
         _vm.Hud.OverlayRequested += OnHudOverlayRequested;
-        Loaded += (_, _) => _vm.Hud.RestoreOverlayOpenState();
-
-        // 窗口关闭时一并关掉悬浮窗并释放怪物 HUD 对游戏进程的只读句柄
-        Closed += (_, _) =>
-        {
-            _hudOverlay?.Close();
-            _hudOverlay = null;
-            _vm.Hud.Dispose();
-            _vm.Costume.Dispose();
-        };
 
         // 详情面板：滑入动画 + 打开即回到顶部 + Esc 收起
         _vm.Detail.Opened += OnDetailOpened;
@@ -52,20 +101,37 @@ public partial class MainWindow : Window
             }
         };
 
-        // 忽略 --soft / --hard 之类开关，取第一个非开关参数作为存档路径
-        string? argPath = Environment.GetCommandLineArgs()
-            .Skip(1)
-            .FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal));
+        DataContext = _vm;
 
-        string? path = !string.IsNullOrWhiteSpace(argPath)
-            ? argPath
-            : SaveViewModel.FindDefaultSave();
+        StartupStatusText.Text = "正在准备界面…";
+        ConfigureStartup();
+        MainShell.Visibility = Visibility.Visible;
 
-        if (!string.IsNullOrEmpty(path) && File.Exists(path))
-            LoadSave(path);
-        else
-            _vm.Load(""); // 触发一次失败提示，避免空表格
+        await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+        StartupOverlay.Visibility = Visibility.Collapsed;
 
+        foreach (var act in _pendingAfterStartup)
+            _ = Dispatcher.BeginInvoke(act, System.Windows.Threading.DispatcherPriority.Background);
+        _pendingAfterStartup.Clear();
+
+        _vm.Hud.RestoreOverlayOpenState();
+    }
+
+    private void OnWindowClosed(object? sender, EventArgs e)
+    {
+        _windowClosed = true;
+        _hudOverlay?.Close();
+        _hudOverlay = null;
+        if (_vm is null) return;
+        _vm.Hud.Dispose();
+        _vm.Costume.Dispose();
+    }
+
+    /// <summary>登记启动初始化完成、窗口可见之后再执行的参数动作（替代原先的 Loaded +=）。</summary>
+    private void RunAfterStartup(Action action) => _pendingAfterStartup.Add(action);
+
+    private void ConfigureStartup()
+    {
         // --page=deco 之类：启动即切到指定页（便于截图/直达）
         var pageArg = Environment.GetCommandLineArgs()
             .FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
@@ -244,7 +310,7 @@ public partial class MainWindow : Window
         if (goalsArg != null)
         {
             _vm.Loadout.SetGoalsFromText(goalsArg["--goals=".Length..]);
-            Loaded += (_, _) => _vm.Loadout.Solve();
+            RunAfterStartup(() => _vm.Loadout.Solve());
         }
 
         // --build="看破7"：启动即调出某套已存方案（按名字包含匹配，便于直达/截图）
@@ -253,13 +319,7 @@ public partial class MainWindow : Window
         if (buildArg != null)
         {
             string key = buildArg["--build=".Length..].Trim();
-            Loaded += async (_, _) =>
-            {
-                // 等 --goals 触发的求解先落完，否则异步结果会把调出的方案顶掉（仅诊断参数场景）
-                await System.Threading.Tasks.Task.Delay(1200);
-                var hit = _vm.Loadout.Builds.FirstOrDefault(b => b.Name.Contains(key, StringComparison.OrdinalIgnoreCase));
-                if (hit != null) _vm.Loadout.SelectedBuild = hit;
-            };
+            RunAfterStartup(() => _ = SelectBuildAfterDelayAsync(key));
         }
 
         // --detail="item:燕雀石" / "weapon:巨剑3"：启动即打开某条详情（便于直达/截图）
@@ -273,29 +333,29 @@ public partial class MainWindow : Window
             {
                 string kind = spec[..colon].Trim();
                 string key = spec[(colon + 1)..].Trim();
-                Loaded += (_, _) => _vm.Detail.Open(kind, key);
+                RunAfterStartup(() => _vm.Detail.Open(kind, key));
             }
         }
 
         // --configlib：启动即打开配装配置库（便于直达/截图）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--configlib", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) => _vm.Loadout.OpenConfigLibrary();
+            RunAfterStartup(() => _vm.Loadout.OpenConfigLibrary());
 
         // --savedlg：启动即打开「保存配置」弹窗（便于直达/截图）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--savedlg", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) => _vm.Loadout.OpenSaveDialog();
+            RunAfterStartup(() => _vm.Loadout.OpenSaveDialog());
 
         // --buildlib：启动即打开「已存方案」弹窗（便于直达/截图）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--buildlib", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) => _vm.Loadout.OpenBuildsLibrary();
+            RunAfterStartup(() => _vm.Loadout.OpenBuildsLibrary());
 
         // --help：启动即展开配装页说明弹窗（便于直达/截图）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--help", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) => HelpToggle.IsChecked = true;
+            RunAfterStartup(() => HelpToggle.IsChecked = true);
 
         // --unlock-check：把「仅已解锁」的判定过程写到 _unlock.txt（诊断用）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--unlock-check", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) =>
+            RunAfterStartup(() =>
             {
                 try
                 {
@@ -305,21 +365,29 @@ public partial class MainWindow : Window
                 }
                 catch { /* 诊断失败不影响主流程 */ }
                 Application.Current.Shutdown();
-            };
+            });
 
         // --scrollend：蓄到左下角（护石卡）便于直达/截图
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--scrollend", StringComparison.OrdinalIgnoreCase)))
-            Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(() => LeftPaneScroll.ScrollToEnd()),
-                System.Windows.Threading.DispatcherPriority.Background);
+            RunAfterStartup(() => Dispatcher.BeginInvoke(new Action(() => LeftPaneScroll.ScrollToEnd()),
+                System.Windows.Threading.DispatcherPriority.Background));
 
         // --diag：等布局稳定后统计「实际生成的行容器数」与上次刷新耗时，写到程序目录 _diag.txt
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--diag", StringComparison.OrdinalIgnoreCase)))
-            Loaded += async (_, _) => await WriteDiagnostics();
+            RunAfterStartup(() => _ = WriteDiagnostics());
 
         // --store-test：走一遍「存预设 → 存方案 → 调出方案」的真实链路并写盘，
         // 结果落到 _store.txt（用来验证落盘与还原，跑完自己删掉测试条目）
         if (Environment.GetCommandLineArgs().Any(a => a.Equals("--store-test", StringComparison.OrdinalIgnoreCase)))
-            Loaded += async (_, _) => await StoreTest();
+            RunAfterStartup(() => _ = StoreTest());
+    }
+
+    private async System.Threading.Tasks.Task SelectBuildAfterDelayAsync(string key)
+    {
+        // 等 --goals 触发的求解先落完，否则异步结果会把调出的方案顶掉（仅诊断参数场景）
+        await System.Threading.Tasks.Task.Delay(1200);
+        var hit = _vm.Loadout.Builds.FirstOrDefault(b => b.Name.Contains(key, StringComparison.OrdinalIgnoreCase));
+        if (hit != null) _vm.Loadout.SelectedBuild = hit;
     }
 
     private async System.Threading.Tasks.Task StoreTest()
@@ -627,6 +695,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnDbDecoAreaSizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (_vm is null) return;   // 启动初始化完成前，控件先完成首次布局
         double avail = e.NewSize.Width - 20;   // 留出纵向滚动条和边距，不然最后一张正好被挤到下一行
         if (avail < 220) return;
         _vm.ResizeDbCards(4, avail);
@@ -651,6 +720,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnDbCardAreaSizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (_vm is null) return;
         if (sender is not FrameworkElement fe) return;
         int tab = (fe.Tag as string) switch
         {
@@ -763,6 +833,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnWeaponTreeViewSizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (_vm is null) return;
         double avail = e.NewSize.Width;
         if (avail < 300) return;
         const int cols = 14;
@@ -796,6 +867,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void OnDbCardSizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (_vm is null) return;
         if (sender is not Border host) return;
         int dbTab = _vm.DbTabIndex;
         if (dbTab != 0 && dbTab != 1) return;   // 套装卡 / 单件卡
