@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 using MhwSave.Core;
 
@@ -120,9 +119,6 @@ public static class ArmorSetCardBuilder
     public const double BaseWidth = 318;
     public const double BaseHeight = 388;
 
-    /// <summary>setbonus 的 desc 里「Lv3 达人艺」的 3 其实是所需件数，不是等级。</summary>
-    private static readonly Regex RankSeg = new(@"Lv(\d+)\s*([^\s，,（(]+)", RegexOptions.Compiled);
-
     /// <summary>把套装转成卡片（顺序与传入顺序一致；分块由调用方按列数决定）。</summary>
     public static List<ArmorSetCard> BuildCards(IEnumerable<ArmorSetDto> sets, MhwDatabase db)
         => sets.Select(s => BuildCard(s, db)).ToList();
@@ -156,19 +152,12 @@ public static class ArmorSetCardBuilder
             && db.SetBonuses.TryGetValue(slug, out var bonus))
         {
             bonusName = bonus.Name;
-            var segs = new List<(int Pieces, string Effect)>();
-            foreach (var seg in bonus.Desc.Split('/', StringSplitOptions.RemoveEmptyEntries))
-            {
-                var m = RankSeg.Match(seg);
-                if (m.Success) segs.Add((int.Parse(m.Groups[1].Value), m.Groups[2].Value));
-            }
-            if (segs.Count == 0 && bonus.Ranks.Count > 0)
-                segs.AddRange(bonus.Ranks.Select(r => (r.Pieces, r.Effect)));
-
-            // 同一档位重复出现的只留一次（desc 里偶有重复段）
-            var seen = new HashSet<int>();
-            foreach (var (pieces, effect) in segs)
-                if (seen.Add(pieces)) tiers.Add(new ArmorBonusTier { PiecesText = $"{pieces}件", Effect = effect });
+            foreach (var r in bonus.Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces))
+                tiers.Add(new ArmorBonusTier
+                {
+                    PiecesText = $"{r.Pieces}件",
+                    Effect = bonus.EffectNameOf(r),
+                });
         }
 
         return new ArmorSetCard

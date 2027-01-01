@@ -52,7 +52,7 @@ foreach (var kv in bonuses)
     if (desc.Length == 0) continue;
     if (!desc.Contains("极意")) continue;
 
-    var segs = desc.Split(" / ", StringSplitOptions.RemoveEmptyEntries)
+    var segs = Regex.Split(desc.Trim(), @"\s+/\s*")
                    .Select(x => x.Trim()).Where(x => x.Length > 0).ToArray();
     if (segs.Length != ranks.Count)
     {

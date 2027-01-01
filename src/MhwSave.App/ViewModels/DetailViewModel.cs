@@ -332,35 +332,6 @@ public sealed class DetailViewModel : INotifyPropertyChanged
         int real = conds.Count(c => !c.StartsWith("剧情标记", StringComparison.Ordinal));
         return real > 1 ? $"{real} 条（同时满足）" : "";
     }
-    /// <summary>套装技能的每一档：件数 + 效果名 + 效果等级（setbonus.desc 里的 LvN 是件数，不是等级）。</summary>
-    private static string BonusRanks(string desc, IEnumerable<(int Pieces, int Level)> ranks)
-    {
-        var names = new Dictionary<int, string>();
-        foreach (var seg in (desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
-        {
-            var m = System.Text.RegularExpressions.Regex.Match(seg, @"Lv(\d+)\s*([^\s，,（(]+)");
-            if (!m.Success) continue;
-            int pcs = int.Parse(m.Groups[1].Value);
-            if (!names.ContainsKey(pcs)) names[pcs] = m.Groups[2].Value;
-        }
-        return string.Join(" / ", ranks.Select(r =>
-            names.TryGetValue(r.Pieces, out var n) ? $"{r.Pieces}件 {n} Lv{r.Level}" : $"{r.Pieces}件 Lv{r.Level}"));
-    }
-    /// <summary>套装效果 desc 的每一段：件数 / 效果名 / 中文说明（desc 里的 LvN 是件数）。</summary>
-    private static (int Pieces, string Name, string Text)? BonusSegOne(string desc, int pieces)
-    {
-        foreach (var seg in (desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
-        {
-            var m = System.Text.RegularExpressions.Regex.Match(seg.Trim(), @"^Lv(\d+)\s*(\S+)\s*(.*)$");
-            if (!m.Success) continue;
-            if (int.Parse(m.Groups[1].Value) != pieces) continue;
-            return (pieces, m.Groups[2].Value, m.Groups[3].Value.Trim());
-        }
-        return null;
-    }
-    private static string BonusTierName(string desc, int pieces) => BonusSegOne(desc, pieces)?.Name ?? "";
-    private static string BonusTierText(string desc, int pieces) => BonusSegOne(desc, pieces)?.Text ?? "";
-
     public void OpenArmorPiece(ArmorPieceDto p)
     {
         Begin(p.Name, "防具", p.RarityText, p.Desc,
@@ -397,7 +368,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
                 new DetailLine
                 {
                     Main = p.BonusName,
-                    Sub = bonus == null ? "" : BonusRanks(bonus.Desc, bonus.Ranks.Select(r => (r.Pieces, r.Level))),
+                    Sub = bonus == null ? "" : bonus.RankSummary,
                     LinkKind = "skill",
                     // 用 slug 跳转，避免同名系列技能（如两种「风漂龙之恩宠」）点错条目
                     LinkKey = bonus?.Slug ?? p.BonusName,
@@ -455,12 +426,10 @@ public sealed class DetailViewModel : INotifyPropertyChanged
                         LinkKind = "skill",
                         LinkKey = bonus.Slug,
                     } }
-                    .Concat(bonus.Ranks.Select(r => new DetailLine
+                    .Concat(bonus.Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces).Select(r => new DetailLine
                     {
-                        Main = BonusTierName(bonus.Desc, r.Pieces) is { Length: > 0 } tierName
-                            ? $"{r.Pieces} 件 · {tierName} Lv{r.Level}"
-                            : $"{r.Pieces} 件 · Lv{r.Level}",
-                        Sub = BonusTierText(bonus.Desc, r.Pieces),
+                        Main = $"{r.Pieces} 件 · {bonus.EffectNameOf(r)} Lv{r.Level}",
+                        Sub = bonus.EffectDescOf(r),
                     })),
                 bonus.RankText);
         }
@@ -556,7 +525,7 @@ public sealed class DetailViewModel : INotifyPropertyChanged
                 ? bonus.Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces).Select(r => new DetailLine
                 {
                     Main = $"{r.Pieces} 件 · Lv{r.Level}",
-                    Sub = s.Ranks.FirstOrDefault(x => x.Pieces == r.Pieces)?.Text ?? bonus.EffectTextOf(r),
+                    Sub = bonus.EffectTextOf(r),
                 })
                 : s.Ranks.Select(r => new DetailLine { Main = $"{r.Pieces} 件", Sub = r.Text });
         }

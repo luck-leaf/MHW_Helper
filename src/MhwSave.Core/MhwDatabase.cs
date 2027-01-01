@@ -639,11 +639,12 @@ public sealed class SetBonusDto
     public List<SetBonusRankDto> Ranks { get; set; } = new();
 
     /// <summary>例如「3件 / 4件」。</summary>
-    public string RankText => Ranks.Count == 0 ? "—" : string.Join(" / ", Ranks.Select(r => $"{r.Pieces}件"));
+    public string RankText => Ranks.Count == 0 ? "—"
+        : string.Join(" / ", Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces).Select(r => $"{r.Pieces}件"));
 
     /// <summary>
     /// 面向界面的说明：写明每档「几件 → Lv几」，不再直接使用原始 desc 里的 LvN
-    /// （原始 desc 的 LvN 实际是件数，而且段落的先后顺序也不一定和档位一致）。
+    /// （原始 desc 的 LvN 大多是件数，星辰的祝福是档位等级，而且段落顺序也不一定和档位一致）。
     /// </summary>
     public string DisplayDesc
     {
@@ -656,13 +657,18 @@ public sealed class SetBonusDto
         }
     }
 
+    /// <summary>套装技能详情/防具详情里一行摘要：「2件 挑战者·极意 Lv1 / 4件 炮术·极意 Lv2」。</summary>
+    public string RankSummary => Ranks.Count == 0 ? ""
+        : string.Join(" / ", Ranks.OrderBy(r => r.Level).ThenBy(r => r.Pieces)
+            .Select(r => $"{r.Pieces}件 {EffectNameOf(r)} Lv{r.Level}"));
+
     /// <summary>取某一档的中文效果文本：先按件数匹配原始 desc 段，再按等级兜底（如星辰的祝福）。</summary>
     public string EffectTextOf(SetBonusRankDto rank)
     {
         var segs = new Dictionary<int, string>();
-        foreach (var raw in (Desc ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var raw in SplitDesc(Desc))
         {
-            var m = System.Text.RegularExpressions.Regex.Match(raw.Trim(), @"^Lv(\d+)\s+(.*)$");
+            var m = System.Text.RegularExpressions.Regex.Match(raw, @"^Lv(\d+)\s+(.*)$");
             if (!m.Success) continue;
             int n = int.Parse(m.Groups[1].Value);
             string text = m.Groups[2].Value.Trim();
@@ -672,6 +678,29 @@ public sealed class SetBonusDto
         if (segs.TryGetValue(rank.Level, out var byLevel)) return byLevel;
         return rank.Effect;
     }
+
+    /// <summary>某一档效果的名字（如「炮术·极意」）。</summary>
+    public string EffectNameOf(SetBonusRankDto rank)
+    {
+        string text = EffectTextOf(rank).Trim();
+        int sp = text.IndexOfAny(new[] { ' ', '　' });
+        return sp > 0 ? text[..sp] : text;
+    }
+
+    /// <summary>某一档效果名后面的中文说明（不含效果名本身）。</summary>
+    public string EffectDescOf(SetBonusRankDto rank)
+    {
+        string text = EffectTextOf(rank).Trim();
+        int sp = text.IndexOfAny(new[] { ' ', '　' });
+        return sp > 0 ? text[(sp + 1)..].Trim() : "";
+    }
+
+    /// <summary>desc 各档之间用「 / 」（两侧有空格的斜杠）分隔；效果正文里的「属性解放/装填扩充」不能拆开。</summary>
+    private static IEnumerable<string> SplitDesc(string? desc)
+        => System.Text.RegularExpressions.Regex
+            .Split((desc ?? "").Trim(), @"\s+/\s*")
+            .Select(x => x.Trim())
+            .Where(x => x.Length > 0);
 
     /// <summary>穿 <paramref name="pieces"/> 件时得到的等级，未达最低档返回 0。</summary>
     public int LevelFor(int pieces)
@@ -855,7 +884,26 @@ public sealed class MhwDatabase
                 SetBonusDto? bonus = null;
                 if (!string.IsNullOrEmpty(s.Slug) && bonusBySlug.TryGetValue(s.Slug, out var bs)) bonus = bs;
                 else if (!bonusByName.TryGetValue(s.Name, out bonus)) bonus = null;
-                if (bonus == null || bonus.Ranks.Count == 0) continue;
+
+                if (bonus == null || bonus.Ranks.Count == 0)
+                {
+                    // 条词库里有、但套装表和任何套装都没挂上的系列词条（蓄电池、新世界）：
+                    // 仍按它自己的 skillranks 归一化，原始 Level 是件数，档位按件数升序重编为 Lv1..N。
+                    if (s.Ranks.Count == 0) continue;
+                    var raw = s.Ranks.OrderBy(r => r.Level).ToList();
+                    var rebuilt = new List<SkillRankLevelDto>(raw.Count);
+                    for (int i = 0; i < raw.Count; i++)
+                        rebuilt.Add(new SkillRankLevelDto
+                        {
+                            Level = i + 1,
+                            Pieces = Math.Max(1, raw[i].Level),
+                            Text = raw[i].Text,
+                        });
+                    s.MaxLevel = rebuilt.Count;
+                    s.Ranks = rebuilt;
+                    s.Desc = string.Join(" / ", rebuilt.Select(r => $"{r.Pieces}件 Lv{r.Level}：{r.Text}"));
+                    continue;
+                }
 
                 s.MaxLevel = bonus.Ranks.Max(r => r.Level);
                 s.Desc = bonus.DisplayDesc;

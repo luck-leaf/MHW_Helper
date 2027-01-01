@@ -1116,19 +1116,27 @@ public sealed class LoadoutViewModel : INotifyPropertyChanged
         var hit = db.Skills.Where(s => s.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
                                     || s.Slug.Contains(q, StringComparison.OrdinalIgnoreCase)
                                     || s.Desc.Contains(q, StringComparison.OrdinalIgnoreCase))
+                           // 没有套装来源的系列词条（如蓄电池、新世界）不能当目标技能选
+                           .Where(s => !s.IsSeries || bonusNames.ContainsKey(s.Name))
                            .OrderByDescending(s => s.Name.StartsWith(q, StringComparison.OrdinalIgnoreCase) ? 3
                                                  : s.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ? 2 : 1)
                            .ThenByDescending(s => bonusNames.ContainsKey(s.Name))
                            .ThenByDescending(s => pop.GetValueOrDefault(s.Name))
                            .ThenBy(s => s.Id)
                            .Take(30);
+        var seenSetNames = new HashSet<string>(StringComparer.Ordinal);
         foreach (var s in hit)
         {
             int max = Math.Max(1, s.MaxLevel);
             bool isSet = bonusNames.TryGetValue(s.Name, out var bto);
             // 套装技能的可选等级只有它的档位（3 件→Lv1、4 件→Lv2），不是技能表的 maxLevel
-            if (isSet && bto!.Ranks.Count > 0) max = Math.Max(1, bto.Ranks.Max(r => r.Level));
-            SkillPicks.Add(new SkillPick { Name = s.Name, MaxLevel = max, IsSetBonus = isSet, Desc = s.Desc });
+            if (isSet)
+            {
+                if (bto!.Ranks.Count > 0) max = Math.Max(1, bto.Ranks.Max(r => r.Level));
+                // 分页词库可能有两个同名系列词条（如下位/上位的「风漂龙之恩宠」），按名字只展示一条，并统一用 SetBonusByName 选中的那套数据
+                if (!seenSetNames.Add(s.Name)) continue;
+            }
+            SkillPicks.Add(new SkillPick { Name = s.Name, MaxLevel = max, IsSetBonus = isSet, Desc = isSet ? bto!.DisplayDesc : s.Desc });
         }
         SkillPickOpen = SkillPicks.Count > 0;
     }
